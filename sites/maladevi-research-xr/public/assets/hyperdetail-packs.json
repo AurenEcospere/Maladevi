@@ -1,0 +1,780 @@
+{
+  "packs": [
+    {
+      "id": "hyper-sculpted-portals-vitana",
+      "file": "lod0/heroes/hyper-sculpted-portals-vitana.mxr.gz",
+      "vertices": 22484,
+      "triangles": 43072,
+      "bytes": 376447,
+      "bounds": [
+        -10.595000267028809,
+        1.2799999713897705,
+        -0.7799999713897705,
+        8.619199752807617,
+        3.5064001083374023,
+        6.005799770355225
+      ],
+      "center": [
+        -0.9879000186920166,
+        2.393199920654297,
+        2.6129000186920166
+      ],
+      "source_objects": [
+        "Hyperdetail Portals Thresholds and Rathika Frames Clean"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "title": "Architectural Doorway Canopies, Udumbara Thresholds, Balcony Dividers & West Rathika Frames"
+    },
+    {
+      "id": "hyper-ashlar-terrace-parapet",
+      "file": "lod0/heroes/hyper-ashlar-terrace-parapet.mxr.gz",
+      "vertices": 74704,
+      "triangles": 37352,
+      "bytes": 365055,
+      "bounds": [
+        -14.039999961853027,
+        -2.119999885559082,
+        -5.150000095367432,
+        24.540000915527344,
+        1.309000015258789,
+        11.59000015258789
+      ],
+      "center": [
+        5.25,
+        -0.40549999475479126,
+        3.2200000286102295
+      ],
+      "source_objects": [
+        "Hyperdetail Staggered Ashlar Terrace Clean"
+      ],
+      "material": "paving_stone",
+      "always_on": true,
+      "title": "Staggered Ashlar Terrace Flagstones, Hall Floor Slabs & Valley Parapet"
+    },
+    {
+      "id": "hyper-vindhyan-cliff-boulders",
+      "file": "lod0/heroes/hyper-vindhyan-cliff-boulders.mxr.gz",
+      "vertices": 191221,
+      "triangles": 381778,
+      "bytes": 5707169,
+      "bounds": [
+        -24.637800216674805,
+        -4.19189977645874,
+        -21.68090057373047,
+        29.64780044555664,
+        8.30210018157959,
+        16.60890007019043
+      ],
+      "center": [
+        2.505000114440918,
+        2.0550999641418457,
+        -2.5360000133514404
+      ],
+      "source_objects": [
+        "40 Displaced v57 Cliff Beds & NW Ledges + 125 Sculpted Vindhyan Monoliths & Talus"
+      ],
+      "material": "bedrock",
+      "always_on": true,
+      "title": "High-Res Stratified Vindhyan Cliff Escarpment, Fractured Monoliths & Talus Boulders",
+      "replaces_lod2_exterior_rocks": true
+    },
+    {
+      "id": "hyper-hillside-foliage",
+      "file": "lod0/heroes/hyper-hillside-foliage.mxr.gz",
+      "vertices": 11088,
+      "triangles": 4928,
+      "bytes": 72691,
+      "bounds": [
+        -13.309000015258789,
+        1.8162000179290771,
+        -8.508999824523926,
+        17.03350067138672,
+        5.293399810791016,
+        -3.9611001014709473
+      ],
+      "center": [
+        1.8622000217437744,
+        3.554800033569336,
+        -6.235099792480469
+      ],
+      "source_objects": [
+        "Hyperdetail Sunlit Cliff Crevice Shrubs"
+      ],
+      "material": "leaf",
+      "always_on": false,
+      "title": "Sunlit Cliff-Crevice Shrubs"
+    },
+    {
+      "id": "v57-lossless-amalaka-crown",
+      "file": "lod0/heroes/v57-lossless-amalaka-crown.mxr.gz",
+      "vertices": 435912,
+      "triangles": 540190,
+      "bytes": 6025087,
+      "bounds": [
+        -9.21720027923584,
+        5.986499786376953,
+        -3.9677000045776367,
+        -0.6718999743461609,
+        16.059999465942383,
+        4.543000221252441
+      ],
+      "center": [
+        -4.944499969482422,
+        11.023200035095215,
+        0.28760001063346863
+      ],
+      "source_objects": [
+        "Main carved 24-rib amalaka and stone kalasa",
+        "Rev25 bhadra rathika row 01",
+        "Rev25 bhadra rathika row 02",
+        "Rev25 bhadra rathika row 03",
+        "Rev25 bhadra rathika row 04",
+        "Rev25 bhadra rathika row 05",
+        "Rev25 bhadra rathika row 06",
+        "Rev25 bhadra rathika row 07",
+        "Rev25 bhadra rathika row 08",
+        "Rev25 south west lower karna relief",
+        "Rev25 south west lower karna restored crown",
+        "Rev25 south west upper karna relief",
+        "Rev25 south west upper karna restored crown",
+        "Rev25 south east lower karna relief",
+        "Rev25 south east lower karna restored crown",
+        "Rev25 south east upper karna relief",
+        "Rev25 south east upper karna restored crown"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "title": "100% Unreduced v57 24-Rib Maha-Amalaka, Kalasha, Bhumi-Amalakas & Karna Reliefs"
+    },
+    {
+      "id": "v57-lossless-south-balconies-crests",
+      "file": "lod0/heroes/v57-lossless-south-balconies-crests.mxr.gz",
+      "vertices": 2085087,
+      "triangles": 3835942,
+      "bytes": 44260192,
+      "bounds": [
+        -9.302399635314941,
+        0.17499999701976776,
+        -5.8125,
+        7.122900009155273,
+        5.505000114440918,
+        6.244999885559082
+      ],
+      "center": [
+        -1.0896999835968018,
+        2.8399999141693115,
+        0.21619999408721924
+      ],
+      "source_objects": [
+        "Basement niche v905 -1",
+        "Basement niche v704 1",
+        "Basement niche v905 1",
+        "Balcony double shrine register",
+        "Balcony double shrine register.002",
+        "Basement niche pediment.002",
+        "Balcony double shrine register.003",
+        "Basement niche pediment.003",
+        "Balcony double shrine register.004",
+        "Basement niche pediment.004",
+        "Balcony masks lotus petals and pillar scrolls 430 -1",
+        "Balcony masks lotus petals and pillar scrolls 704 -1",
+        "Balcony masks lotus petals and pillar scrolls 905 -1",
+        "Balcony masks lotus petals and pillar scrolls 704 1",
+        "Balcony masks lotus petals and pillar scrolls 905 1",
+        "Minor wall niche 270 -1",
+        "Minor wall niche 270 -1 lintel registers",
+        "Minor wall niche 806 -1",
+        "Minor wall niche 806 -1 lintel registers",
+        "Minor wall niche 573 1",
+        "Minor wall niche 573 1 lintel registers",
+        "Minor wall niche 806 1",
+        "Minor wall niche 806 1 lintel registers",
+        "South-east goddess with elephant mount",
+        "Basement niche v704 -1",
+        "Basement niche pediment \u2014 south central three tiers",
+        "Basement niche v430 -1"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "proximity_auto": true,
+      "exterior_only": true,
+      "title": "100% Unreduced v57 South Balconies, Niche Pediments & Elephant-Mount Goddess"
+    },
+    {
+      "id": "v57-lossless-shikhara-lattice",
+      "file": "lod0/heroes/v57-lossless-shikhara-lattice.mxr.gz",
+      "vertices": 1930450,
+      "triangles": 3825240,
+      "bytes": 44337346,
+      "bounds": [
+        -8.96310043334961,
+        8.179800033569336,
+        -3.9282000064849854,
+        -0.9259999990463257,
+        14.455400466918945,
+        4.100500106811523
+      ],
+      "center": [
+        -4.944499969482422,
+        11.31760025024414,
+        0.08609999716281891
+      ],
+      "source_objects": [
+        "Rev25 face 1 continuous horseshoe lattice",
+        "Rev25 face 2 continuous horseshoe lattice",
+        "Rev25 face 3 continuous horseshoe lattice",
+        "Rev25 face 4 continuous horseshoe lattice"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "proximity_auto": true,
+      "exterior_only": true,
+      "title": "100% Unreduced v57 4-Face Shikhara Horseshoe Chandrashala Jala Lattice"
+    },
+    {
+      "id": "v57-lossless-interior-hall-sanctum",
+      "file": "lod0/heroes/v57-lossless-interior-hall-sanctum.mxr.gz",
+      "vertices": 4712350,
+      "triangles": 8242948,
+      "bytes": 85950693,
+      "bounds": [
+        -7.050000190734863,
+        1.2799999713897705,
+        -3.7829999923706055,
+        7.927999973297119,
+        6.199999809265137,
+        3.7829999923706055
+      ],
+      "center": [
+        0.4390000104904175,
+        3.740000009536743,
+        0.0
+      ],
+      "source_objects": [
+        "Ambulatory doorway -1",
+        "Ambulatory doorway -1 lintel registers",
+        "Ambulatory doorway 1",
+        "Ambulatory doorway 1 lintel registers",
+        "Chakreshvari mandapa lalata-bimba",
+        "Hall and antarala pillar 1",
+        "Hall and antarala pillar 1 individually carved floral faces",
+        "Hall and antarala pillar 1 rounded-square ribbed cushions",
+        "Hall and antarala pillar 2",
+        "Hall and antarala pillar 2 individually carved floral faces",
+        "Hall and antarala pillar 2 rounded-square ribbed cushions",
+        "Hall and antarala pillar 3",
+        "Hall and antarala pillar 3 individually carved floral faces",
+        "Hall and antarala pillar 3 rounded-square ribbed cushions",
+        "Hall and antarala pillar 4",
+        "Hall and antarala pillar 4 individually carved floral faces",
+        "Hall and antarala pillar 4 rounded-square ribbed cushions",
+        "Hall and antarala pillar 5",
+        "Hall and antarala pillar 5 individually carved floral faces",
+        "Hall and antarala pillar 5 rounded-square ribbed cushions",
+        "Hall and antarala pillar 6",
+        "Hall and antarala pillar 6 individually carved floral faces",
+        "Hall and antarala pillar 6 rounded-square ribbed cushions",
+        "Hall and antarala pillar 7",
+        "Hall and antarala pillar 7 individually carved floral faces",
+        "Hall and antarala pillar 7 rounded-square ribbed cushions",
+        "Hall and antarala pillar 8",
+        "Hall and antarala pillar 8 individually carved floral faces",
+        "Hall and antarala pillar 8 rounded-square ribbed cushions",
+        "Hall central octagonal circular lotus ceiling",
+        "Interior two registers of rathikas",
+        "Interior two registers of rathikas.001",
+        "Interior two registers of rathikas.002",
+        "Interior two registers of rathikas.003",
+        "Jina lotus halo canopy and lion pedestal",
+        "Mandapa pancasakha doorway",
+        "Mandapa pancasakha doorway lintel registers",
+        "Perforated stone jali 430 -1",
+        "Perforated stone jali 704 -1",
+        "Perforated stone jali 704 1",
+        "Perforated stone jali 905 -1",
+        "Perforated stone jali 905 1",
+        "Rear flat coffered ceiling \u2014 figures unresolved",
+        "Restored front hall quatrefoil ceiling",
+        "Restored front hall quatrefoil ceiling stone soffit backing",
+        "Sanctum pancasakha doorway",
+        "Sanctum pancasakha doorway lintel registers",
+        "Sanctum pillar 1",
+        "Sanctum pillar 1 individually carved floral faces",
+        "Sanctum pillar 1 rounded-square ribbed cushions",
+        "Sanctum pillar 2",
+        "Sanctum pillar 2 individually carved floral faces",
+        "Sanctum pillar 2 rounded-square ribbed cushions",
+        "Sanctum pillar 3",
+        "Sanctum pillar 3 individually carved floral faces",
+        "Sanctum pillar 3 rounded-square ribbed cushions",
+        "Sanctum seated Jina \u2014 installed medieval image",
+        "Sarasvati sanctum lintel terminal",
+        "Standing Jina against south hall wall",
+        "Vidyadevi sanctum lintel terminal"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "interior_auto": true,
+      "title": "100% Unreduced v57 Interior 8 Hall Pillars, 3 Sanctum Pillars, Pancasakha Doorways, Ceilings & Jinas"
+    },
+    {
+      "id": "v57-lossless-porch-p3-p4",
+      "file": "lod0/heroes/v57-lossless-porch-p3-p4.mxr.gz",
+      "vertices": 5655874,
+      "triangles": 10930429,
+      "bytes": 105304327,
+      "bounds": [
+        9.916899681091309,
+        0.05249999836087227,
+        -2.117000102996826,
+        11.215900421142578,
+        3.9267001152038574,
+        1.9589999914169312
+      ],
+      "center": [
+        10.566399574279785,
+        1.9895999431610107,
+        -0.07900000363588333
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "proximity_auto": false,
+      "interior_auto": false,
+      "exterior_only": true,
+      "title": "100% Unreduced v57 Front Porch Pillars P3 & P4 (IMG014, IMG048, Traced Upper Pots, Capitals & Architrave)",
+      "source_objects": [
+        "100% Unreduced v57 Front Porch Pillars P3 & P4 (IMG014, IMG048, Traced Upper Pots, Capitals & Architrave)"
+      ]
+    },
+    {
+      "id": "v57-lossless-porch-p1-p2-balconies",
+      "file": "lod0/heroes/v57-lossless-porch-p1-p2-balconies.mxr.gz",
+      "vertices": 3004781,
+      "triangles": 5887584,
+      "bytes": 69868925,
+      "bounds": [
+        -6.315100193023682,
+        0.05249999836087227,
+        -5.525000095367432,
+        10.574000358581543,
+        7.109499931335449,
+        5.744999885559082
+      ],
+      "center": [
+        2.1294000148773193,
+        3.5810000896453857,
+        0.10999999940395355
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "proximity_auto": true,
+      "interior_auto": false,
+      "exterior_only": true,
+      "title": "100% Unreduced v57 Inner Porch Pillars P1 & P2, Lotus Ceiling, Balcony Short Columns & Crests",
+      "source_objects": [
+        "100% Unreduced v57 Inner Porch Pillars P1 & P2, Lotus Ceiling, Balcony Short Columns & Crests"
+      ]
+    },
+    {
+      "id": "hyper-1to1-porch-pillars",
+      "file": "lod0/heroes/hyper-1to1-porch-pillars.mxr.gz",
+      "vertices": 519164,
+      "triangles": 1014150,
+      "bytes": 14250895,
+      "bounds": [
+        7.933599948883057,
+        0.1550000011920929,
+        -2.1143999099731445,
+        11.212400436401367,
+        3.5320000648498535,
+        1.9564000368118286
+      ],
+      "center": [
+        9.572999954223633,
+        1.843500018119812,
+        -0.07900000363588333
+      ],
+      "material": "sandstone_lod0",
+      "title": "1:1 High-Polygon Carved Porch Pillars P1\u2013P4 (Base Niches, Grasapatti Collars, Ghata-Pallava, Kalpalata & Brackets)",
+      "source_objects": [
+        "06Z_TARGET_INFORMED_1TO1_PILLARS (hyper-1to1-porch-pillars)"
+      ],
+      "always_on": true,
+      "exterior_only": false,
+      "restored_only": true
+    },
+    {
+      "id": "hyper-1to1-hall-sanctum-pillars",
+      "file": "lod0/heroes/hyper-1to1-hall-sanctum-pillars.mxr.gz",
+      "vertices": 2206466,
+      "triangles": 4325208,
+      "bytes": 63215729,
+      "bounds": [
+        -6.5329999923706055,
+        1.2799999713897705,
+        -2.4047999382019043,
+        7.459799766540527,
+        5.458000183105469,
+        2.356800079345703
+      ],
+      "center": [
+        0.4634000062942505,
+        3.36899995803833,
+        -0.024000000208616257
+      ],
+      "material": "sandstone_lod0",
+      "title": "1:1 High-Polygon Carved Gudhamandapa Hall (1\u20138) & Sanctum (1\u20133) Pillars (Niches, Grasapatti, Ghata-Pallava & Brackets)",
+      "source_objects": [
+        "06Z_TARGET_INFORMED_1TO1_PILLARS (hyper-1to1-hall-sanctum-pillars)"
+      ],
+      "always_on": false,
+      "interior_auto": true,
+      "restored_only": true
+    },
+    {
+      "id": "hyper-master-anatomical-sculptures",
+      "file": "lod0/heroes/hyper-master-anatomical-sculptures.mxr.gz",
+      "vertices": 943836,
+      "triangles": 1880168,
+      "bytes": 26661259,
+      "bounds": [
+        -10.582099914550781,
+        0.2198999971151352,
+        -5.6697001457214355,
+        8.597700119018555,
+        5.35860013961792,
+        5.833700180053711
+      ],
+      "center": [
+        -0.9922000169754028,
+        2.789299964904785,
+        0.0820000022649765
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "proximity_auto": false,
+      "interior_auto": false,
+      "exterior_only": false,
+      "title": "32 Individually Modeled High-Polygon Anatomical Human & Divine Sculptures (Jina, Dvarapalas, Yakshis & Niches)",
+      "source_objects": [
+        "Master_Sculpture_01_Sanctum_Seated_Jina_Tirthankara",
+        "Master_Sculpture_02_Sanctum_SouthJamb_Central_RiverGoddess",
+        "Master_Sculpture_03_Sanctum_SouthJamb_Inner_Attendant",
+        "Master_Sculpture_04_Sanctum_SouthJamb_Outer_Attendant",
+        "Master_Sculpture_05_Sanctum_NorthJamb_Central_Dvarapala",
+        "Master_Sculpture_06_Sanctum_NorthJamb_Inner_Attendant",
+        "Master_Sculpture_07_Sanctum_NorthJamb_Outer_Attendant",
+        "Master_Sculpture_08_Mandapa_SouthJamb_Central_Ganga",
+        "Master_Sculpture_09_Mandapa_SouthJamb_Inner_Attendant",
+        "Master_Sculpture_10_Mandapa_SouthJamb_Outer_Attendant",
+        "Master_Sculpture_11_Mandapa_NorthJamb_Central_Yamuna",
+        "Master_Sculpture_12_Mandapa_NorthJamb_Inner_Attendant",
+        "Master_Sculpture_13_Mandapa_NorthJamb_Outer_Attendant",
+        "Master_Sculpture_14_South_v430_Mahavira_Seated_Jina",
+        "Master_Sculpture_15_South_v430_Siddhayika_Vina_Attendant",
+        "Master_Sculpture_16_South_v704_Central_Seated_Yakshi",
+        "Master_Sculpture_17_South_v905_East_Seated_Deity",
+        "Master_Sculpture_18_South_SW_Karna_Standing_Deity",
+        "Master_Sculpture_19_South_v573_Pratiratha_Standing_Yakshi",
+        "Master_Sculpture_20_South_SE_Goddess_With_Elephant_Mount",
+        "Master_Sculpture_21_North_v704_Seated_Deity",
+        "Master_Sculpture_22_North_v905_Seated_Deity",
+        "Master_Sculpture_23_North_NE_Wall_Standing_Deity",
+        "Master_Sculpture_24_North_Mid_Wall_EightArmed_Chakreshvari",
+        "Master_Sculpture_25_West_SouthKarna_Standing_Deity",
+        "Master_Sculpture_26_West_CentralBhadra_Standing_Jina_Deity",
+        "Master_Sculpture_27_West_NorthKarna_Standing_Deity",
+        "Master_Sculpture_28_EastFront_SouthFlank_Seated_Deity",
+        "Master_Sculpture_29_EastFront_NorthFlank_Seated_Deity",
+        "Master_Sculpture_30_Hall_SouthWall_Standing_Jina",
+        "Master_Sculpture_31_Mandapa_Lintel_SouthTerminal_Yakshi",
+        "Master_Sculpture_32_Mandapa_Lintel_NorthTerminal_Vidyadevi"
+      ],
+      "restored_only": true
+    },
+    {
+      "id": "hyper-master-interior-architecture",
+      "file": "lod0/heroes/hyper-master-interior-architecture.mxr.gz",
+      "vertices": 466646,
+      "triangles": 884952,
+      "bytes": 6055675,
+      "bounds": [
+        -1.6569,
+        1.28,
+        -3.58,
+        7.4777,
+        5.84,
+        3.58
+      ],
+      "center": [
+        2.9104,
+        3.56,
+        0.0
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "interior_auto": true,
+      "proximity_auto": false,
+      "exterior_only": false,
+      "title": "Master Interior Coffered Nabhi-Chhanda Lotus Dome, Dual-Tier Rathika Architraves, 11-Spire Uttaranga & Ashlar Walls",
+      "source_objects": [
+        "Master_Interior_NabhiChhanda_Lotus_Ceiling_Dome",
+        "Master_Interior_DualTier_Rathika_Architrave_Beams",
+        "Master_Interior_Sanctum_11Spire_Uttaranga_Lintel",
+        "Master_Interior_Udumbara_Lion_Threshold",
+        "Master_Interior_Ashlar_Hall_Walls_Pilasters_Niches"
+      ],
+      "restored_only": true
+    },
+    {
+      "id": "hyper-master-shikhara-facade",
+      "file": "lod0/heroes/hyper-master-shikhara-facade.mxr.gz",
+      "vertices": 106466,
+      "triangles": 202160,
+      "bytes": 1675640,
+      "bounds": [
+        -9.195,
+        1.24,
+        -5.63,
+        11.14,
+        16.84,
+        5.81
+      ],
+      "center": [
+        0.9725,
+        9.04,
+        0.09
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "interior_auto": false,
+      "proximity_auto": false,
+      "exterior_only": true,
+      "title": "4-Face Nagara Shikhara Jalaka, 32-Rib Maha-Amalaka, East Phamsana Roof & Solid Balcony Returns",
+      "source_objects": [
+        "Master_4Face_Shikhara_Jalaka_BhumiAmalakas_Urushringas",
+        "Master_32Rib_MahaAmalaka_Kalasha",
+        "Master_East_Phamsana_Roof_PorchPediment_FlankNiches",
+        "Master_Solid_Balcony_Roof_Returns"
+      ],
+      "restored_only": true
+    },
+    {
+      "id": "v11-evidence-conservation-surviving",
+      "file": "lod0/heroes/v11-evidence-conservation-surviving.mxr.gz",
+      "glb_file": "glb/v11_evidence_conservation_surviving.glb",
+      "vertices": 2700,
+      "triangles": 5060,
+      "bytes": 39591,
+      "glb_bytes": 126476,
+      "bounds": [
+        -5.32,
+        0.4786,
+        -0.96,
+        7.82,
+        6.255,
+        6.0365
+      ],
+      "center": [
+        1.25,
+        3.3668,
+        2.5382
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "evidence_only": true,
+      "restored_only": false,
+      "title": "Evidence-Based Surviving Fabric: Modern ASI Conservation Pier (IMG-139), Entrance Grille (IMG-109), IMG-070 3-Jina Relief & Subordinate 2-Armed Vina Siddhayika (p. 338)",
+      "source_objects": [
+        "IMG-139 Modern Conservation Pier",
+        "IMG-109 Doorway Grille",
+        "IMG-070 Hall 3-Jina Relief",
+        "SC-15 Two-Armed Vina Siddhayika (viewer p. 338)"
+      ]
+    },
+    {
+      "id": "v11-east-asymmetric-railings",
+      "file": "lod0/heroes/v11-east-asymmetric-railings.mxr.gz",
+      "glb_file": "glb/v11_east_asymmetric_railings.glb",
+      "vertices": 9026,
+      "triangles": 17220,
+      "bytes": 94147,
+      "glb_bytes": 424208,
+      "bounds": [
+        7.955,
+        3.205,
+        -3.78,
+        8.527,
+        4.34,
+        3.81
+      ],
+      "center": [
+        8.241,
+        3.7725,
+        0.015
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": false,
+      "title": "Asymmetric East-Front Railings: South Bay 6x3 Spindles + 5 Panels (IMG-010) & North Bay 5x3 Spindles + 4 Separators + Jali (IMG-086/087/192)",
+      "source_objects": [
+        "EXT.EAST.SOUTH_BAY.RAILING_6X3_5P",
+        "EXT.EAST.NORTH_BAY.RAILING_5X3_4S"
+      ]
+    },
+    {
+      "id": "v11-minor-ornaments-vyalas-masks",
+      "file": "lod0/heroes/v11-minor-ornaments-vyalas-masks.mxr.gz",
+      "glb_file": "glb/v11_minor_ornaments_vyalas_masks.glb",
+      "vertices": 7734,
+      "triangles": 14824,
+      "bytes": 103416,
+      "glb_bytes": 364444,
+      "bounds": [
+        -6.47,
+        1.35,
+        -1.87,
+        9.79,
+        5.66,
+        5.72
+      ],
+      "center": [
+        1.66,
+        3.505,
+        1.925
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": true,
+      "title": "Restored-Variant Minor Carved Ornaments: Upright & Crouching Vyalas (AI-13/14), Kirtimukha Masks (AI-17) & Ceiling Soffit Lotus Rosettes",
+      "source_objects": [
+        "ORN.EXT.VYALAS",
+        "ORN.EXT.MASKS.KIRTIMUKHA",
+        "ORN.INT.SOFFITS.ROSETTES"
+      ]
+    },
+    {
+      "id": "v11-surroundings-valley-terrain",
+      "file": "lod0/heroes/v11-surroundings-valley-terrain.mxr.gz",
+      "glb_file": "glb/v11_surroundings_valley_terrain.glb",
+      "vertices": 4249,
+      "triangles": 8424,
+      "bytes": 103423,
+      "glb_bytes": 204032,
+      "bounds": [
+        -420.0,
+        -26.2457,
+        -420.0,
+        420.0,
+        19.8421,
+        420.0
+      ],
+      "center": [
+        0.0,
+        -3.2018,
+        0.0
+      ],
+      "material": "soil",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": false,
+      "title": "Continuous 3-Zone Metre-Scale Gyaraspur Hillside, Malwa Valley & Vindhyan Skyline (Seam-Free)",
+      "source_objects": [
+        "SITE.Z3.VALLEY.MALWA_PLAIN_AND_SKYLINE"
+      ]
+    },
+    {
+      "id": "v11-terrace-parapet-steps",
+      "file": "lod0/heroes/v11-terrace-parapet-steps.mxr.gz",
+      "glb_file": "glb/v11_terrace_parapet_steps.glb",
+      "vertices": 592,
+      "triangles": 888,
+      "bytes": 5139,
+      "glb_bytes": 25908,
+      "bounds": [
+        -13.29,
+        -2.4,
+        -0.2,
+        28.34,
+        0.95,
+        11.43
+      ],
+      "center": [
+        7.525,
+        -0.725,
+        5.615
+      ],
+      "material": "paving_stone",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": false,
+      "title": "Zone 1 Courtyard Retaining Parapet Wall (IMG-109/117) & East Hillside Approach Steps",
+      "source_objects": [
+        "SITE.Z1.TERRACE.SOUTH_RETAINING_PARAPET"
+      ]
+    },
+    {
+      "id": "v11-surroundings-trees-bark",
+      "file": "lod0/heroes/v11-surroundings-trees-bark.mxr.gz",
+      "glb_file": "glb/v11_surroundings_trees_bark.glb",
+      "vertices": 6132,
+      "triangles": 11480,
+      "bytes": 168841,
+      "glb_bytes": 285964,
+      "bounds": [
+        -39.4789,
+        -11.1978,
+        -27.1476,
+        39.3101,
+        13.1732,
+        26.1383
+      ],
+      "center": [
+        -0.0844,
+        0.9877,
+        -0.5046
+      ],
+      "material": "bark",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": false,
+      "title": "Documented Gyaraspur Hillside Trees \u2014 Sculpted Trunks & Spreading Branches (Grounded)",
+      "source_objects": [
+        "SITE.Z2.VEGETATION.DOCUMENTED_TREES_SHRUBS"
+      ]
+    },
+    {
+      "id": "v11-surroundings-trees-canopy",
+      "file": "lod0/heroes/v11-surroundings-trees-canopy.mxr.gz",
+      "glb_file": "glb/v11_surroundings_trees_canopy.glb",
+      "vertices": 25984,
+      "triangles": 12992,
+      "bytes": 554445,
+      "glb_bytes": 780556,
+      "bounds": [
+        -41.049,
+        -6.1088,
+        -28.228,
+        40.6386,
+        13.9463,
+        27.449
+      ],
+      "center": [
+        -0.2052,
+        3.9188,
+        -0.3895
+      ],
+      "material": "leaf",
+      "always_on": true,
+      "evidence_only": false,
+      "restored_only": false,
+      "title": "Documented Gyaraspur Hillside Trees & Cliff-Crevice Shrubs \u2014 Leaf Canopies (IMG-109/117/168)",
+      "source_objects": [
+        "SITE.Z2.VEGETATION.DOCUMENTED_TREES_SHRUBS"
+      ]
+    }
+  ]
+}

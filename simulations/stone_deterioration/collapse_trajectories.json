@@ -1,0 +1,1181 @@
+{
+  "schema_version": "1.0",
+  "seed": 1871,
+  "fps": 24,
+  "gravity_mps2": 9.81,
+  "waves": {
+    "wave1_v704_frames": [
+      2960,
+      3070
+    ],
+    "wave2_mandapa_porch_frames": [
+      3085,
+      3230
+    ],
+    "wave3_shikhara_sukanasa_frames": [
+      3210,
+      3345
+    ]
+  },
+  "complete_only_counts": {
+    "wave1_v704": 3,
+    "wave2_mandapa_porch": 1111,
+    "wave3_shikhara_sukanasa": 229,
+    "complete_stairs": 2
+  },
+  "falling_blocks_count": 64,
+  "trajectories": [
+    {
+      "block": "S4_Fall_W1_V704_00",
+      "start_frame": 2968,
+      "end_frame": 3004,
+      "start_pos": [
+        1.19,
+        -5.72,
+        1.964
+      ],
+      "landed_pos": [
+        1.1785,
+        -7.5373,
+        0.2164
+      ],
+      "restitution": 0.31,
+      "cleared_1932": true,
+      "frames_count": 37
+    },
+    {
+      "block": "S4_Fall_W1_V704_01",
+      "start_frame": 2968,
+      "end_frame": 2988,
+      "start_pos": [
+        1.642,
+        -5.72,
+        0.568
+      ],
+      "landed_pos": [
+        1.6298,
+        -6.5151,
+        0.2843
+      ],
+      "restitution": 0.241,
+      "cleared_1932": true,
+      "frames_count": 21
+    },
+    {
+      "block": "S4_Fall_W1_V704_02",
+      "start_frame": 2974,
+      "end_frame": 3002,
+      "start_pos": [
+        1.781,
+        -5.72,
+        0.849
+      ],
+      "landed_pos": [
+        1.9766,
+        -7.0309,
+        0.1819
+      ],
+      "restitution": 0.239,
+      "cleared_1932": true,
+      "frames_count": 29
+    },
+    {
+      "block": "S4_Fall_W1_V704_03",
+      "start_frame": 2980,
+      "end_frame": 3017,
+      "start_pos": [
+        1.852,
+        -5.72,
+        1.966
+      ],
+      "landed_pos": [
+        2.038,
+        -7.9559,
+        0.2004
+      ],
+      "restitution": 0.289,
+      "cleared_1932": true,
+      "frames_count": 38
+    },
+    {
+      "block": "S4_Fall_W1_V704_04",
+      "start_frame": 2988,
+      "end_frame": 3016,
+      "start_pos": [
+        0.841,
+        -5.72,
+        1.469
+      ],
+      "landed_pos": [
+        1.1403,
+        -6.7335,
+        0.2888
+      ],
+      "restitution": 0.246,
+      "cleared_1932": true,
+      "frames_count": 29
+    },
+    {
+      "block": "S4_Fall_W1_V704_05",
+      "start_frame": 2995,
+      "end_frame": 3026,
+      "start_pos": [
+        1.691,
+        -5.72,
+        1.786
+      ],
+      "landed_pos": [
+        1.5079,
+        -6.7157,
+        0.2867
+      ],
+      "restitution": 0.255,
+      "cleared_1932": true,
+      "frames_count": 32
+    },
+    {
+      "block": "S4_Fall_W1_V704_06",
+      "start_frame": 3003,
+      "end_frame": 3029,
+      "start_pos": [
+        1.458,
+        -5.72,
+        0.965
+      ],
+      "landed_pos": [
+        1.1266,
+        -6.4887,
+        0.2526
+      ],
+      "restitution": 0.316,
+      "cleared_1932": true,
+      "frames_count": 27
+    },
+    {
+      "block": "S4_Fall_W1_V704_07",
+      "start_frame": 3012,
+      "end_frame": 3043,
+      "start_pos": [
+        0.843,
+        -5.72,
+        1.863
+      ],
+      "landed_pos": [
+        0.615,
+        -6.7846,
+        0.2743
+      ],
+      "restitution": 0.232,
+      "cleared_1932": true,
+      "frames_count": 32
+    },
+    {
+      "block": "S4_Fall_W1_V704_08",
+      "start_frame": 3021,
+      "end_frame": 3045,
+      "start_pos": [
+        1.84,
+        -5.72,
+        0.759
+      ],
+      "landed_pos": [
+        2.0277,
+        -6.5799,
+        0.2577
+      ],
+      "restitution": 0.256,
+      "cleared_1932": true,
+      "frames_count": 25
+    },
+    {
+      "block": "S4_Fall_W1_V704_09",
+      "start_frame": 3023,
+      "end_frame": 3052,
+      "start_pos": [
+        1.351,
+        -5.72,
+        1.457
+      ],
+      "landed_pos": [
+        1.5615,
+        -7.3622,
+        0.2008
+      ],
+      "restitution": 0.232,
+      "cleared_1932": true,
+      "frames_count": 30
+    },
+    {
+      "block": "S4_Fall_W1_V704_10",
+      "start_frame": 3030,
+      "end_frame": 3056,
+      "start_pos": [
+        0.825,
+        -5.72,
+        0.68
+      ],
+      "landed_pos": [
+        1.0132,
+        -6.9211,
+        0.2346
+      ],
+      "restitution": 0.314,
+      "cleared_1932": true,
+      "frames_count": 27
+    },
+    {
+      "block": "S4_Fall_W1_V704_11",
+      "start_frame": 3033,
+      "end_frame": 3059,
+      "start_pos": [
+        1.309,
+        -5.72,
+        1.179
+      ],
+      "landed_pos": [
+        1.4841,
+        -6.5358,
+        0.3216
+      ],
+      "restitution": 0.29,
+      "cleared_1932": true,
+      "frames_count": 27
+    },
+    {
+      "block": "S4_Fall_W2_Roof_00",
+      "start_frame": 3092,
+      "end_frame": 3141,
+      "start_pos": [
+        9.187,
+        -1.026,
+        4.553
+      ],
+      "landed_pos": [
+        11.3395,
+        -0.5427,
+        0.2093
+      ],
+      "restitution": 0.274,
+      "cleared_1932": true,
+      "frames_count": 50
+    },
+    {
+      "block": "S4_Fall_W2_Roof_01",
+      "start_frame": 3092,
+      "end_frame": 3141,
+      "start_pos": [
+        10.797,
+        0.995,
+        5.073
+      ],
+      "landed_pos": [
+        13.3281,
+        0.3098,
+        0.1902
+      ],
+      "restitution": 0.234,
+      "cleared_1932": true,
+      "frames_count": 50
+    },
+    {
+      "block": "S4_Fall_W2_Roof_02",
+      "start_frame": 3103,
+      "end_frame": 3153,
+      "start_pos": [
+        9.343,
+        -1.636,
+        5.2
+      ],
+      "landed_pos": [
+        12.726,
+        -1.0887,
+        0.2296
+      ],
+      "restitution": 0.233,
+      "cleared_1932": true,
+      "frames_count": 51
+    },
+    {
+      "block": "S4_Fall_W2_Roof_03",
+      "start_frame": 3103,
+      "end_frame": 3151,
+      "start_pos": [
+        10.781,
+        -1.012,
+        4.849
+      ],
+      "landed_pos": [
+        13.5444,
+        -0.2029,
+        0.1755
+      ],
+      "restitution": 0.236,
+      "cleared_1932": true,
+      "frames_count": 49
+    },
+    {
+      "block": "S4_Fall_W2_Roof_04",
+      "start_frame": 3100,
+      "end_frame": 3147,
+      "start_pos": [
+        9.444,
+        -1.151,
+        4.828
+      ],
+      "landed_pos": [
+        11.2686,
+        -3.0421,
+        0.1692
+      ],
+      "restitution": 0.227,
+      "cleared_1932": true,
+      "frames_count": 48
+    },
+    {
+      "block": "S4_Fall_W2_Roof_05",
+      "start_frame": 3106,
+      "end_frame": 3160,
+      "start_pos": [
+        9.863,
+        0.507,
+        4.658
+      ],
+      "landed_pos": [
+        14.3776,
+        2.136,
+        0.202
+      ],
+      "restitution": 0.317,
+      "cleared_1932": true,
+      "frames_count": 55
+    },
+    {
+      "block": "S4_Fall_W2_Roof_06",
+      "start_frame": 3110,
+      "end_frame": 3156,
+      "start_pos": [
+        10.955,
+        -0.791,
+        4.477
+      ],
+      "landed_pos": [
+        14.9764,
+        0.4917,
+        0.2312
+      ],
+      "restitution": 0.232,
+      "cleared_1932": true,
+      "frames_count": 47
+    },
+    {
+      "block": "S4_Fall_W2_Roof_07",
+      "start_frame": 3120,
+      "end_frame": 3173,
+      "start_pos": [
+        9.055,
+        -1.557,
+        5.644
+      ],
+      "landed_pos": [
+        12.5008,
+        -3.1965,
+        0.1656
+      ],
+      "restitution": 0.266,
+      "cleared_1932": true,
+      "frames_count": 54
+    },
+    {
+      "block": "S4_Fall_W2_Roof_08",
+      "start_frame": 3125,
+      "end_frame": 3177,
+      "start_pos": [
+        11.095,
+        1.639,
+        4.933
+      ],
+      "landed_pos": [
+        13.8237,
+        3.2198,
+        0.2339
+      ],
+      "restitution": 0.285,
+      "cleared_1932": true,
+      "frames_count": 53
+    },
+    {
+      "block": "S4_Fall_W2_Roof_09",
+      "start_frame": 3120,
+      "end_frame": 3167,
+      "start_pos": [
+        9.424,
+        -1.123,
+        4.452
+      ],
+      "landed_pos": [
+        12.1478,
+        -2.0466,
+        0.1766
+      ],
+      "restitution": 0.222,
+      "cleared_1932": true,
+      "frames_count": 48
+    },
+    {
+      "block": "S4_Fall_W2_Roof_10",
+      "start_frame": 3126,
+      "end_frame": 3193,
+      "start_pos": [
+        6.97,
+        -3.411,
+        8.767
+      ],
+      "landed_pos": [
+        8.8514,
+        -7.0844,
+        0.1954
+      ],
+      "restitution": 0.287,
+      "cleared_1932": true,
+      "frames_count": 68
+    },
+    {
+      "block": "S4_Fall_W2_Roof_11",
+      "start_frame": 3129,
+      "end_frame": 3192,
+      "start_pos": [
+        4.08,
+        -3.779,
+        7.456
+      ],
+      "landed_pos": [
+        3.3536,
+        -6.3992,
+        0.2836
+      ],
+      "restitution": 0.301,
+      "cleared_1932": true,
+      "frames_count": 64
+    },
+    {
+      "block": "S4_Fall_W2_Roof_12",
+      "start_frame": 3139,
+      "end_frame": 3199,
+      "start_pos": [
+        6.221,
+        -3.306,
+        7.734
+      ],
+      "landed_pos": [
+        6.5362,
+        -8.5559,
+        0.2423
+      ],
+      "restitution": 0.257,
+      "cleared_1932": true,
+      "frames_count": 61
+    },
+    {
+      "block": "S4_Fall_W2_Roof_13",
+      "start_frame": 3138,
+      "end_frame": 3199,
+      "start_pos": [
+        5.972,
+        -2.817,
+        8.205
+      ],
+      "landed_pos": [
+        4.6933,
+        -7.2314,
+        0.1866
+      ],
+      "restitution": 0.245,
+      "cleared_1932": true,
+      "frames_count": 62
+    },
+    {
+      "block": "S4_Fall_W2_Roof_14",
+      "start_frame": 3139,
+      "end_frame": 3198,
+      "start_pos": [
+        6.425,
+        -3.414,
+        8.46
+      ],
+      "landed_pos": [
+        6.7937,
+        -6.5023,
+        0.3195
+      ],
+      "restitution": 0.25,
+      "cleared_1932": true,
+      "frames_count": 60
+    },
+    {
+      "block": "S4_Fall_W2_Roof_15",
+      "start_frame": 3153,
+      "end_frame": 3218,
+      "start_pos": [
+        4.426,
+        -3.111,
+        8.746
+      ],
+      "landed_pos": [
+        4.9578,
+        -7.1081,
+        0.2289
+      ],
+      "restitution": 0.275,
+      "cleared_1932": true,
+      "frames_count": 66
+    },
+    {
+      "block": "S4_Fall_W2_Roof_16",
+      "start_frame": 3154,
+      "end_frame": 3215,
+      "start_pos": [
+        6.929,
+        -3.215,
+        8.644
+      ],
+      "landed_pos": [
+        6.449,
+        -7.6662,
+        0.2263
+      ],
+      "restitution": 0.242,
+      "cleared_1932": true,
+      "frames_count": 62
+    },
+    {
+      "block": "S4_Fall_W2_Roof_17",
+      "start_frame": 3156,
+      "end_frame": 3210,
+      "start_pos": [
+        4.314,
+        -2.38,
+        7.213
+      ],
+      "landed_pos": [
+        4.2394,
+        -4.9147,
+        1.4198
+      ],
+      "restitution": 0.29,
+      "cleared_1932": true,
+      "frames_count": 55
+    },
+    {
+      "block": "S4_Fall_W2_Roof_18",
+      "start_frame": 3156,
+      "end_frame": 3214,
+      "start_pos": [
+        2.745,
+        1.687,
+        7.747
+      ],
+      "landed_pos": [
+        5.5612,
+        1.4529,
+        1.4264
+      ],
+      "restitution": 0.282,
+      "cleared_1932": true,
+      "frames_count": 59
+    },
+    {
+      "block": "S4_Fall_W2_Roof_19",
+      "start_frame": 3163,
+      "end_frame": 3218,
+      "start_pos": [
+        0.922,
+        0.513,
+        8.35
+      ],
+      "landed_pos": [
+        5.1465,
+        0.4967,
+        1.4573
+      ],
+      "restitution": 0.246,
+      "cleared_1932": true,
+      "frames_count": 56
+    },
+    {
+      "block": "S4_Fall_W2_Roof_20",
+      "start_frame": 3169,
+      "end_frame": 3221,
+      "start_pos": [
+        7.214,
+        1.961,
+        6.65
+      ],
+      "landed_pos": [
+        9.7745,
+        0.9437,
+        0.208
+      ],
+      "restitution": 0.224,
+      "cleared_1932": true,
+      "frames_count": 53
+    },
+    {
+      "block": "S4_Fall_W2_Roof_21",
+      "start_frame": 3175,
+      "end_frame": 3233,
+      "start_pos": [
+        6.079,
+        0.988,
+        6.62
+      ],
+      "landed_pos": [
+        10.4181,
+        2.307,
+        0.2408
+      ],
+      "restitution": 0.276,
+      "cleared_1932": true,
+      "frames_count": 59
+    },
+    {
+      "block": "S4_Fall_W2_Roof_22",
+      "start_frame": 3176,
+      "end_frame": 3229,
+      "start_pos": [
+        2.596,
+        -1.172,
+        6.985
+      ],
+      "landed_pos": [
+        1.9895,
+        -1.9613,
+        1.4511
+      ],
+      "restitution": 0.306,
+      "cleared_1932": true,
+      "frames_count": 54
+    },
+    {
+      "block": "S4_Fall_W2_Roof_23",
+      "start_frame": 3179,
+      "end_frame": 3231,
+      "start_pos": [
+        0.638,
+        -0.189,
+        7.112
+      ],
+      "landed_pos": [
+        1.555,
+        -0.1541,
+        1.4787
+      ],
+      "restitution": 0.286,
+      "cleared_1932": true,
+      "frames_count": 53
+    },
+    {
+      "block": "S4_Fall_W2_Roof_24",
+      "start_frame": 3177,
+      "end_frame": 3231,
+      "start_pos": [
+        1.092,
+        -0.238,
+        7.589
+      ],
+      "landed_pos": [
+        1.7946,
+        -0.012,
+        1.4676
+      ],
+      "restitution": 0.262,
+      "cleared_1932": true,
+      "frames_count": 55
+    },
+    {
+      "block": "S4_Fall_W2_Roof_25",
+      "start_frame": 3186,
+      "end_frame": 3240,
+      "start_pos": [
+        4.129,
+        -1.275,
+        6.688
+      ],
+      "landed_pos": [
+        3.8361,
+        -2.2048,
+        1.3946
+      ],
+      "restitution": 0.302,
+      "cleared_1932": true,
+      "frames_count": 55
+    },
+    {
+      "block": "S4_Fall_W2_Roof_26",
+      "start_frame": 3185,
+      "end_frame": 3235,
+      "start_pos": [
+        2.65,
+        -0.073,
+        7.268
+      ],
+      "landed_pos": [
+        1.73,
+        -0.2496,
+        1.4227
+      ],
+      "restitution": 0.241,
+      "cleared_1932": true,
+      "frames_count": 51
+    },
+    {
+      "block": "S4_Fall_W2_Roof_27",
+      "start_frame": 3193,
+      "end_frame": 3246,
+      "start_pos": [
+        3.532,
+        -0.539,
+        7.72
+      ],
+      "landed_pos": [
+        3.877,
+        0.476,
+        1.399
+      ],
+      "restitution": 0.262,
+      "cleared_1932": true,
+      "frames_count": 54
+    },
+    {
+      "block": "S4_Fall_W2_Roof_28",
+      "start_frame": 3199,
+      "end_frame": 3242,
+      "start_pos": [
+        2.479,
+        1.077,
+        6.101
+      ],
+      "landed_pos": [
+        3.3708,
+        0.9905,
+        1.427
+      ],
+      "restitution": 0.222,
+      "cleared_1932": true,
+      "frames_count": 44
+    },
+    {
+      "block": "S4_Fall_W2_Roof_29",
+      "start_frame": 3199,
+      "end_frame": 3256,
+      "start_pos": [
+        1.732,
+        0.871,
+        7.632
+      ],
+      "landed_pos": [
+        1.9384,
+        1.8801,
+        1.4282
+      ],
+      "restitution": 0.306,
+      "cleared_1932": true,
+      "frames_count": 58
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_00",
+      "start_frame": 3211,
+      "end_frame": 3326,
+      "start_pos": [
+        -3.972,
+        -4.65,
+        8.266
+      ],
+      "landed_pos": [
+        -5.829,
+        -10.4066,
+        -5.0378
+      ],
+      "restitution": 0.291,
+      "cleared_1932": true,
+      "frames_count": 116
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_01",
+      "start_frame": 3218,
+      "end_frame": 3320,
+      "start_pos": [
+        -5.019,
+        -4.65,
+        8.134
+      ],
+      "landed_pos": [
+        -6.555,
+        -12.5962,
+        -7.5609
+      ],
+      "restitution": 0.25,
+      "cleared_1932": false,
+      "frames_count": 103
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_02",
+      "start_frame": 3222,
+      "end_frame": 3320,
+      "start_pos": [
+        -5.03,
+        -4.65,
+        8.008
+      ],
+      "landed_pos": [
+        -5.255,
+        -10.462,
+        -5.1283
+      ],
+      "restitution": 0.243,
+      "cleared_1932": true,
+      "frames_count": 99
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_03",
+      "start_frame": 3231,
+      "end_frame": 3346,
+      "start_pos": [
+        -3.924,
+        -4.65,
+        8.59
+      ],
+      "landed_pos": [
+        -2.9189,
+        -11.8708,
+        -6.7321
+      ],
+      "restitution": 0.306,
+      "cleared_1932": false,
+      "frames_count": 116
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_04",
+      "start_frame": 3229,
+      "end_frame": 3344,
+      "start_pos": [
+        -4.199,
+        -4.65,
+        8.867
+      ],
+      "landed_pos": [
+        -6.0449,
+        -10.0893,
+        -4.4187
+      ],
+      "restitution": 0.313,
+      "cleared_1932": true,
+      "frames_count": 116
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_05",
+      "start_frame": 3235,
+      "end_frame": 3334,
+      "start_pos": [
+        -4.377,
+        -4.65,
+        8.46
+      ],
+      "landed_pos": [
+        -2.7138,
+        -11.2859,
+        -6.0475
+      ],
+      "restitution": 0.224,
+      "cleared_1932": false,
+      "frames_count": 100
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_06",
+      "start_frame": 3242,
+      "end_frame": 3345,
+      "start_pos": [
+        -4.319,
+        -4.65,
+        7.659
+      ],
+      "landed_pos": [
+        -4.1208,
+        -12.6604,
+        -7.6591
+      ],
+      "restitution": 0.257,
+      "cleared_1932": true,
+      "frames_count": 104
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_07",
+      "start_frame": 3247,
+      "end_frame": 3313,
+      "start_pos": [
+        -5.082,
+        -4.65,
+        8.288
+      ],
+      "landed_pos": [
+        -5.729,
+        -8.3556,
+        0.1851
+      ],
+      "restitution": 0.309,
+      "cleared_1932": false,
+      "frames_count": 67
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_08",
+      "start_frame": 3258,
+      "end_frame": 3321,
+      "start_pos": [
+        -1.15,
+        0.647,
+        9.115
+      ],
+      "landed_pos": [
+        3.6959,
+        2.3441,
+        1.4688
+      ],
+      "restitution": 0.269,
+      "cleared_1932": true,
+      "frames_count": 64
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_09",
+      "start_frame": 3257,
+      "end_frame": 3320,
+      "start_pos": [
+        -1.15,
+        0.671,
+        10.391
+      ],
+      "landed_pos": [
+        1.933,
+        2.6358,
+        1.4378
+      ],
+      "restitution": 0.265,
+      "cleared_1932": true,
+      "frames_count": 64
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_10",
+      "start_frame": 3264,
+      "end_frame": 3331,
+      "start_pos": [
+        -1.15,
+        0.795,
+        10.27
+      ],
+      "landed_pos": [
+        3.047,
+        -0.0257,
+        1.4581
+      ],
+      "restitution": 0.285,
+      "cleared_1932": true,
+      "frames_count": 68
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_11",
+      "start_frame": 3269,
+      "end_frame": 3334,
+      "start_pos": [
+        -1.15,
+        -0.99,
+        9.238
+      ],
+      "landed_pos": [
+        3.2994,
+        -2.4686,
+        1.4656
+      ],
+      "restitution": 0.304,
+      "cleared_1932": true,
+      "frames_count": 66
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_12",
+      "start_frame": 3271,
+      "end_frame": 3342,
+      "start_pos": [
+        -1.15,
+        0.622,
+        11.442
+      ],
+      "landed_pos": [
+        4.9988,
+        2.0285,
+        1.4346
+      ],
+      "restitution": 0.293,
+      "cleared_1932": true,
+      "frames_count": 72
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_13",
+      "start_frame": 3276,
+      "end_frame": 3343,
+      "start_pos": [
+        -1.15,
+        -0.549,
+        10.839
+      ],
+      "landed_pos": [
+        4.4362,
+        0.1004,
+        1.411
+      ],
+      "restitution": 0.274,
+      "cleared_1932": true,
+      "frames_count": 68
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_14",
+      "start_frame": 3284,
+      "end_frame": 3344,
+      "start_pos": [
+        -1.15,
+        0.713,
+        9.344
+      ],
+      "landed_pos": [
+        4.4098,
+        1.0382,
+        1.4014
+      ],
+      "restitution": 0.264,
+      "cleared_1932": true,
+      "frames_count": 61
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_15",
+      "start_frame": 3288,
+      "end_frame": 3356,
+      "start_pos": [
+        -1.15,
+        -0.666,
+        10.777
+      ],
+      "landed_pos": [
+        3.5102,
+        0.2321,
+        1.4289
+      ],
+      "restitution": 0.27,
+      "cleared_1932": true,
+      "frames_count": 69
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_16",
+      "start_frame": 3287,
+      "end_frame": 3355,
+      "start_pos": [
+        -8.55,
+        -0.671,
+        10.31
+      ],
+      "landed_pos": [
+        -12.4535,
+        -2.6065,
+        -0.2641
+      ],
+      "restitution": 0.245,
+      "cleared_1932": false,
+      "frames_count": 69
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_17",
+      "start_frame": 3298,
+      "end_frame": 3367,
+      "start_pos": [
+        -8.55,
+        0.362,
+        12.421
+      ],
+      "landed_pos": [
+        -13.4943,
+        1.1376,
+        1.2657
+      ],
+      "restitution": 0.273,
+      "cleared_1932": false,
+      "frames_count": 70
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_18",
+      "start_frame": 3302,
+      "end_frame": 3373,
+      "start_pos": [
+        -8.55,
+        0.512,
+        13.578
+      ],
+      "landed_pos": [
+        -12.3236,
+        -1.9249,
+        0.8996
+      ],
+      "restitution": 0.252,
+      "cleared_1932": false,
+      "frames_count": 72
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_19",
+      "start_frame": 3308,
+      "end_frame": 3379,
+      "start_pos": [
+        -8.55,
+        0.253,
+        13.031
+      ],
+      "landed_pos": [
+        -12.3438,
+        1.7086,
+        1.1994
+      ],
+      "restitution": 0.26,
+      "cleared_1932": false,
+      "frames_count": 72
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_20",
+      "start_frame": 3308,
+      "end_frame": 3366,
+      "start_pos": [
+        -8.55,
+        0.318,
+        10.293
+      ],
+      "landed_pos": [
+        -12.9582,
+        1.4277,
+        1.2659
+      ],
+      "restitution": 0.233,
+      "cleared_1932": false,
+      "frames_count": 59
+    },
+    {
+      "block": "S4_Fall_W3_Shikhara_21",
+      "start_frame": 3321,
+      "end_frame": 3389,
+      "start_pos": [
+        -8.55,
+        -0.476,
+        9.797
+      ],
+      "landed_pos": [
+        -11.622,
+        0.4878,
+        0.8029
+      ],
+      "restitution": 0.314,
+      "cleared_1932": false,
+      "frames_count": 69
+    }
+  ]
+}

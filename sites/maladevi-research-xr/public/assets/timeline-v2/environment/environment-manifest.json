@@ -1,0 +1,1685 @@
+{
+  "version": "v14",
+  "coordinate_system": "Three.js right-handed Y-up meters (+X East, +Y Up, +Z South; temple terrace Y=0.05m)",
+  "dem_source": {
+    "primary_dem": "AWS Mapzen Terrarium 30m Global DEM (SRTM/AW3D30/Copernicus blend, zoom 14 tiles)",
+    "cross_check_dem": "Open-Meteo Copernicus DEM GLO-90/30 spot check at Maladevi (509.0m), East valley +650m (454.0m, -55.0m), West -880m (441.0m, -68.0m)",
+    "drone_calibration": "50 site-verified DJI Air 2S SRT telemetry files + 154 XMP altitudes (29 Aug 2026): terrace datum Y=0.0m (~524.2m DJI baro), upper North cliff plateau Y=+19.4m (543.6m DJI), retaining apron Y=-5.5m",
+    "provenance_category": "Documented"
+  },
+  "dem_bounds_xz": [
+    -2000.0,
+    -2000.0,
+    2000.0,
+    2000.0
+  ],
+  "recommended_camera_far": 4500.0,
+  "replacesLegacyHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy",
+    "hyper-vindhyan-cliff-boulders",
+    "hyper-hillside-foliage"
+  ],
+  "textures": {
+    "terrain_albedo": "textures/terrain-albedo-2k.jpg",
+    "terrain_normal": "textures/terrain-normal-2k.png",
+    "terrain_splat": "textures/terrain-splat-2k.png",
+    "cliff_albedo": "textures/rock-strata-albedo-2k.jpg",
+    "cliff_normal": "textures/rock-strata-normal-2k.png",
+    "cliff_rough_ao": "textures/rock-strata-rough-ao-2k.png",
+    "bark_albedo": "textures/bark-vindhyan-albedo-1k.jpg",
+    "bark_normal": "textures/bark-vindhyan-normal-1k.png",
+    "leaf_atlas_albedo": "textures/leaf-atlas-albedo.jpg",
+    "leaf_atlas_alpha": "textures/leaf-atlas-alpha.png"
+  },
+  "terrain": [
+    {
+      "file": "gyaraspur-terrain-real.mxr.gz",
+      "format": "mxr",
+      "vertices": 51076,
+      "triangles": 101250,
+      "bytes": 1291088,
+      "bounds": [
+        -2000.0,
+        -56.625,
+        -2000.0,
+        2000.0,
+        102.8773,
+        2000.0
+      ],
+      "id": "gyaraspur-terrain-real",
+      "materialKey": "gyaraspur_terrain",
+      "activeRange": [
+        0.0,
+        1.0
+      ],
+      "replacesBaseTerrain": true,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Gyaraspur Twin-Hill Valley Topography",
+        "name_hi": "\u0917\u094d\u092f\u093e\u0930\u0938\u092a\u0941\u0930 \u091c\u0941\u0921\u093c\u0935\u093e\u0902 \u092a\u0939\u093e\u0921\u093c\u0940 \u0914\u0930 \u0918\u093e\u091f\u0940 \u0938\u094d\u0925\u0932\u093e\u0915\u0943\u0924\u093f",
+        "category": "geology",
+        "period_en": "Real DEM Topography (23.6588\u00b0N, 78.1137\u00b0E)",
+        "period_hi": "\u0935\u093e\u0938\u094d\u0924\u0935\u093f\u0915 \u0921\u0940\u0908\u090f\u092e \u0938\u094d\u0925\u0932\u093e\u0915\u0943\u0924\u093f (23.6588\u00b0\u0909., 78.1137\u00b0\u092a\u0942.)",
+        "material_en": "Upper Vindhyan sandstone ridge, Malwa alluvial valley basin & opposite forested mesa",
+        "material_hi": "\u090a\u092a\u0930\u0940 \u0935\u093f\u0902\u0927\u094d\u092f\u0928 \u092c\u0932\u0941\u0906 \u092a\u0924\u094d\u0925\u0930 \u0915\u091f\u0915, \u092e\u093e\u0932\u0935\u093e \u0918\u093e\u091f\u0940 \u0914\u0930 \u0938\u093e\u092e\u0928\u0947 \u0915\u0940 \u0935\u0928-\u0906\u091a\u094d\u091b\u093e\u0926\u093f\u0924 \u092a\u0939\u093e\u0921\u093c\u0940",
+        "significance_en": "Mala Devi sits perched on the steep eastern flank of the western Gyaraspur sandstone ridge overlooking the town, Mansarovar reservoir, and opposite Vindhyan ridge.",
+        "significance_hi": "\u092e\u093e\u0932\u093e\u0926\u0947\u0935\u0940 \u092e\u0902\u0926\u093f\u0930 \u092a\u0936\u094d\u091a\u093f\u092e\u0940 \u0917\u094d\u092f\u093e\u0930\u0938\u092a\u0941\u0930 \u092a\u0939\u093e\u0921\u093c\u0940 \u0915\u0940 \u092a\u0942\u0930\u094d\u0935\u0940 \u0922\u0932\u093e\u0928 \u092a\u0930 \u0938\u094d\u0925\u093f\u0924 \u0939\u0948, \u091c\u0939\u093e\u0901 \u0938\u0947 \u0917\u094d\u092f\u093e\u0930\u0938\u092a\u0941\u0930 \u0928\u0917\u0930, \u0924\u093e\u0932\u093e\u092c \u0914\u0930 \u092a\u0942\u0930\u094d\u0935\u0940 \u092a\u0939\u093e\u0921\u093c\u0940 \u0915\u093e \u092d\u0935\u094d\u092f \u0926\u0943\u0936\u094d\u092f \u0926\u093f\u0916\u093e\u0908 \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
+        "original_condition_en": "Natural forested sandstone hill slope overlooking ancient trade valley.",
+        "original_condition_hi": "\u092a\u094d\u0930\u093e\u091a\u0940\u0928 \u0935\u094d\u092f\u093e\u092a\u093e\u0930\u093f\u0915 \u0918\u093e\u091f\u0940 \u0915\u0947 \u090a\u092a\u0930 \u0938\u094d\u0925\u093f\u0924 \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u0935\u0928-\u0906\u091a\u094d\u091b\u093e\u0926\u093f\u0924 \u092a\u0939\u093e\u0921\u093c\u0940\u0964",
+        "damage_restoration_en": "Preserved natural ridge contour calibrated to 30m Terrarium DEM and 50 DJI Air 2S SRT flights.",
+        "damage_restoration_hi": "30 \u092e\u0940. \u0921\u0940\u0908\u090f\u092e \u0914\u0930 50 \u0921\u0940\u091c\u0947\u0906\u0908 \u0921\u094d\u0930\u094b\u0928 \u0909\u0921\u093c\u093e\u0928\u094b\u0902 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924 \u0935\u093e\u0938\u094d\u0924\u0935\u093f\u0915 \u0938\u094d\u0925\u0932\u093e\u0915\u0943\u0924\u093f\u0964",
+        "provenance": "Documented",
+        "citation": "AWS Mapzen Terrarium DEM z=14 + 50 DJI Air 2S SRT logs (29 Aug 2026)",
+        "photoUrl": "/media/photo/IMG-117.jpg",
+        "photoCaption": "Gyaraspur ridge and eastern valley plain vista"
+      }
+    },
+    {
+      "file": "gyaraspur-terrain-preconstruction-overlay.mxr.gz",
+      "format": "mxr",
+      "vertices": 9936,
+      "triangles": 19474,
+      "bytes": 251271,
+      "bounds": [
+        -46.0,
+        -27.8694,
+        -40.0,
+        50.0,
+        21.1326,
+        36.0
+      ],
+      "id": "gyaraspur-terrain-preconstruction-overlay",
+      "materialKey": "gyaraspur_terrain",
+      "activeRange": [
+        0.0,
+        0.115
+      ],
+      "retireRange": [
+        0.068,
+        0.125
+      ],
+      "replacesBaseTerrain": false,
+      "provenance": "Inferred"
+    }
+  ],
+  "geology": [
+    {
+      "file": "cliff-strata-north.mxr.gz",
+      "format": "mxr",
+      "vertices": 224832,
+      "triangles": 74944,
+      "bytes": 3397866,
+      "bounds": [
+        -25.2235,
+        -1.3037,
+        -22.7647,
+        41.3327,
+        18.4669,
+        -4.618
+      ],
+      "id": "cliff-strata-north",
+      "materialKey": "cliff_strata",
+      "activeRange": [
+        0.04,
+        1.0
+      ],
+      "replacesBaseCliff": true,
+      "preserveRock33": true,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "North Upper Vindhyan Stratified Cliff Escarpment",
+        "name_hi": "\u0909\u0924\u094d\u0924\u0930 \u090a\u092a\u0930\u0940 \u0935\u093f\u0902\u0927\u094d\u092f\u0928 \u0938\u094d\u0924\u0930\u093f\u0924 \u092c\u0932\u0941\u0906 \u092a\u0924\u094d\u0925\u0930 \u091a\u091f\u094d\u091f\u093e\u0928",
+        "category": "geology",
+        "period_en": "Proterozoic Vindhyan Supergroup (quarried c. 850 CE)",
+        "period_hi": "\u092a\u094d\u0930\u094b\u091f\u0947\u0930\u094b\u091c\u093c\u094b\u0907\u0915 \u0935\u093f\u0902\u0927\u094d\u092f\u0928 \u092e\u0939\u093e\u0938\u092e\u0942\u0939 (\u0932\u0917\u092d\u0917 850 \u0908. \u092e\u0947\u0902 \u0924\u0930\u093e\u0936\u0940 \u0917\u0908)",
+        "material_en": "Horizontally bedded quartzitic Upper Vindhyan sandstone with iron-manganese patina",
+        "material_hi": "\u0915\u094d\u0937\u0948\u0924\u093f\u091c \u0938\u094d\u0924\u0930\u093f\u0924 \u0915\u094d\u0935\u093e\u0930\u094d\u091f\u094d\u091c\u093c\u093e\u0907\u091f\u093f\u0915 \u090a\u092a\u0930\u0940 \u0935\u093f\u0902\u0927\u094d\u092f\u0928 \u092c\u0932\u0941\u0906 \u092a\u0924\u094d\u0925\u0930",
+        "significance_en": "Natural cliff face cut back in the late 9th century to seat the Mala Devi Temple partially within living bedrock.",
+        "significance_hi": "9\u0935\u0940\u0902 \u0936\u0924\u093e\u092c\u094d\u0926\u0940 \u0915\u0947 \u0909\u0924\u094d\u0924\u0930\u093e\u0930\u094d\u0927 \u092e\u0947\u0902 \u092e\u093e\u0932\u093e\u0926\u0947\u0935\u0940 \u092e\u0902\u0926\u093f\u0930 \u0915\u094b \u091c\u0940\u0935\u093f\u0924 \u091a\u091f\u094d\u091f\u093e\u0928 \u092e\u0947\u0902 \u0906\u0902\u0936\u093f\u0915 \u0930\u0942\u092a \u0938\u0947 \u0938\u094d\u0925\u093e\u092a\u093f\u0924 \u0915\u0930\u0928\u0947 \u0939\u0947\u0924\u0941 \u0915\u093e\u091f\u0940 \u0917\u0908 \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u091a\u091f\u094d\u091f\u093e\u0928\u0964",
+        "original_condition_en": "Continuous stratified hill escarpment rising +19.4 m to the 543.6 m ASL hilltop plateau.",
+        "original_condition_hi": "543.6 \u092e\u0940. \u090a\u0901\u091a\u0947 \u092a\u0920\u093e\u0930 \u0924\u0915 +19.4 \u092e\u0940. \u0909\u0920\u0924\u0940 \u0938\u0924\u0924 \u0938\u094d\u0924\u0930\u093f\u0924 \u091a\u091f\u094d\u091f\u093e\u0928\u0964",
+        "damage_restoration_en": "Quarried vertically on lower Tier 1; upper horizontal bedding strata survive intact with monsoon weathering and grasses.",
+        "damage_restoration_hi": "\u0928\u093f\u091a\u0932\u0947 \u0938\u094d\u0924\u0930 \u092a\u0930 \u092e\u0902\u0926\u093f\u0930 \u0939\u0947\u0924\u0941 \u0915\u091f\u093e\u0928; \u090a\u092a\u0930\u0940 \u0915\u094d\u0937\u0948\u0924\u093f\u091c \u092a\u0930\u0924\u0947\u0902 \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u0930\u0942\u092a \u0938\u0947 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0939\u0948\u0902\u0964",
+        "provenance": "Documented",
+        "citation": "29 Aug 2026 DJI Air 2S Survey (DJI_0003, DJI_0004, DJI_0289, 50 SRT logs)",
+        "photoUrl": "/media/photo/IMG-188.jpg",
+        "photoCaption": "Stratified Upper Vindhyan escarpment behind Mala Devi Temple"
+      }
+    },
+    {
+      "file": "cliff-strata-west-rock33.mxr.gz",
+      "format": "mxr",
+      "vertices": 53820,
+      "triangles": 17940,
+      "bytes": 825388,
+      "bounds": [
+        -26.5841,
+        -3.5883,
+        -10.3324,
+        -9.4152,
+        13.9193,
+        10.7982
+      ],
+      "id": "cliff-strata-west-rock33",
+      "materialKey": "cliff_strata",
+      "activeRange": [
+        0.04,
+        1.0
+      ],
+      "replacesBaseCliff": false,
+      "preserveRock33": true,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "West Rear Rock33 Living Bedrock Junction",
+        "name_hi": "\u092a\u0936\u094d\u091a\u093f\u092e\u0940 \u0930\u0949\u0915-33 \u091c\u0940\u0935\u093f\u0924 \u091a\u091f\u094d\u091f\u093e\u0928 \u0938\u0902\u0927\u093f",
+        "category": "geology",
+        "period_en": "Proterozoic Bedrock / c. 850\u2013890 CE Temple Integration",
+        "period_hi": "\u092a\u094d\u0930\u094b\u091f\u0947\u0930\u094b\u091c\u093c\u094b\u0907\u0915 \u091a\u091f\u094d\u091f\u093e\u0928 / \u0932\u0917\u092d\u0917 850\u2013890 \u0908. \u092e\u0902\u0926\u093f\u0930 \u0938\u092e\u093e\u092f\u094b\u091c\u0928",
+        "material_en": "Iron-stained massive quartzitic Vindhyan sandstone locked into West sanctuary masonry",
+        "material_hi": "\u092a\u0936\u094d\u091a\u093f\u092e\u0940 \u0917\u0930\u094d\u092d\u0917\u0943\u0939 \u091a\u093f\u0928\u093e\u0908 \u0938\u0947 \u091c\u0941\u0921\u093c\u0940 \u0935\u093f\u0936\u093e\u0932 \u0935\u093f\u0902\u0927\u094d\u092f\u0928 \u092c\u0932\u0941\u0906 \u091a\u091f\u094d\u091f\u093e\u0928",
+        "significance_en": "Demonstrates Mala Devi's rare rock-cut + structural hybrid construction: the rear sanctum and NW ambulatory lock directly into living bedrock with zero gap.",
+        "significance_hi": "\u092e\u093e\u0932\u093e\u0926\u0947\u0935\u0940 \u092e\u0902\u0926\u093f\u0930 \u0915\u0940 \u0926\u0941\u0930\u094d\u0932\u092d \u0936\u0948\u0932\u0915\u0943\u0924 \u090f\u0935\u0902 \u0938\u0902\u0930\u091a\u0928\u093e\u0924\u094d\u092e\u0915 \u0938\u0902\u0915\u0930 \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0936\u0948\u0932\u0940 \u0915\u093e \u092a\u094d\u0930\u092e\u093e\u0923, \u091c\u0939\u093e\u0901 \u092a\u0936\u094d\u091a\u093f\u092e\u0940 \u0917\u0930\u094d\u092d\u0917\u0943\u0939 \u0938\u0940\u0927\u0947 \u091a\u091f\u094d\u091f\u093e\u0928 \u0938\u0947 \u091c\u0941\u0921\u093c\u093e \u0939\u0948\u0964",
+        "original_condition_en": "Solid bedrock face recessed vertically to receive rear walls and form the rock-cut sanctum ceiling.",
+        "original_condition_hi": "\u092a\u093f\u091b\u0932\u0940 \u0926\u0940\u0935\u093e\u0930\u094b\u0902 \u0914\u0930 \u0917\u0930\u094d\u092d\u0917\u0943\u0939 \u0915\u0940 \u0936\u0948\u0932\u0915\u0943\u0924 \u091b\u0924 \u0939\u0947\u0924\u0941 \u0924\u0930\u093e\u0936\u0940 \u0917\u0908 \u0920\u094b\u0938 \u091a\u091f\u094d\u091f\u093e\u0928\u0964",
+        "damage_restoration_en": "Structurally stable; retains iron-oxide sheen and natural seepage ledges (v11d Rock33 continuity preserved).",
+        "damage_restoration_hi": "\u0938\u0902\u0930\u091a\u0928\u093e\u0924\u094d\u092e\u0915 \u0930\u0942\u092a \u0938\u0947 \u0938\u0941\u0926\u0943\u0922\u093c; \u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u0932\u094c\u0939-\u0911\u0915\u094d\u0938\u093e\u0907\u0921 \u092a\u0930\u0924 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924\u0964",
+        "provenance": "Documented",
+        "citation": "Encyclopaedia of Jaina Studies Vol. 1 Fig. 58; 29 Aug 2026 DJI_0027 & DJI_0289",
+        "photoUrl": "/media/photo/IMG-188.jpg",
+        "photoCaption": "West Rear living rock contact behind sanctuary wall"
+      }
+    },
+    {
+      "file": "cliff-strata-preconstruction.mxr.gz",
+      "format": "mxr",
+      "vertices": 56184,
+      "triangles": 18728,
+      "bytes": 857448,
+      "bounds": [
+        -13.6463,
+        -7.0919,
+        -6.0648,
+        21.2729,
+        7.2241,
+        10.7978
+      ],
+      "id": "cliff-strata-preconstruction",
+      "materialKey": "cliff_strata",
+      "activeRange": [
+        0.0,
+        0.115
+      ],
+      "retireRange": [
+        0.068,
+        0.125
+      ],
+      "replacesBaseCliff": false,
+      "preserveRock33": false,
+      "provenance": "Inferred"
+    },
+    {
+      "file": "slope-outcrops-scree.mxr.gz",
+      "format": "mxr",
+      "vertices": 110688,
+      "triangles": 36896,
+      "bytes": 1685395,
+      "bounds": [
+        -32.4155,
+        -22.2683,
+        -19.4916,
+        50.2654,
+        17.3705,
+        31.4048
+      ],
+      "id": "slope-outcrops-scree",
+      "materialKey": "cliff_strata",
+      "activeRange": [
+        0.0,
+        1.0
+      ],
+      "replacesBaseCliff": false,
+      "preserveRock33": true,
+      "provenance": "Documented"
+    },
+    {
+      "file": "gravel-stones-instanced.mxri.gz",
+      "format": "mxri",
+      "vertices": 2400,
+      "triangles_per_instance": 800,
+      "instances": 420,
+      "triangles": 336000,
+      "bytes": 57736,
+      "bounds": [
+        -80.6697,
+        -39.4353,
+        -75.4419,
+        95.9178,
+        26.5301,
+        84.4247
+      ],
+      "id": "gravel-stones-instanced",
+      "materialKey": "cliff_strata",
+      "activeRange": [
+        0.0,
+        1.0
+      ],
+      "replacesBaseCliff": false,
+      "preserveRock33": true,
+      "qualityDensity": {
+        "low": 0.3,
+        "medium": 0.6,
+        "high": 0.85,
+        "ultra": 1.0
+      },
+      "provenance": "Illustrative"
+    }
+  ],
+  "vegetation": [
+    {
+      "file": "veg/pre-neem-banyan-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 1236,
+      "triangles_per_instance": 2046,
+      "instances": 7,
+      "triangles": 14322,
+      "bytes": 35207,
+      "bounds": [
+        -19.6144,
+        -1.8845,
+        -8.8679,
+        24.5772,
+        12.9558,
+        17.236
+      ],
+      "id": "pre-neem-banyan-bark",
+      "packKey": "pre-neem-banyan",
+      "species": "tree_neem_banyan",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.105,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.6,
+        "medium": 0.85,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-neem-banyan-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 1424,
+      "triangles_per_instance": 712,
+      "instances": 7,
+      "triangles": 4984,
+      "bytes": 23640,
+      "bounds": [
+        -21.8985,
+        4.3395,
+        -10.6731,
+        26.7152,
+        15.107,
+        19.6758
+      ],
+      "id": "pre-neem-banyan-foliage",
+      "packKey": "pre-neem-banyan",
+      "species": "tree_neem_banyan",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-neem-banyan-albedo.png",
+      "translucencyMap": "textures/foliage-neem-banyan-translucency.png",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.42,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.6,
+        "medium": 0.85,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-palash-dhak-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 431,
+      "triangles_per_instance": 720,
+      "instances": 10,
+      "triangles": 7200,
+      "bytes": 12904,
+      "bounds": [
+        -16.8815,
+        -1.0597,
+        -9.233,
+        21.9328,
+        11.8665,
+        14.7484
+      ],
+      "id": "pre-palash-dhak-bark",
+      "packKey": "pre-palash-dhak",
+      "species": "tree_palash_dhak",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.13,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.5,
+        "medium": 0.8,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-palash-dhak-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 736,
+      "triangles_per_instance": 368,
+      "instances": 10,
+      "triangles": 3680,
+      "bytes": 12790,
+      "bounds": [
+        -18.3595,
+        3.2637,
+        -10.9304,
+        23.6908,
+        13.7462,
+        16.3119
+      ],
+      "id": "pre-palash-dhak-foliage",
+      "packKey": "pre-palash-dhak",
+      "species": "tree_palash_dhak",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-palash-dhak-albedo.png",
+      "translucencyMap": "textures/foliage-palash-dhak-translucency.png",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.52,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.5,
+        "medium": 0.8,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-scrub-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 210,
+      "triangles_per_instance": 342,
+      "instances": 30,
+      "triangles": 10260,
+      "bytes": 7097,
+      "bounds": [
+        -15.6826,
+        -5.8813,
+        -9.0481,
+        22.3837,
+        11.8334,
+        12.736
+      ],
+      "id": "pre-scrub-bark",
+      "packKey": "pre-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.18,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.4,
+        "medium": 0.7,
+        "high": 0.9,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-scrub-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 320,
+      "triangles_per_instance": 160,
+      "instances": 30,
+      "triangles": 4800,
+      "bytes": 6505,
+      "bounds": [
+        -16.9114,
+        -5.1197,
+        -10.1318,
+        23.4403,
+        12.706,
+        13.9498
+      ],
+      "id": "pre-scrub-foliage",
+      "packKey": "pre-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "shrub",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-scrub-albedo.png",
+      "translucencyMap": "textures/foliage-scrub-translucency.png",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.72,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.4,
+        "medium": 0.7,
+        "high": 0.9,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/pre-grass-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 28,
+      "triangles_per_instance": 14,
+      "instances": 72,
+      "triangles": 1008,
+      "bytes": 2863,
+      "bounds": [
+        -18.4135,
+        -8.3561,
+        -9.0991,
+        25.5173,
+        11.5171,
+        14.2861
+      ],
+      "id": "pre-grass-foliage",
+      "packKey": "pre-grass",
+      "species": "grass_rocky_tuft",
+      "part": "grass",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-grass-tuft-albedo.png",
+      "translucencyMap": "textures/foliage-grass-tuft-translucency.png",
+      "zone": "preconstruction_shelf",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.045,
+          1.0
+        ],
+        [
+          0.072,
+          0.45
+        ],
+        [
+          0.105,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.95,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.3,
+        "medium": 0.6,
+        "high": 0.85,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/hill-neem-banyan-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 1236,
+      "triangles_per_instance": 2046,
+      "instances": 74,
+      "triangles": 151404,
+      "bytes": 37520,
+      "bounds": [
+        -296.0422,
+        -45.5192,
+        -241.9346,
+        242.4806,
+        39.0229,
+        270.4606
+      ],
+      "id": "hill-neem-banyan-bark",
+      "packKey": "hill-neem-banyan",
+      "species": "tree_neem_banyan",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.06,
+          0.88
+        ],
+        [
+          0.46,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.92
+        ],
+        [
+          1.0,
+          0.92
+        ]
+      ],
+      "windStrength": 0.105,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.35,
+        "medium": 0.65,
+        "high": 0.88,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-neem-banyan-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 1424,
+      "triangles_per_instance": 712,
+      "instances": 74,
+      "triangles": 52688,
+      "bytes": 26083,
+      "bounds": [
+        -298.8566,
+        -38.6082,
+        -244.1188,
+        245.1848,
+        41.852,
+        272.5228
+      ],
+      "id": "hill-neem-banyan-foliage",
+      "packKey": "hill-neem-banyan",
+      "species": "tree_neem_banyan",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-neem-banyan-albedo.png",
+      "translucencyMap": "textures/foliage-neem-banyan-translucency.png",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.06,
+          0.88
+        ],
+        [
+          0.46,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.92
+        ],
+        [
+          1.0,
+          0.92
+        ]
+      ],
+      "windStrength": 0.42,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.35,
+        "medium": 0.65,
+        "high": 0.88,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-palash-dhak-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 431,
+      "triangles_per_instance": 720,
+      "instances": 100,
+      "triangles": 72000,
+      "bytes": 16033,
+      "bounds": [
+        -366.6031,
+        -45.8402,
+        -362.1,
+        333.5892,
+        34.7261,
+        369.3076
+      ],
+      "id": "hill-palash-dhak-bark",
+      "packKey": "hill-palash-dhak",
+      "species": "tree_palash_dhak",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.06,
+          0.88
+        ],
+        [
+          0.46,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.92
+        ],
+        [
+          1.0,
+          0.92
+        ]
+      ],
+      "windStrength": 0.13,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.3,
+        "medium": 0.6,
+        "high": 0.85,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-palash-dhak-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 736,
+      "triangles_per_instance": 368,
+      "instances": 100,
+      "triangles": 36800,
+      "bytes": 15966,
+      "bounds": [
+        -368.6474,
+        -41.3257,
+        -363.8935,
+        335.4059,
+        36.9697,
+        370.8281
+      ],
+      "id": "hill-palash-dhak-foliage",
+      "packKey": "hill-palash-dhak",
+      "species": "tree_palash_dhak",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-palash-dhak-albedo.png",
+      "translucencyMap": "textures/foliage-palash-dhak-translucency.png",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.06,
+          0.88
+        ],
+        [
+          0.46,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.92
+        ],
+        [
+          1.0,
+          0.92
+        ]
+      ],
+      "windStrength": 0.52,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.3,
+        "medium": 0.6,
+        "high": 0.85,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-teak-acacia-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 565,
+      "triangles_per_instance": 911,
+      "instances": 155,
+      "triangles": 141205,
+      "bytes": 21209,
+      "bounds": [
+        -611.9892,
+        -46.9018,
+        -562.0583,
+        454.8758,
+        40.6464,
+        492.882
+      ],
+      "id": "hill-teak-acacia-bark",
+      "packKey": "hill-teak-acacia",
+      "species": "tree_teak_acacia",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.1,
+          0.86
+        ],
+        [
+          0.5,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          1.0,
+          0.94
+        ]
+      ],
+      "windStrength": 0.145,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.28,
+        "medium": 0.58,
+        "high": 0.84,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-teak-acacia-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 824,
+      "triangles_per_instance": 412,
+      "instances": 155,
+      "triangles": 63860,
+      "bytes": 19240,
+      "bounds": [
+        -615.215,
+        -42.7793,
+        -563.5465,
+        456.1915,
+        42.8446,
+        495.4518
+      ],
+      "id": "hill-teak-acacia-foliage",
+      "packKey": "hill-teak-acacia",
+      "species": "tree_teak_acacia",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-teak-acacia-albedo.png",
+      "translucencyMap": "textures/foliage-teak-acacia-translucency.png",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.1,
+          0.86
+        ],
+        [
+          0.5,
+          0.84
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          1.0,
+          0.94
+        ]
+      ],
+      "windStrength": 0.58,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.28,
+        "medium": 0.58,
+        "high": 0.84,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-scrub-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 210,
+      "triangles_per_instance": 342,
+      "instances": 218,
+      "triangles": 74556,
+      "bytes": 13339,
+      "bounds": [
+        -170.3274,
+        -45.3006,
+        -176.3327,
+        174.9376,
+        28.5871,
+        159.5812
+      ],
+      "id": "hill-scrub-bark",
+      "packKey": "hill-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.08,
+          0.78
+        ],
+        [
+          0.48,
+          0.74
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.88
+        ],
+        [
+          1.0,
+          0.88
+        ]
+      ],
+      "windStrength": 0.18,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.25,
+        "medium": 0.55,
+        "high": 0.82,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-scrub-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 320,
+      "triangles_per_instance": 160,
+      "instances": 218,
+      "triangles": 34880,
+      "bytes": 12729,
+      "bounds": [
+        -171.2992,
+        -44.6424,
+        -177.3741,
+        176.2839,
+        29.309,
+        160.3024
+      ],
+      "id": "hill-scrub-foliage",
+      "packKey": "hill-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "shrub",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-scrub-albedo.png",
+      "translucencyMap": "textures/foliage-scrub-translucency.png",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.08,
+          0.78
+        ],
+        [
+          0.48,
+          0.74
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.88
+        ],
+        [
+          1.0,
+          0.88
+        ]
+      ],
+      "windStrength": 0.72,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.25,
+        "medium": 0.55,
+        "high": 0.82,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-grass-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 28,
+      "triangles_per_instance": 14,
+      "instances": 420,
+      "triangles": 5880,
+      "bytes": 21559,
+      "bounds": [
+        -104.9581,
+        -38.8376,
+        -101.1921,
+        98.5484,
+        27.9383,
+        100.803
+      ],
+      "id": "hill-grass-foliage",
+      "packKey": "hill-grass",
+      "species": "grass_rocky_tuft",
+      "part": "grass",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-grass-tuft-albedo.png",
+      "translucencyMap": "textures/foliage-grass-tuft-translucency.png",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.08,
+          0.78
+        ],
+        [
+          0.48,
+          0.74
+        ],
+        [
+          0.85,
+          1.0
+        ],
+        [
+          0.92,
+          0.88
+        ],
+        [
+          1.0,
+          0.88
+        ]
+      ],
+      "windStrength": 0.95,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.22,
+        "medium": 0.5,
+        "high": 0.8,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/hill-fallen-branches-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 120,
+      "triangles_per_instance": 201,
+      "instances": 67,
+      "triangles": 13467,
+      "bytes": 6992,
+      "bounds": [
+        -286.8092,
+        -44.6345,
+        -235.318,
+        236.5671,
+        27.4139,
+        263.6708
+      ],
+      "id": "hill-fallen-branches-bark",
+      "packKey": "hill-fallen-branches",
+      "species": "fallen_branches_litter",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "hillside_permanent",
+      "densityCurve": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "windStrength": 0.0,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.25,
+        "medium": 0.55,
+        "high": 0.85,
+        "ultra": 1.0
+      },
+      "provenance": "Illustrative"
+    },
+    {
+      "file": "veg/ruins-vines-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 123,
+      "triangles_per_instance": 225,
+      "instances": 26,
+      "triangles": 5850,
+      "bytes": 4420,
+      "bounds": [
+        -9.8599,
+        -1.6135,
+        -5.2972,
+        18.0989,
+        9.0967,
+        9.2615
+      ],
+      "id": "ruins-vines-bark",
+      "packKey": "ruins-vines",
+      "species": "ruins_vines_creepers",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.62,
+          0.0
+        ],
+        [
+          0.715,
+          0.35
+        ],
+        [
+          0.785,
+          0.82
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.875,
+          0.35
+        ],
+        [
+          0.902,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.17,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.45,
+        "medium": 0.75,
+        "high": 0.95,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/ruins-vines-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 72,
+      "triangles_per_instance": 36,
+      "instances": 26,
+      "triangles": 936,
+      "bytes": 1934,
+      "bounds": [
+        -10.2297,
+        -2.1927,
+        -5.6487,
+        18.524,
+        8.8773,
+        9.7047
+      ],
+      "id": "ruins-vines-foliage",
+      "packKey": "ruins-vines",
+      "species": "ruins_vines_creepers",
+      "part": "vine",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-vine-creeper-albedo.png",
+      "translucencyMap": "textures/foliage-vine-creeper-translucency.png",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.62,
+          0.0
+        ],
+        [
+          0.715,
+          0.35
+        ],
+        [
+          0.785,
+          0.82
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.875,
+          0.35
+        ],
+        [
+          0.902,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.68,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.45,
+        "medium": 0.75,
+        "high": 0.95,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/ruins-jungle-scrub-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 210,
+      "triangles_per_instance": 342,
+      "instances": 54,
+      "triangles": 18468,
+      "bytes": 7772,
+      "bounds": [
+        -9.8039,
+        -0.3317,
+        -5.8522,
+        18.3946,
+        10.5797,
+        10.0446
+      ],
+      "id": "ruins-jungle-scrub-bark",
+      "packKey": "ruins-jungle-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.655,
+          0.0
+        ],
+        [
+          0.735,
+          0.32
+        ],
+        [
+          0.805,
+          0.88
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.878,
+          0.25
+        ],
+        [
+          0.902,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.18,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.4,
+        "medium": 0.7,
+        "high": 0.9,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/ruins-jungle-scrub-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 320,
+      "triangles_per_instance": 160,
+      "instances": 54,
+      "triangles": 8640,
+      "bytes": 7169,
+      "bounds": [
+        -10.6379,
+        0.5218,
+        -7.2385,
+        19.7558,
+        11.111,
+        11.3206
+      ],
+      "id": "ruins-jungle-scrub-foliage",
+      "packKey": "ruins-jungle-scrub",
+      "species": "shrub_vindhyan_scrub",
+      "part": "shrub",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-scrub-albedo.png",
+      "translucencyMap": "textures/foliage-scrub-translucency.png",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.655,
+          0.0
+        ],
+        [
+          0.735,
+          0.32
+        ],
+        [
+          0.805,
+          0.88
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.878,
+          0.25
+        ],
+        [
+          0.902,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.72,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.4,
+        "medium": 0.7,
+        "high": 0.9,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    },
+    {
+      "file": "veg/ruins-jungle-saplings-bark.mxri.gz",
+      "format": "mxri",
+      "vertices": 431,
+      "triangles_per_instance": 720,
+      "instances": 8,
+      "triangles": 5760,
+      "bytes": 12814,
+      "bounds": [
+        -12.5172,
+        -0.3284,
+        -6.2392,
+        18.6105,
+        4.9517,
+        11.4794
+      ],
+      "id": "ruins-jungle-saplings-bark",
+      "packKey": "ruins-jungle-saplings",
+      "species": "tree_palash_dhak",
+      "part": "bark",
+      "materialKey": "tree_bark",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.73,
+          0.0
+        ],
+        [
+          0.81,
+          0.8
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.882,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.13,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.5,
+        "medium": 0.8,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/ruins-jungle-saplings-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 736,
+      "triangles_per_instance": 368,
+      "instances": 8,
+      "triangles": 2944,
+      "bytes": 12702,
+      "bounds": [
+        -13.31,
+        2.1627,
+        -7.3209,
+        19.7755,
+        6.0812,
+        12.8311
+      ],
+      "id": "ruins-jungle-saplings-foliage",
+      "packKey": "ruins-jungle-saplings",
+      "species": "tree_palash_dhak",
+      "part": "foliage",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-palash-dhak-albedo.png",
+      "translucencyMap": "textures/foliage-palash-dhak-translucency.png",
+      "zone": "abandonment_overgrowth",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.73,
+          0.0
+        ],
+        [
+          0.81,
+          0.8
+        ],
+        [
+          0.835,
+          1.0
+        ],
+        [
+          0.882,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "windStrength": 0.52,
+      "castShadow": true,
+      "qualityDensity": {
+        "low": 0.5,
+        "medium": 0.8,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Inferred"
+    },
+    {
+      "file": "veg/present-crevice-flora-foliage.mxri.gz",
+      "format": "mxri",
+      "vertices": 28,
+      "triangles_per_instance": 14,
+      "instances": 20,
+      "triangles": 280,
+      "bytes": 1139,
+      "bounds": [
+        -11.6018,
+        3.622,
+        -10.7678,
+        12.3625,
+        10.1527,
+        5.165
+      ],
+      "id": "present-crevice-flora-foliage",
+      "packKey": "present-crevice-flora",
+      "species": "grass_rocky_tuft",
+      "part": "grass",
+      "materialKey": "foliage_alpha",
+      "uvLayout": "quad4",
+      "albedoMap": "textures/foliage-grass-tuft-albedo.png",
+      "translucencyMap": "textures/foliage-grass-tuft-translucency.png",
+      "zone": "present_crevice_flora",
+      "densityCurve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.64,
+          0.0
+        ],
+        [
+          0.72,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "windStrength": 0.95,
+      "castShadow": false,
+      "qualityDensity": {
+        "low": 0.5,
+        "medium": 0.8,
+        "high": 1.0,
+        "ultra": 1.0
+      },
+      "provenance": "Documented"
+    }
+  ],
+  "vegetationInstancesFile": "vegetation-instances.json"
+}

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maladevi Temple, Gyaraspur · Continuous 3D Historical Evolution &amp; Digital Museum</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238d492d'/%3E%3Cpath d='M16 5l6 9h-2l3 7h-2l2 5H9l2-5H9l3-7h-2z' fill='%23f6efe4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css?v=v27b" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="mode-interactive">
+  <!-- LOADING OVERLAY (Independent of Three.js startup; clears at base-scene readiness) -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <canvas id="survey-drawing" aria-hidden="true"></canvas>
+    <div class="loader-box">
+      <picture id="loading-artwork" class="loader-artwork" aria-hidden="true">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/loading/temple-build-v1-still.png" />
+        <source type="image/webp" srcset="/assets/loading/temple-build-v1.webp" />
+        <img src="/assets/loading/temple-build-v1.gif" width="360" height="258" alt="" decoding="async" />
+      </picture>
+      <div class="loader-kicker">GYARASPUR · VIDISHA · LATE 9TH C. CE</div>
+      <div class="loader-title">Maladevi Temple</div>
+      <div id="loading-stage-text" class="loader-sub">Preparing the hillside…</div>
+      <div class="loader-track">
+        <div id="loading-progress-bar" class="loader-fill" style="width:10%"></div>
+      </div>
+      <div class="loader-meta">A journey through time</div>
+      <button id="loading-retry" class="loading-retry" type="button" hidden>Reload viewer</button>
+    </div>
+  </div>
+
+  <script src="/js/loading.js?v=26a" defer></script>
+  <dialog id="museum-menu" aria-labelledby="menu-title">
+    <div class="menu-header"><span class="menu-mark">M</span><span id="menu-brand">DIGITAL MUSEUM</span><button id="menu-language" type="button">हिन्दी</button></div>
+    <div class="menu-sheet">
+      <div class="menu-location"><span id="menu-place">GYARASPUR · MADHYA PRADESH</span></div>
+      <h1 id="menu-title">Maladevi Temple</h1>
+      <div class="menu-meta"><span id="menu-era">9th century</span><span id="menu-dates">21 milestones</span><span>3D</span></div>
+      <p id="menu-story"></p>
+      <div class="museum-options">
+        <button id="menu-explore" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3L21 12 5 21Z"/></svg><strong>Explore freely</strong><small>Orbit, walk and inspect carvings</small></button>
+        <button id="menu-history"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></g></svg><strong>Timeline</strong><small>From the natural ridge to 2026</small></button>
+        <button id="menu-cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v14M18 5v14"/></g></svg><strong>Cinematic</strong><small>Follow the guided camera</small></button>
+      </div>
+      <div class="menu-links"><button id="menu-guide">Guided tours</button><button id="menu-archive">Photo archive</button><button id="menu-tools">Tools &amp; XR</button><button id="menu-film">Watch film</button></div>
+    </div>
+  </dialog>
+  <div class="app-shell">
+    <!-- FULL-BLEED 3D VIEWPORT (>85% UNOBSTRUCTED MUSEUM CANVAS) -->
+    <main class="viewport-stage" aria-label="Maladevi Temple 3D Viewport">
+      <video id="ar-passthrough-video" autoplay playsinline muted hidden></video>
+      <canvas id="xr-canvas" tabindex="0" aria-label="Maladevi Temple 3D Canvas"></canvas>
+
+      <!-- Optional 2D POI overlay (off by default) -->
+      <div id="poi-labels-layer" class="poi-labels-layer" hidden></div>
+
+      <!-- SAME-CAMERA TWO-PERIOD SPLIT COMPARISON OVERLAY (hidden until Compare toggled) -->
+      <div id="compare-overlay" class="compare-overlay-hud" hidden aria-label="Same-Camera Two-Period Comparison">
+        <div class="compare-period-bar compare-left-bar">
+          <span class="compare-side-tag" id="compare-left-tag">LEFT · LIVE VIEW</span>
+          <select id="compare-left-select" class="compare-select" aria-label="Left comparison period"></select>
+          <span id="compare-left-prov" class="prov-pill prov-documented">Documented</span>
+        </div>
+        <div class="compare-period-bar compare-right-bar">
+          <span class="compare-side-tag" id="compare-right-tag">RIGHT · COMPARE</span>
+          <select id="compare-right-select" class="compare-select" aria-label="Right comparison period"></select>
+          <span id="compare-right-prov" class="prov-pill prov-inferred">Inferred</span>
+          <button id="btn-compare-swap" class="compare-mini-btn" type="button" title="Swap Left and Right periods" aria-label="Swap periods">⇄</button>
+          <button id="btn-compare-exit" class="compare-mini-btn" type="button" title="Exit comparison" aria-label="Exit comparison">×</button>
+        </div>
+        <div
+          id="compare-divider"
+          class="compare-divider"
+          style="left:50%"
+          role="slider"
+          tabindex="0"
+          aria-label="Split comparison divider"
+          aria-valuemin="5"
+          aria-valuemax="95"
+          aria-valuenow="50"
+        >
+          <div class="compare-divider-line"></div>
+          <div class="compare-divider-handle" title="Drag to compare eras">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- MINIMALIST FLOATING MUSEUM TOP BAR -->
+      <button type="button" id="visit-button" aria-controls="tools-drawer" aria-expanded="false" aria-label="Open visitor menu" title="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h13M3 18h18"/></svg>
+      </button>
+      <header id="top-bar" class="museum-top-bar" aria-label="Primary Viewer Navigation">
+        <div class="top-bar-left">
+          <button id="btn-brand-home" class="brand-pill" type="button" title="Main menu" aria-label="Main menu">
+            <span class="brand-monogram" aria-hidden="true">☰</span>
+            <span class="brand-copy">
+              <span id="rail-h1" class="brand-title">Maladevi Temple</span>
+              <span id="rail-lead" class="brand-sub">Gyaraspur · c. 9th c. CE</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- TWO-EXPERIENCE MODE SWITCHER: EXPLORE vs CINEMATIC -->
+        <nav class="mode-switcher" role="tablist" aria-label="Experience Mode">
+          <button id="mode-interactive-btn" class="mode-tab active" type="button" role="tab" aria-selected="true" data-exp-mode="interactive">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m10.4 5.6-1.6 3.8-3.2 1 1.6-3.8z"/></svg>
+            <span id="lbl-mode-explore">Explore</span>
+          </button>
+          <button id="mode-history" class="mode-tab" type="button" role="tab" aria-selected="false">Timeline</button>
+          <button id="mode-cinematic-btn" class="mode-tab" type="button" role="tab" aria-selected="false" data-exp-mode="cinematic">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><polygon points="6.6,5.8 11,8 6.6,10.2" fill="currentColor" stroke="none"/></svg>
+            <span id="lbl-mode-cinematic">Cinematic</span>
+          </button>
+        </nav>
+
+        <!-- QUIET MUSEUM ACTION CONTROLS -->
+        <div class="top-bar-right">
+          <button id="btn-toggle-compare" class="hud-pill" type="button" title="Compare two historical periods from the same camera">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.6"/><path d="M8 2v12"/></svg>
+            <span id="lbl-btn-compare">Compare</span>
+          </button>
+          <button id="btn-sound-toggle" class="hud-pill" type="button" title="Toggle opt-in ambient soundscape &amp; narration" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 6.2v3.6h2.7l3.3 2.7V3.5L5.2 6.2H2.5z"/><path id="sound-wave-path" d="M11 6.2c.8.9.8 2.7 0 3.6M12.8 4.4c1.6 1.8 1.6 5.4 0 7.2" opacity="0.32"/></svg>
+            <span id="lbl-btn-sound">Sound Off</span>
+          </button>
+          <button id="btn-lang-toggle" class="hud-pill hud-pill-compact" type="button" title="Switch language (English / Hindi)">EN / हिं</button>
+          <button id="ctrl-reset" class="hud-pill hud-pill-icon" type="button" title="Reset overview camera" aria-label="Reset camera">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.4-3.5L3 6"/><path d="M3 2.8V6h3.2"/></svg>
+          </button>
+          <button id="btn-toggle-overlays" class="hud-pill hud-pill-icon" type="button" title="Hide overlays for clean viewport" aria-label="Hide overlays">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.8 8s2.3-4.2 6.2-4.2S14.2 8 14.2 8s-2.3 4.2-6.2 4.2S1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="hud-pill hud-pill-icon" type="button" title="Toggle Fullscreen" aria-label="Fullscreen">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+          </button>
+          <button id="btn-toggle-tools" class="hud-pill hud-pill-primary" type="button" aria-expanded="false" aria-controls="tools-drawer">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="8" r="1.2" fill="currentColor"/><circle cx="7" cy="11.5" r="1.2" fill="currentColor"/></svg>
+            <span id="lbl-btn-tools">Tools</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- SUBTLE REVEAL BUTTON SHOWN ONLY WHEN ALL OVERLAYS ARE HIDDEN -->
+      <button id="btn-show-overlays" class="show-overlays-pill" type="button" hidden>
+        <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.8 8s2.3-4.2 6.2-4.2S14.2 8 14.2 8s-2.3 4.2-6.2 4.2S1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.8"/></svg>
+        <span id="lbl-show-overlays">Show UI</span>
+      </button>
+
+      <!-- CINEMATIC DOCUMENTARY HUD (Visible ONLY in Cinematic Experience Mode) -->
+      <aside id="cinematic-chapter-card" class="cinematic-chapter-card" aria-live="polite" hidden>
+        <div class="cin-ch-meta">
+          <span id="cin-chapter-num" class="cin-ch-num">CHAPTER I / VIII</span>
+          <span id="cin-chapter-period" class="cin-ch-period">Pre-850 CE</span>
+          <span id="cin-chapter-prov" class="prov-pill prov-inferred">Inferred</span>
+          <span id="cin-timelapse-badge" class="cin-timelapse-badge" hidden>TIME-LAPSE · LOCKED VIEW</span>
+        </div>
+        <h2 id="cin-chapter-title" class="cin-ch-title">The Sacred Vindhyan Ridge</h2>
+        <p id="cin-chapter-subtitle" class="cin-ch-subtitle">Natural sandstone plateau overlooking Gyaraspur valley</p>
+      </aside>
+
+      <div id="cinematic-cam-pill" class="cinematic-cam-pill" hidden>
+        <span class="cin-cam-dot"></span>
+        <span id="cin-cam-status-text">Auto Camera</span>
+        <button id="btn-cinematic-resume-cam" class="cin-resume-btn" type="button" hidden>Resume Auto Camera</button>
+      </div>
+
+      <div id="cinematic-caption-bar" class="cinematic-caption-bar" aria-live="polite" hidden>
+        <p id="cin-caption-text" class="cin-caption-text"></p>
+      </div>
+
+      <!-- SUBTLE HOVER / PICK / RETRY / XR TOASTS -->
+      <div id="element-hover-pill" class="hover-hint-pill" hidden></div>
+      <div id="picked-stone-toast" class="floating-toast top-center" hidden></div>
+      <div id="stream-error-pill" class="floating-toast stream-retry-toast" hidden>
+        <span id="stream-error-text">Some detail packs failed to load.</span>
+        <button id="btn-retry-assets" class="mini-action retry-btn" type="button">Retry</button>
+      </div>
+      <div id="xr-active-pill" class="floating-toast bottom-center" hidden></div>
+      <div id="touch-walk-pad" class="touch-walk-pad" hidden aria-label="Touch Walk Controls">
+        <button type="button" class="walk-pad-btn" data-walk-cmd="turn-l" aria-label="Turn Left">↺</button>
+        <button type="button" class="walk-pad-btn" data-walk-cmd="fwd" aria-label="Walk Forward">▲</button>
+        <button type="button" class="walk-pad-btn" data-walk-cmd="turn-r" aria-label="Turn Right">↻</button>
+        <button type="button" class="walk-pad-btn" data-walk-cmd="left" aria-label="Strafe Left">◀</button>
+        <button type="button" class="walk-pad-btn" data-walk-cmd="back" aria-label="Walk Back">▼</button>
+        <button type="button" class="walk-pad-btn" data-walk-cmd="right" aria-label="Strafe Right">▶</button>
+      </div>
+      <div id="live-voice-dock" class="voice-toast" hidden>
+        <div style="flex:1">
+          <div id="voice-dock-persona" class="voice-toast-lbl">Narrator</div>
+          <div id="voice-dock-text"></div>
+        </div>
+        <button id="btn-stop-voice-dock" class="icon-btn dark" aria-label="Stop narration">×</button>
+      </div>
+
+      <!-- ARCHITECTURAL ELEMENT INSPECTION CARD (Opens cleanly when clicking 3D temple elements) -->
+      <aside id="element-inspector-card" class="element-inspector-card" aria-label="Architectural Element Inspection" hidden>
+        <div class="ei-head">
+          <div class="ei-head-badges">
+            <span id="ei-category" class="ei-category">ARCHITECTURAL ELEMENT</span>
+            <span id="ei-provenance" class="prov-pill prov-documented">Documented</span>
+          </div>
+          <button id="btn-close-element-inspector" class="icon-btn" type="button" aria-label="Close element inspection">×</button>
+        </div>
+        <div class="ei-body">
+          <h3 id="ei-name" class="ei-name">East Entrance Portal</h3>
+          <div id="ei-photo-wrap" class="ei-photo-wrap" hidden>
+            <img id="ei-photo-img" src="" alt="Survey reference photograph" loading="lazy" />
+            <div id="ei-photo-caption" class="ei-photo-caption"></div>
+          </div>
+          <p id="ei-significance" class="ei-significance"></p>
+          <dl class="ei-specs-grid">
+            <div class="ei-spec-cell">
+              <dt id="ei-lbl-period">Historical Period</dt>
+              <dd id="ei-period">—</dd>
+            </div>
+            <div class="ei-spec-cell">
+              <dt id="ei-lbl-material">Material &amp; Craft</dt>
+              <dd id="ei-material">—</dd>
+            </div>
+            <div class="ei-spec-cell">
+              <dt id="ei-lbl-original">Original Condition</dt>
+              <dd id="ei-original">—</dd>
+            </div>
+            <div class="ei-spec-cell">
+              <dt id="ei-lbl-damage">Damage &amp; Restoration</dt>
+              <dd id="ei-damage">—</dd>
+            </div>
+          </dl>
+          <button type="button" class="text-btn" id="ei-deeper">Explore related research</button><div id="ei-citation" class="ei-citation"></div>
+          <div class="ei-actions">
+            <button id="btn-ei-focus" class="primary-btn" type="button">Focus View</button>
+            <button id="btn-ei-register" class="secondary-btn" type="button">Evidence Register</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SLEEK BOTTOM CONTINUOUS DOCUMENTARY TIMELINE DOCK -->
+      <button id="condition-return" hidden type="button"></button>
+      <nav id="guide-dock" hidden aria-label="Tour">
+        <div><button id="guide-skip">Tours</button><select id="guide-stop" aria-label="Tour stop"></select><button id="guide-language">EN / हि</button><button id="guide-close" aria-label="End guided tour">×</button></div>
+        <div><button id="guide-back" aria-label="Previous stop">←</button><button id="guide-voice">Listen</button><button id="guide-detail">Read</button><button id="guide-why">Why this?</button><button id="guide-next">Next →</button></div>
+      </nav>
+      <nav id="free-controls" aria-label="Explore temple">
+        <select id="free-views" aria-label="Camera views"></select>
+        <button id="free-walk">Walk</button>
+        <button id="free-time">Time lens</button>
+        <button id="free-archive">Guide</button>
+      </nav>
+      <section hidden id="timeline-dock" class="timeline-dock" aria-label="Continuous Historical Evolution Timeline">
+        <!-- Expandable Historical Context Drawer (Closed by default for progressive disclosure) -->
+        <div id="tl-context-drawer" class="tl-context-drawer" hidden>
+          <div class="tl-context-top">
+            <div>
+              <div class="tl-ctx-eyebrow">
+                <span id="tl-stage-badge" class="tl-stage-tag">Milestone 21 / 21</span>
+                <span id="tl-dynasty" class="tl-dynasty"></span>
+              </div>
+              <p id="tl-summary" class="tl-ctx-summary"></p>
+              <p id="tl-detail" class="tl-ctx-detail"></p>
+            </div>
+            <div class="tl-ctx-side">
+              <div class="tl-ctx-meta-box">
+                <div class="tl-ctx-meta-row">
+                  <span class="tl-ctx-lbl" id="tl-lbl-section">Affected Section</span>
+                  <strong id="tl-affected-section">—</strong>
+                </div>
+                <div class="tl-ctx-meta-row">
+                  <span class="tl-ctx-lbl" id="tl-lbl-evidence">Primary Evidence</span>
+                  <span id="tl-evidence">—</span>
+                </div>
+                <div class="tl-ctx-meta-row">
+                  <span class="tl-ctx-lbl" id="tl-lbl-citation">Source Citation</span>
+                  <span id="tl-citation" class="tl-citation-mono">—</span>
+                </div>
+              </div>
+              <div class="tl-provenance-legend">
+                <span class="prov-pill prov-documented">Documented</span>
+                <span class="prov-pill prov-inferred">Inferred</span>
+                <span class="prov-pill prov-illustrative">Illustrative</span>
+              </div>
+            </div>
+          </div>
+        <div class="tl-dock-footer">
+          <div class="tl-phase-markers" id="tl-phase-markers" aria-label="Stage 4 9-Phase Historical Evolution Chapters">
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_landscape" data-jump-t="0.00" data-video-sec="0" title="00:00 · Original Landscape &amp; Ground Prep">Landscape</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_foundation" data-jump-t="0.14" data-video-sec="15" title="00:15 · Foundation &amp; Base Construction">Foundation</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_carving" data-jump-t="0.24" data-video-sec="35" title="00:35 · Stone Shaping &amp; Carving">Carving</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_assembly" data-jump-t="0.36" data-video-sec="55" title="00:55 · Progressive Assembly (Walls → Śikhara → Finial)">Assembly</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_complete" data-jump-t="0.475" data-video-sec="80" title="01:20 · Original Completed Temple (c. 900 CE)">c. 900 Complete</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_weathering" data-jump-t="0.595" data-video-sec="90" title="01:30 · Passage of Time &amp; Weathering">Weathering</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_monsoon" data-jump-t="0.715" data-video-sec="110" title="01:50 · Rainfall, Moss &amp; Jungle Overgrowth">Rain &amp; Jungle</button>
+            <button type="button" class="tl-phase-btn" data-phase-key="s4_collapse" data-jump-t="0.855" data-video-sec="130" title="02:10 · Asynchronous Deterioration &amp; Conservation">Collapse &amp; ASI</button>
+            <button type="button" class="tl-phase-btn active" data-phase-key="s4_present" data-jump-t="1.00" data-video-sec="145" title="02:25 · Present-Day Monument (2026)">Present 2026</button>
+          </div>
+          <div class="tl-telemetry-chip">
+            <span class="perf-dot" aria-hidden="true"></span>
+            <span id="status-perf-readout">Initializing…</span>
+          </div>
+        </div>
+          <div class="tl-context-foot">
+            <div class="tl-step-btns">
+              <button id="tl-prev" class="mini-action" type="button">◀ Previous Milestone</button>
+              <button id="tl-next" class="mini-action" type="button">Next Milestone ▶</button>
+              <button id="tl-open-photo-compare" class="mini-action" type="button">Photo Archive</button>
+            </div>
+            <div id="tl-quick-chapters" class="tl-chapter-pills" hidden></div>
+          </div>
+        </div>
+
+        <!-- Compact Always-Visible Header Row -->
+        <div class="tl-dock-header">
+          <div class="tl-dock-info">
+            <label class="date-picker">
+              <span id="date-count"></span>
+              <select id="date-index" aria-label="All historical dates"></select>
+            </label>
+            <span id="tl-period" class="tl-period-badge">2026 CE</span>
+            <span id="tl-provenance" class="prov-pill prov-documented">Documented</span>
+            <h2 id="tl-title" class="tl-dock-title">Present-Day 1:1 Survey Condition</h2>
+            <span id="tl-event-pill" class="tl-event-pill" hidden></span>
+            <span id="tl-loading-pill" class="tl-loading-pill" hidden>Streaming…</span>
+          </div>
+          <div class="tl-dock-controls">
+            <button id="hall-study" class="tl-ctrl-btn" type="button" title="Inferred interior based on 5.jpeg">Hall · 900</button>
+            <button type="button" id="close-history" class="tl-ctrl-btn" aria-label="Close timeline" title="Return to exploration">×</button>
+            <button id="tl-restart" class="tl-ctrl-btn" type="button" title="Restart timeline from Pre-850 CE" aria-label="Restart">↺</button>
+            <button id="tl-reverse" class="tl-ctrl-btn" type="button" title="Toggle Reverse Playback" aria-label="Reverse direction" aria-pressed="false">◀◀</button>
+            <button id="tl-play" class="tl-play-btn" type="button" title="Play / Pause continuous historical evolution" aria-label="Play or Pause">▶ Play</button>
+            <select id="tl-speed-select" class="tl-speed-select" aria-label="Playback speed" title="Playback Speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <button id="btn-stage4-film" aria-label="Historical film" class="tl-film-btn" type="button" title="Watch 150s 1080p Stage 4 Historical Evolution Film synced with 3D timeline" aria-haspopup="dialog">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              <span id="lbl-stage4-film">150s HD Film</span>
+            </button>
+            <button id="tl-context-toggle" class="tl-details-btn" type="button" aria-expanded="false" aria-controls="tl-context-drawer">
+              <span id="lbl-tl-details">Context</span>
+              <span class="tl-chevron" aria-hidden="true">▴</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Continuous Real-Time Scrubber + 21 Milestone Ticks + Localized Events -->
+        <div class="tl-scrubber-region">
+          <output id="era-tip" for="tl-scrubber" hidden></output>
+          <div class="tl-rail-visual">
+            <div class="tl-rail-base"></div>
+            <div id="tl-progress-fill" class="tl-rail-fill" style="width:100%"></div>
+            <div id="tl-event-ticks" class="tl-event-ticks"></div>
+            <div id="tl-milestone-ticks" class="tl-milestone-ticks"></div>
+          </div>
+          <input
+            id="tl-scrubber"
+            class="tl-scrubber"
+            type="range"
+            min="0"
+            max="1000"
+            step="1"
+            value="1000"
+            aria-label="Continuous 1,150-year Historical Timeline Scrubber"
+          />
+        </div>
+
+        <!-- Quiet 9-Phase Stage 4 Synced Era Scale & Integrated Telemetry Strip -->
+        <div class="date-row">
+          <button type="button" id="date-back" aria-label="Previous date">‹</button>
+          <nav id="date-track" aria-label="Historical dates"></nav>
+          <button type="button" id="date-forward" aria-label="Next date">›</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- COLLAPSIBLE TOOLS, LAYERS & QUALITY DRAWER (CLOSED BY DEFAULT) -->
+    <aside id="tools-drawer" class="tools-drawer" aria-label="Tools, Layers and Quality Settings" hidden>
+      <div class="drawer-header">
+        <div class="brand-stack">
+          <span class="drawer-kicker" id="lbl-tools-title">Tools &amp; Layers</span>
+          <span class="sub-label" id="lbl-tools-sub">Interactive controls · closed by default</span>
+        </div>
+        <div class="panel-header-actions">
+          <select id="lang-select" class="compact-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="hi">हिं</option>
+          </select>
+          <button id="btn-close-tools" class="icon-btn" type="button" title="Close tools drawer" aria-label="Close tools drawer">×</button>
+        </div>
+      </div>
+
+      <div class="panel-scroll">
+        <div id="visit-controls"></div>
+        <div class="period-choices">
+          <button id="view-now" type="button" aria-pressed="true">Today</button>
+          <button id="view-complete" type="button" aria-pressed="false">c. 900 CE</button>
+        </div>
+        <button type="button" id="hall-walk" class="secondary-btn">Walk inside the hall</button>
+        <form hidden id="admin-access"><input type="password" aria-label="Administrator key" autocomplete="off" placeholder="Administrator key"><button class="secondary-btn">Unlock</button></form>
+        <section class="panel-card" id="time-lens">
+          <div class="section-head"><span class="section-label" id="lens-heading">Time lens</span><strong id="timeline-active-year"></strong></div>
+          <div id="timeline-stops" class="seg-track cols-5"></div>
+          <p class="muted-p" id="timeline-caption"></p>
+        </section>
+        <!-- 1. HISTORICAL LAYERS -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label" id="lbl-layers">Historical Layers</span>
+          </div>
+          <div class="switch-stack">
+            <label class="switch-row">
+              <span id="lbl-layer-original">Original Architecture</span>
+              <input type="checkbox" id="chk-layer-original" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span id="lbl-layer-deterioration">Deterioration &amp; Weathering</span>
+              <input type="checkbox" id="chk-layer-deterioration" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span id="lbl-layer-asi">ASI Conservation &amp; Repairs</span>
+              <input type="checkbox" id="chk-layer-asi" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span id="lbl-layer-construction">Construction Staging</span>
+              <input type="checkbox" id="chk-layer-construction" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span id="lbl-layer-vegetation">Gyaraspur Landscape &amp; Trees</span>
+              <input type="checkbox" id="chk-layer-vegetation" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-card" id="plant-card">
+          <div class="section-head">
+            <span class="section-label" id="plant-label">Vegetation</span>
+            <strong class="mono-val" id="plant-value">100%</strong>
+          </div>
+          <div class="seg-track cols-4" id="plant-levels" role="group" aria-labelledby="plant-label">
+            <button class="track-btn" type="button" data-cover="0">Off</button>
+            <button class="track-btn" type="button" data-cover="25">Sparse</button>
+            <button class="track-btn" type="button" data-cover="50">Half</button>
+            <button class="track-btn active" type="button" data-cover="100">Full</button>
+          </div>
+        </section>
+        <!-- 2. GRAPHICS QUALITY -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label" id="lbl-quality">Graphics Quality</span>
+            <strong id="quality-active-label" class="mono-val">Medium</strong>
+          </div>
+          <div class="seg-track cols-4" id="quality-preset-group" role="group" aria-label="Graphics Quality Preset">
+            <button class="track-btn" type="button" data-quality="low">Low</button>
+            <button class="track-btn active" type="button" data-quality="medium">Medium</button>
+            <button class="track-btn" type="button" disabled data-quality="high">High</button>
+            <button class="track-btn" type="button" disabled data-quality="ultra">Ultra</button>
+          </div>
+          <div id="quality-note" class="sub-label" style="margin-top:6px">Medium uses the highest web detail. High and Ultra are reserved for future Unreal Engine models.</div>
+          <style>#quality-preset-group button:disabled{color:#777470;background:#e1dfdb;cursor:not-allowed;opacity:.78;box-shadow:none;transform:none}</style>
+        </section>
+
+        <!-- 3. AUDIO & NARRATION (STRICTLY OPT-IN) -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label" id="lbl-audio-section">Audio &amp; Narration (Opt-In)</span>
+          </div>
+          <div class="switch-stack">
+            <label class="switch-row">
+              <span id="lbl-audio-ambience">Era Environmental Soundscape</span>
+              <input type="checkbox" id="chk-audio-ambience" class="switch-input" />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span id="lbl-audio-narration">Milestone Documentary Voice</span>
+              <input type="checkbox" id="chk-audio-narration" class="switch-input" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 4. CAMERA VIEWS & NAVIGATION -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label" id="lbl-views">Camera Views</span>
+            <button class="text-btn" id="btn-toggle-inspector" type="button">Stations ›</button>
+          </div>
+          <div class="view-grid">
+            <button class="view-btn active" type="button" data-target-view="target1">East Front</button>
+            <button class="view-btn" type="button" data-target-view="target2">Hall Interior</button>
+            <button class="view-btn" type="button" data-target-view="porch_pillars">Porch Pillars</button>
+            <button class="view-btn" type="button" data-target-view="hall_pillars">Hall Pillars</button>
+            <button class="view-btn" type="button" data-target-view="doorway_figures">Doorway Figures</button>
+            <button class="view-btn" type="button" data-target-view="sanctum_jina">Sanctum Jina</button>
+            <button class="view-btn" type="button" data-target-view="shikhara_tower">Shikhara Tower</button>
+            <button class="view-btn" type="button" data-target-view="south_balconies">South Balconies</button>
+            <button class="view-btn" type="button" data-target-view="target3">South Facade</button>
+            <button class="view-btn" type="button" data-target-view="target4">SE Aerial</button>
+            <button class="view-btn" type="button" data-target-view="target5">West Rear</button>
+            <button class="view-btn" type="button" id="ctrl-plan">Top Plan</button>
+          </div>
+          <div class="seg-track cols-2" style="margin-top:8px">
+            <button class="track-btn active" type="button" id="ctrl-orbit">Orbit</button>
+            <button class="track-btn" type="button" id="ctrl-walk">Walk</button>
+          </div>
+          <div class="chip-row" style="margin-top:7px">
+            <button class="pill-toggle" type="button" id="ctrl-xray">X-Ray</button>
+            <button class="pill-toggle" type="button" id="ctrl-whatif" title="Compare the current state with an interpreted intact reconstruction">What-If</button>
+            <button class="pill-toggle active" type="button" id="ctrl-backdrop">Valley Sky</button>
+          </div>
+          <div style="margin-top:8px">
+            <span class="sub-label" style="display:block;margin-bottom:4px">Architectural Sections</span>
+            <div class="seg-track cols-4">
+              <button class="track-btn active" type="button" data-section-preset="none">Full</button>
+              <button class="track-btn" type="button" data-section-preset="plan_2m">Plan</button>
+              <button class="track-btn" type="button" data-section-preset="section_ew_interior">Hall E-W</button>
+              <button class="track-btn" type="button" data-section-preset="section_ns_nw_rock">NW Rock</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ATMOSPHERE, LIGHTING & RENDERING -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label">Atmosphere &amp; Detail</span>
+            <strong id="solar-time-label" class="mono-val">09:24</strong>
+          </div>
+          <div class="inline-row" style="margin-bottom:8px">
+            <input id="solar-hour-slider" type="range" min="0" max="23.9" step="0.1" value="9.4" class="studio-range solar-track" aria-label="Solar hour" />
+            <button class="mini-action" type="button" id="btn-sun-cycle">Play</button>
+          </div>
+          <div class="seg-track cols-4" id="weather-choice-group" style="margin-bottom:9px">
+            <button class="track-btn active" type="button" data-weather="sun">Sun</button>
+            <button class="track-btn" type="button" data-weather="overcast">Cloud</button>
+            <button class="track-btn" type="button" data-weather="rain">Rain</button>
+            <button class="track-btn" type="button" data-weather="mist">Mist</button>
+          </div>
+          <div style="margin-bottom:9px">
+
+            <div class="seg-track cols-2" id="variant-mode-group">
+              <button class="track-btn active" type="button" id="mode-evidence" data-variant="evidence">Present / Evidence</button>
+              <button class="track-btn" type="button" id="mode-restored" data-variant="restored">Restored Original</button>
+            </div>
+          </div>
+          <div class="switch-stack">
+            <label class="switch-row">
+              <span>High-Detail Pillars</span>
+              <input type="checkbox" id="chk-ultra-pillars" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span>Architectural Shadows</span>
+              <input type="checkbox" id="chk-shadows" class="switch-input" checked />
+              <span class="switch-track"></span>
+            </label>
+            <label class="switch-row">
+              <span>3D Station Markers</span>
+              <input type="checkbox" id="chk-show-pins" class="switch-input" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="slider-group" style="margin-top:8px">
+            <div class="slider-meta">
+              <span class="sub-label">Exposure</span>
+              <strong id="exposure-val" class="mono-val">0.98</strong>
+            </div>
+            <input id="exposure-slider" type="range" min="0.70" max="1.35" step="0.01" value="0.98" class="studio-range" aria-label="Exposure" />
+          </div>
+        </section>
+
+        <!-- 6. RESEARCH, XR & SCHOLARLY ARCHIVES -->
+        <section class="panel-card">
+          <div class="section-head">
+            <span class="section-label">Research &amp; XR Tools</span>
+          </div>
+          <div class="tool-list">
+            <button class="tool-row" type="button" id="btn-open-register">
+              <span class="tool-left">Object Evidence Register</span>
+              <span class="tool-meta" id="register-count-badge">101</span>
+            </button>
+            <button class="tool-row" type="button" id="nav-research">
+              <span class="tool-left">Photo Split &amp; Archive</span>
+              <span class="tool-meta">Photos</span>
+            </button>
+            <button class="tool-row" type="button" id="btn-top-xr">
+              <span class="tool-left">VR / AR / Mixed Reality</span>
+              <span class="tool-meta">WebXR</span>
+            </button>
+            <button class="tool-row" type="button" id="btn-open-xai-side">
+              <span class="tool-left">XAI Recommendation</span>
+              <span class="tool-meta">SHAP</span>
+            </button>
+            <button class="tool-row" type="button" id="btn-open-kg">
+              <span class="tool-left">Knowledge Graph</span>
+              <span class="tool-meta">18 nodes</span>
+            </button>
+            <button class="tool-row" type="button" id="ctrl-voice">
+              <span class="tool-left">Audio Guide Persona</span>
+              <span class="tool-meta">EN / हिं</span>
+            </button>
+            <button class="tool-row" type="button" id="btn-start-guided-tour">
+              <span class="tool-left" id="guided-card-title">Start Guided Tour</span>
+              <span class="tool-meta" id="guided-play-icon">Play</span>
+            </button>
+            <button class="tool-row" type="button" id="ctrl-layers">
+              <span class="tool-left">Scans, LOD0 &amp; GPU</span>
+              <span class="tool-meta" id="top-gpu-stat">GPU</span>
+            </button>
+            <button class="tool-row" type="button" id="btn-open-together">
+              <span class="tool-left">Visit together</span>
+              <span class="tool-meta">Room</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 7. POINTS OF INTEREST (COLLAPSIBLE TO KEEP DRAWER CLEAN) -->
+        <details class="panel-card poi-accordion">
+          <summary class="section-head poi-summary-head">
+            <span class="section-label" id="lbl-pois-header">Points of Interest</span>
+            <span class="mono-val">09 ▾</span>
+          </summary>
+          <div id="poi-rail-list" class="poi-list" style="margin-top:8px"></div>
+        </details>
+      </div>
+
+      <div class="panel-footer">
+        <button class="text-btn" type="button" id="status-privacy-btn">Private mode</button>
+        <span class="footer-sep">·</span>
+        <span class="footer-note">v57 · Fig. 58 scale</span>
+      </div>
+    </aside>
+
+    <!-- FLOATING FROSTED RIGHT STATION DETAILS DRAWER (Closed by default) -->
+    <aside id="right-inspector" class="details-drawer" aria-label="Station Details" hidden>
+      <div class="drawer-header">
+        <span class="section-label" style="margin:0">Station Details</span>
+        <div class="inline-row" style="gap:6px">
+          <button class="mini-action" type="button" id="btn-stream-lod0-chip">Detail study</button>
+          <button class="icon-btn" type="button" id="btn-close-inspector" title="Close details" aria-label="Close station details">×</button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="plate-wrap">
+          <img id="inspector-plate-img" src="/assets/gpu-renders/rtx-target1-east-front.png" alt="Station render plate" />
+          <button class="plate-expand" type="button" id="btn-expand-media" title="Open comparison &amp; photos">Photos ⤢</button>
+          <span class="plate-cap" id="inspector-plate-caption">RTX 3050 OPTIX</span>
+        </div>
+
+        <div class="sub-label" id="inspector-eyebrow">Late 9th c. CE</div>
+        <h2 class="drawer-title" id="inspector-title">East Entrance South Bay</h2>
+        <div class="drawer-sub" id="inspector-subtitle">3.79M v57 source triangles</div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="u-tab active" type="button" data-itab="overview">Overview</button>
+          <button class="u-tab" type="button" data-itab="deeper">Technical</button>
+          <button class="u-tab" type="button" data-itab="sources">Sources</button>
+        </div>
+
+        <div id="inspector-body" class="drawer-copy"></div>
+        <div class="study-actions"><button class="mini-action" id="station-compare">Compare eras</button><button id="station-xray" class="mini-action">X-ray</button><button class="mini-action" id="station-graph">Connections</button></div>
+
+        <div class="drawer-actions">
+          <button class="primary-btn" type="button" id="btn-listen-story" style="width:100%">
+            <span id="lbl-listen-btn">Listen to narration</span>
+          </button>
+          <button class="text-btn" type="button" id="btn-open-voice-modal" style="margin-top:8px;display:block">
+            Change narrator persona ›
+          </button>
+        </div>
+
+        <div class="next-box">
+          <div class="sub-label">Suggested next</div>
+          <div class="next-row" role="button" tabindex="0" id="btn-goto-next-rec">
+            <strong id="next-rec-title">Porch Pillar P4</strong>
+            <span>↗</span>
+          </div>
+          <div id="next-rec-sub" class="sub-label" style="margin-top:2px">Matched to your exploration</div>
+          <button class="text-btn" type="button" id="btn-why-rec" style="margin-top:6px">Why this recommendation?</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL 1: INFORMED CONSENT (Hidden by default — Private Mode opt-out until visitor opens Privacy) -->
+  <div class="modal-backdrop" id="modal-guide" role="dialog" aria-labelledby="guide-heading" aria-modal="true" hidden>
+    <section class="modal-card">
+      <header class="modal-head"><h2 id="guide-heading"></h2><button class="icon-btn" type="button" data-close="modal-guide" aria-label="Close">×</button></header>
+      <div class="modal-body"><p id="guide-note"></p><div id="guide-routes"></div></div>
+    </section>
+  </div>
+  <dialog id="consent-modal" aria-labelledby="consent-heading">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h2 id="consent-heading">Privacy &amp; Research Telemetry</h2>
+        <div class="inline-row" style="gap:6px">
+          <div class="seg-track cols-2" style="width:104px">
+            <button class="track-btn active" type="button" data-consent-lang="en">EN</button>
+            <button class="track-btn" type="button" data-consent-lang="hi">हिन्दी</button>
+          </div>
+          <button class="icon-btn" type="button" data-close="consent-modal" aria-label="Close privacy dialog">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="consent-lead" class="muted-p">
+          You are exploring in Private Mode by default. Optionally enable local personalization and Explainable AI recommendations.
+        </p>
+        <div class="info-box">
+          <strong id="consent-box-title">Signals logged only if enabled:</strong>
+          <ul id="consent-signals-list" class="clean-list"></ul>
+          <div id="consent-retention-note" class="sub-label"></div>
+        </div>
+        <p id="privacy-message" role="status"></p><div class="stack-8">
+          <button id="btn-consent-accept" class="secondary-btn" type="button">Enable personalized XAI</button>
+          <button id="btn-consent-optout" class="primary-btn" type="button">Continue privately (Opt-Out)</button>
+        </div>
+        <div class="inline-row" style="justify-content:space-between;margin-top:6px">
+          <span class="sub-label" id="policy-scope"></span>
+          <button id="btn-purge-data" class="text-btn danger" type="button">Erase stored data</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: EXPLAINABLE AI (SHAP / LIME) -->
+  <div id="modal-xai" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Recommendation Explanation</h2>
+          <div class="sub-label" id="xai-modal-eyebrow">Model-agnostic SHAP &amp; LIME</div>
+        </div>
+        <button class="icon-btn" type="button" data-close="modal-xai">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <h3 id="xai-modal-poi-title" style="margin:0;font-size:17px">Porch Pillar P4</h3>
+          <div class="inline-row" style="gap:6px">
+            <button class="pill-toggle active" type="button" id="btn-xai-shap">SHAP (256)</button>
+            <button class="pill-toggle" type="button" id="btn-xai-lime">LIME (R²)</button>
+            <button class="pill-toggle" type="button" id="btn-xai-webgpu">GPU Batch</button>
+          </div>
+        </div>
+
+        <div id="xai-depth" class="sub-label"></div><p id="xai-modal-nlg" class="muted-p"></p>
+        <div id="xai-gpu-bench-banner" class="info-box" hidden></div>
+
+        <div class="metric-row">
+          <div class="metric-cell"><div class="sub-label">Baseline</div><div class="metric-num" id="xai-metric-base">52.0</div></div>
+          <div class="metric-cell"><div class="sub-label">Contributions</div><div class="metric-num" id="xai-metric-delta">+26.4</div></div>
+          <div class="metric-cell"><div class="sub-label">Score</div><div class="metric-num" id="xai-metric-total">78.4</div></div>
+        </div>
+
+        <div id="xai-modal-bars" class="bar-list"></div>
+        <div class="equation-box" id="xai-equation-banner">52.00 + 26.40 = 78.40</div>
+
+        <div class="info-box inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div id="xai-feedback-msg" class="sub-label">Was this explanation helpful?</div>
+          <div class="inline-row" style="gap:6px">
+            <button class="pill-toggle" type="button" id="btn-fb-helpful">Helpful</button>
+            <button class="pill-toggle" type="button" id="btn-fb-unhelpful">Not helpful</button>
+          </div>
+        </div>
+
+        <div id="xai-whatif-card" class="info-box" hidden>
+          <strong style="font-size:12px">Counterfactual What-If View</strong>
+          <p id="xai-whatif-text" class="muted-p" style="margin:4px 0 8px"></p>
+          <button class="primary-btn" type="button" id="btn-xai-apply-whatif">Toggle alternative in 3D</button>
+        </div>
+
+        <div>
+          <div class="section-label" style="margin-bottom:6px">All ranked stations (<span id="xai-persona-tag">Scholar</span>)</div>
+          <div id="xai-ranked-all" class="grid-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RESEARCH, PHOTO SPLIT & ARCHIVE SEARCH -->
+  <div id="modal-research" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="res-modal-title">Research &amp; Comparative Evidence</h2>
+        <button class="icon-btn" type="button" data-close="modal-research">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <strong style="font-size:12px">Target / Site Photo vs. RTX 3050 3D Render</strong>
+            <div id="res-photo-pills" class="pill-wrap"></div>
+          </div>
+          <div class="compare-stage">
+            <img id="compare-photo-img" alt="Reference image" />
+            <div id="compare-overlay-clip" class="compare-overlay">
+              <img id="compare-render-img" alt="3D render" />
+            </div>
+            <input id="compare-split-slider" type="range" min="5" max="95" value="50" aria-label="Split comparison" />
+          </div>
+          <div id="compare-photo-credit" class="sub-label" style="margin-top:6px"></div>
+        </div>
+
+        <div class="info-box">
+          <div class="inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <strong style="font-size:12px">Model Preview Film</strong>
+            <div id="res-video-pills" class="pill-wrap"></div>
+          </div>
+          <video id="research-video-player" controls preload="none" style="width:100%;max-height:240px;border-radius:6px;background:#111"></video>
+          <div id="research-video-disclaimer" class="sub-label" style="margin-top:5px"></div>
+        </div>
+
+        <div class="info-box">
+          <div class="section-label" style="margin-bottom:6px">Archive OCR, Photos &amp; Live Wikipedia Search</div>
+          <form id="research-search-form" class="inline-row" style="gap:6px;margin-bottom:8px">
+            <input id="research-search-input" type="search" class="text-input" placeholder="Search Encyclopaedia Vol. 1, photos, Wikipedia…" />
+            <button type="submit" class="primary-btn" style="flex:0 0 auto">Search</button>
+          </form>
+          <div id="research-search-results" class="stack-8" style="max-height:220px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: AUDIO GUIDE & NARRATOR PERSONA -->
+  <div id="modal-voice" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h2>Audio Guide &amp; Narrator</h2>
+        <button class="icon-btn" type="button" data-close="modal-voice">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-label" id="voice-exploring-lbl">Active station</div>
+        <h3 id="voice-poi-title" style="margin:0 0 10px;font-size:17px">East Entrance South Bay</h3>
+        <div class="seg-track cols-3" id="persona-choice-group" style="margin-bottom:10px">
+          <button class="track-btn active" type="button" data-persona="">Auto</button>
+          <button class="track-btn" type="button" data-persona="casual_visitor">Visitor</button>
+          <button class="track-btn" type="button" data-persona="architectural_scholar">Scholar</button>
+        </div>
+        <div id="voice-script-preview" class="info-box" style="font-size:12.5px;line-height:1.6"></div>
+        <div class="inline-row" style="gap:8px;margin-top:10px">
+          <button class="primary-btn" type="button" id="btn-modal-play-voice">Play Spatial Audio</button>
+          <button class="secondary-btn" type="button" id="btn-modal-stop-voice">Stop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: WEBXR (VR / AR / MR) -->
+  <div id="modal-xr" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>VR, AR &amp; Mixed Reality</h2>
+        <button class="icon-btn" type="button" data-close="modal-xr">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="section-label" id="xr-vr-pill">1. VR Sanctuary (Meta Quest 2 / 3 WebXR)</div>
+            <p class="muted-p" style="margin:6px 0 10px">
+              Walk with the left stick. Turn or aim with the right. Use the trigger to teleport, A for viewpoints and B to reset. Press the left or right stick for the previous or next date, Y for playback and the right grip for an explanation.
+            </p>
+            <div class="inline-row" style="gap:6px;flex-wrap:wrap">
+              <button class="primary-btn" type="button" data-launch-xr="vr">Enter VR</button>
+              <button class="secondary-btn" type="button" id="btn-vr-reset-pos">Reset VR Position</button>
+              <button class="secondary-btn" type="button" id="btn-vr-cycle-view">Cycle VR Viewpoint</button>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="section-label" id="xr-ar-pill">2. Geospatial AR</div>
+            <p class="muted-p" style="margin:6px 0 10px">Live GPS bearing to Gyaraspur (23.6588°N, 78.1137°E) with camera overlay.</p>
+            <button class="primary-btn" type="button" data-launch-xr="ar">Enter AR</button>
+          </div>
+        </div>
+        <div class="info-box inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="section-label">3. Mixed Reality Tabletop (1:14)</div>
+            <div class="sub-label">Architectural scale model with pinch gesture XAI trigger.</div>
+          </div>
+          <div class="inline-row" style="gap:6px">
+            <button class="primary-btn" type="button" data-launch-xr="mr">Tabletop MR</button>
+            <button class="secondary-btn" type="button" data-launch-xr="orbit">Standard 3D</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: SCANS, LOSSLESS LOD0, CALIPER & GPU -->
+  <div id="modal-gpu-layers" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Scans, Lossless LOD0 &amp; GPU</h2>
+        <button class="icon-btn" type="button" data-close="modal-gpu-layers">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <strong id="gpu-hw-name">Checking server GPU availability</strong>
+            <span class="sub-label" id="gpu-hw-metrics">Checking availability</span>
+          </div>
+          <p id="gpu-browser-renderer" class="sub-label" style="margin:4px 0 8px"></p>
+          <div class="inline-row" style="gap:8px;flex-wrap:wrap">
+            <button class="primary-btn" type="button" id="btn-run-optix-render">Render Active View (OptiX)</button>
+            <button class="secondary-btn" type="button" id="btn-refresh-gpu">Refresh GPU</button>
+            <span id="optix-job-status" class="sub-label"></span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="section-label">Solar Clock Source</div>
+            <select id="clock-mode-select" class="text-input" style="margin-top:6px">
+              <option value="manual">Manual Solar Slider</option>
+              <option value="temple">Temple Time (Gyaraspur IST)</option>
+              <option value="local">Local Browser Time</option>
+            </select>
+          </div>
+          <div class="info-box">
+            <div class="section-label">Horizontal Section Cut</div>
+            <label class="inline-row" style="gap:8px;margin-top:8px">
+              <input type="checkbox" id="chk-section-cut" />
+              <input id="section-y-slider" type="range" min="0.8" max="14" step="0.1" value="5.5" class="studio-range" />
+            </label>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="section-label">Lossless v57 Geometry &amp; Inspection</div>
+          <div class="inline-row" style="gap:14px;flex-wrap:wrap;margin:8px 0 10px">
+            <label class="inline-check"><input type="checkbox" id="chk-instanced-lod0" checked /><span>Roof Instancing (138.67M tris)</span></label>
+            <label class="inline-check"><input type="checkbox" id="chk-caliper" /><span>3D Millimeter Caliper</span></label>
+          </div>
+          <div class="inline-row" style="gap:8px;margin-bottom:10px">
+            <span class="sub-label">Raking light (<strong id="raking-val">Off</strong>):</span>
+            <input id="raking-slider" type="range" min="0" max="360" value="0" class="studio-range" />
+          </div>
+          <div id="hero-packs-grid" class="grid-2"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-box">
+            <div class="section-label">COLMAP Point Clouds (702,220 pts)</div>
+            <div id="pointcloud-list" class="stack-8" style="margin-top:6px"></div>
+          </div>
+          <div class="info-box">
+            <div class="section-label">Import Laser Scan / Mesh</div>
+            <input id="scan-file-input" type="file" accept=".ply,.xyz,.csv,.txt,.glb,.gltf" style="font-size:11px;width:100%;margin-top:6px" />
+            <div id="uploaded-scans-log" class="sub-label" style="margin-top:6px"></div>
+            <select id="blender-cam-select" class="text-input" style="margin-top:8px"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: KNOWLEDGE GRAPH -->
+  <div id="modal-kg" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Knowledge Graph</h2>
+        <button class="icon-btn" type="button" data-close="modal-kg">×</button>
+      </div>
+      <div class="modal-body">
+        <canvas id="kg-canvas" width="760" height="400" class="graph-canvas"></canvas>
+        <div id="kg-node-detail" class="info-box" style="font-size:12px">
+          Click any node to inspect relationships or jump to that station in 3D.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: MULTI-USER SYNC & KPIs -->
+  <div id="modal-together" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Multi-User Sync &amp; Session Metrics</h2>
+        <button class="icon-btn" type="button" data-close="modal-together">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="inline-row" style="justify-content:space-between;margin-bottom:8px">
+            <strong style="font-size:12.5px">Room: maladevi-main</strong>
+            <span class="sub-label" id="ws-status-pill">Not connected</span>
+          </div>
+          <div class="inline-row" style="gap:6px;margin-bottom:8px">
+            <input id="peer-name-input" type="text" class="text-input" placeholder="Your name" />
+            <button class="primary-btn" type="button" id="btn-sync-room" style="flex:0 0 auto">Sync View</button>
+          </div>
+          <p class="muted-p" id="room-notice">Joining shares your display name, virtual position, orientation, station and any notes with this room. Notes are cleared when everyone leaves.</p>
+          <button class="secondary-btn" id="room-toggle" type="button">Join shared tour</button>
+          <div id="peer-roster-pills" class="pill-wrap" style="margin-bottom:8px"></div>
+          <form id="annotation-form" class="inline-row" style="gap:6px">
+            <input id="annotation-input" type="text" class="text-input" placeholder="Pin a shared 3D note at current target…" />
+            <button type="submit" class="secondary-btn" style="flex:0 0 auto">Pin</button>
+          </form>
+          <div id="shared-notes-log" class="sub-label" style="margin-top:6px"></div>
+        </div>
+
+        <div class="info-box">
+          <div class="section-label">Research activity and guided tours</div>
+          <div id="kpi-cards-grid" class="metric-row" style="margin:8px 0"></div>
+          <div id="tour-mode-buttons" class="pill-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: OBJECT-BY-OBJECT EVIDENCE REGISTER -->
+  <div id="modal-register" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2>Object-by-Object Evidence Register</h2>
+        <button class="icon-btn" type="button" data-close="modal-register">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="inline-row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <input id="register-search-input" type="search" class="text-input" placeholder="Filter by ID, sculpture, pillar, IMG-xxx, or gap…" style="flex:1;min-width:190px" />
+          <select id="register-layer-filter" class="compact-select" aria-label="Provenance Layer">
+            <option value="all">All layers</option>
+            <option value="evidence_base">Evidence base</option>
+            <option value="restored_variant">Restored variant</option>
+            <option value="whatif_counterfactual">Counterfactual</option>
+          </select>
+          <select id="register-conf-filter" class="compact-select" aria-label="Confidence">
+            <option value="all">All confidence</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+            <option value="open">Open / Unresolved</option>
+          </select>
+        </div>
+        <div id="register-summary-line" class="sub-label" style="margin-bottom:8px"></div>
+        <div id="register-list-grid" class="register-list-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10: STAGE 4 150-SECOND 1080p HD HISTORICAL EVOLUTION FILM -->
+  <div id="modal-stage4-film" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stage4-modal-title" hidden>
+    <div class="modal-card wide stage4-modal-card">
+      <div class="modal-head">
+        <div class="stage4-head-left">
+          <h2 id="stage4-modal-title">150s Historical Evolution Film (Stage 4 · 1080p 24fps)</h2>
+          <span id="stage4-phase-prov" class="prov-pill prov-inferred">Inferred</span>
+        </div>
+        <button class="icon-btn" type="button" data-close="modal-stage4-film" aria-label="Close Stage 4 film">×</button>
+      </div>
+      <div class="modal-body stage4-modal-body">
+        <div class="stage4-video-stage">
+          <video
+            id="stage4-film-video"
+            controls
+            playsinline
+            preload="none"
+            src="/assets/videos/maladevi-stage4-evolution-1080p.mp4"
+          ></video>
+          <div id="stage4-overlay-badge" class="stage4-overlay-badge" aria-live="polite">
+            <span id="stage4-overlay-num" class="stage4-ov-num">I</span>
+            <span id="stage4-overlay-tc" class="stage4-ov-tc">00:00</span>
+            <span id="stage4-overlay-title" class="stage4-ov-title">Original Landscape &amp; Ground Prep</span>
+          </div>
+        </div>
+
+        <div class="stage4-controls-bar">
+          <div class="stage4-ctrl-left">
+            <button id="btn-stage4-play" class="tl-play-btn" type="button" aria-pressed="false">▶ Play Film</button>
+            <button id="btn-stage4-restart" class="tl-ctrl-btn" type="button" title="Restart from 00:00" aria-label="Restart film">↺</button>
+            <div id="stage4-speed-group" class="stage4-speed-group" role="group" aria-label="Film playback speed">
+              <button type="button" class="choice-button" data-rate="0.5">0.5×</button>
+              <button type="button" class="choice-button active" data-rate="1">1×</button>
+              <button type="button" class="choice-button" data-rate="1.5">1.5×</button>
+              <button type="button" class="choice-button" data-rate="2">2×</button>
+            </div>
+            <span id="stage4-timecode" class="stage4-timecode">00:00 / 02:30</span>
+          </div>
+          <div class="stage4-ctrl-right">
+            <label class="stage4-sync-toggle" title="Keep the interactive 3D temple synchronized to the film's current historical moment">
+              <input id="chk-stage4-sync-3d" type="checkbox" checked />
+              <span id="lbl-stage4-sync-3d">Sync 3D View to Video</span>
+            </label>
+            <button id="btn-stage4-from-3d" class="mini-action" type="button" title="Jump film to the current 3D timeline moment">Match 3D Era</button>
+            <button id="btn-stage4-to-3d" class="primary-btn stage4-explore-btn" type="button" title="Switch to the interactive 3D scene at this exact moment">Explore in 3D ↗</button>
+          </div>
+        </div>
+
+        <div class="stage4-chapters-wrap">
+          <div class="section-label" id="lbl-stage4-chapters" style="margin-bottom:6px">9-Phase Continuous Evolution Chapters (00:00 – 02:30)</div>
+          <div id="stage4-chapters-grid" class="stage4-chapters-grid" role="list"></div>
+        </div>
+
+        <div class="info-box stage4-caption-box">
+          <div class="stage4-caption-head">
+            <strong id="stage4-phase-heading">Phase I · Original Landscape &amp; Ground Prep</strong>
+            <span id="stage4-sim-metrics" class="stage4-sim-metrics">3,728 scheduled objects · 3 monsoon cycles · 64 collapse blocks · 1080p H.264</span>
+          </div>
+          <p id="stage4-phase-caption" class="muted-p" style="margin-top:4px">
+            Natural Vindhyan sandstone hillside at Gyaraspur before masonry begins; surveyors clear the eastern slope and score bedding lines along the living rock.
+          </p>
+          <p id="stage4-disclaimer" class="sub-label" style="margin:6px 0 0;line-height:1.45">
+            Blender Eevee reconstruction evolution film built from the canonical v57 graphic-scale model; combines documented monument evidence with inferred construction/weathering phases and illustrative carving/scaffolding (not a surveyed site capture).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js?v=v27b"></script>
+</body>
+</html>

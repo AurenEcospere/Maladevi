@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "v57_blend_sha256": "3a6bbb3bd091069e292b0e82932f8240cbd2fba242b3729bafa7d883c8b8f083",
+  "v57_blend_unchanged": true,
+  "total_blend_files_in_repo": 1,
+  "meshes_verified": 31,
+  "quad4_foliage_packs_verified": 13,
+  "paired_bark_foliage_packs_verified": 14,
+  "textures_verified": 22,
+  "total_represented_triangles": 1341104,
+  "total_geometry_bytes": 8705818,
+  "ne_stair_clearance_ok": true,
+  "temple_interior_clearance_ok": true,
+  "west_rock33_contact_ok": true
+}

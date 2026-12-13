@@ -1,0 +1,368 @@
+{
+  "master_sha256_verified": "3a6bbb3bd091069e292b0e82932f8240cbd2fba242b3729bafa7d883c8b8f083",
+  "gpu_devices": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+  ],
+  "packs": [
+    {
+      "id": "hyper-sculpted-portals-vitana",
+      "file": "lod0/heroes/hyper-sculpted-portals-vitana.mxr.gz",
+      "vertices": 238570,
+      "triangles": 458920,
+      "bytes": 4302224,
+      "bounds": [
+        -10.604999542236328,
+        0.14000000059604645,
+        -5.6016998291015625,
+        11.076000213623047,
+        6.734499931335449,
+        6.022799968719482
+      ],
+      "center": [
+        0.23549999296665192,
+        3.4372000694274902,
+        0.21060000360012054
+      ],
+      "source_objects": [
+        "Hyperdetail Portals HallPillars Rathikas and Vitana"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "title": "Target-Informed Portals, 8 Hall Pillar Shafts, Rathikas & Vitana"
+    },
+    {
+      "id": "hyper-ashlar-terrace-parapet",
+      "file": "lod0/heroes/hyper-ashlar-terrace-parapet.mxr.gz",
+      "vertices": 74704,
+      "triangles": 37352,
+      "bytes": 364425,
+      "bounds": [
+        -14.039999961853027,
+        -2.119999885559082,
+        -5.150000095367432,
+        24.540000915527344,
+        1.3140000104904175,
+        11.59000015258789
+      ],
+      "center": [
+        5.25,
+        -0.40299999713897705,
+        3.2200000286102295
+      ],
+      "source_objects": [
+        "Hyperdetail Staggered Ashlar Terrace and Valley Parapet"
+      ],
+      "material": "paving_stone",
+      "always_on": true,
+      "title": "Staggered Ashlar Terrace Flagstones, Hall Floor Slabs & Valley Parapet"
+    },
+    {
+      "id": "hyper-vindhyan-cliff-boulders",
+      "file": "lod0/heroes/hyper-vindhyan-cliff-boulders.mxr.gz",
+      "vertices": 5460,
+      "triangles": 2340,
+      "bytes": 51511,
+      "bounds": [
+        -21.449899673461914,
+        -1.375499963760376,
+        -12.444100379943848,
+        22.001100540161133,
+        7.987500190734863,
+        5.084799766540527
+      ],
+      "center": [
+        0.27559998631477356,
+        3.305999994277954,
+        -3.6796000003814697
+      ],
+      "source_objects": [
+        "Hyperdetail Fractured Vindhyan Cliff Crags"
+      ],
+      "material": "bedrock",
+      "always_on": true,
+      "title": "Fractured Vindhyan Cliff Crags & Escarpment Boulders"
+    },
+    {
+      "id": "hyper-hillside-foliage",
+      "file": "lod0/heroes/hyper-hillside-foliage.mxr.gz",
+      "vertices": 11088,
+      "triangles": 4928,
+      "bytes": 72691,
+      "bounds": [
+        -13.309000015258789,
+        1.8162000179290771,
+        -8.508999824523926,
+        17.03350067138672,
+        5.293399810791016,
+        -3.9611001014709473
+      ],
+      "center": [
+        1.8622000217437744,
+        3.554800033569336,
+        -6.235099792480469
+      ],
+      "source_objects": [
+        "Hyperdetail Sunlit Cliff Crevice Shrubs"
+      ],
+      "material": "leaf",
+      "always_on": true,
+      "title": "Sunlit Cliff-Crevice Shrubs"
+    },
+    {
+      "id": "v57-lossless-amalaka-crown",
+      "file": "lod0/heroes/v57-lossless-amalaka-crown.mxr.gz",
+      "vertices": 449352,
+      "triangles": 567340,
+      "bytes": 6298016,
+      "bounds": [
+        -9.21720027923584,
+        5.986499786376953,
+        -3.9677000045776367,
+        -0.6718999743461609,
+        16.059999465942383,
+        4.543000221252441
+      ],
+      "center": [
+        -4.944499969482422,
+        11.023200035095215,
+        0.28760001063346863
+      ],
+      "source_objects": [
+        "Main carved 24-rib amalaka and stone kalasa",
+        "Rev25 bhadra rathika row 01",
+        "Rev25 bhadra rathika row 02",
+        "Rev25 bhadra rathika row 03",
+        "Rev25 bhadra rathika row 04",
+        "Rev25 bhadra rathika row 05",
+        "Rev25 bhadra rathika row 06",
+        "Rev25 bhadra rathika row 07",
+        "Rev25 bhadra rathika row 08",
+        "Rev25 south west lower karna relief",
+        "Rev25 south west lower karna restored crown",
+        "Rev25 south west upper karna relief",
+        "Rev25 south west upper karna restored crown",
+        "Rev25 south east lower karna relief",
+        "Rev25 south east lower karna restored crown",
+        "Rev25 south east upper karna relief",
+        "Rev25 south east upper karna restored crown",
+        "Seven bhumi-amalaka levels per primary volume"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": true,
+      "title": "100% Unreduced v57 24-Rib Maha-Amalaka, Kalasha, Bhumi-Amalakas & Karna Reliefs"
+    },
+    {
+      "id": "v57-lossless-south-balconies-crests",
+      "file": "lod0/heroes/v57-lossless-south-balconies-crests.mxr.gz",
+      "vertices": 2111774,
+      "triangles": 3911800,
+      "bytes": 44796625,
+      "bounds": [
+        -9.302399635314941,
+        -0.10000000149011612,
+        -5.8125,
+        7.122900009155273,
+        5.505000114440918,
+        6.244999885559082
+      ],
+      "center": [
+        -1.0896999835968018,
+        2.702500104904175,
+        0.21619999408721924
+      ],
+      "source_objects": [
+        "Basement niche v905 -1",
+        "Basement niche v704 1",
+        "Basement niche v905 1",
+        "Balcony double shrine register",
+        "Balcony double shrine register.002",
+        "Basement niche pediment.002",
+        "Balcony double shrine register.003",
+        "Basement niche pediment.003",
+        "Balcony double shrine register.004",
+        "Basement niche pediment.004",
+        "Balcony masks lotus petals and pillar scrolls 430 -1",
+        "Balcony masks lotus petals and pillar scrolls 704 -1",
+        "Balcony masks lotus petals and pillar scrolls 905 -1",
+        "Balcony masks lotus petals and pillar scrolls 704 1",
+        "Balcony masks lotus petals and pillar scrolls 905 1",
+        "Minor wall niche 270 -1",
+        "Minor wall niche 270 -1 lintel registers",
+        "Minor wall niche 806 -1",
+        "Minor wall niche 806 -1 lintel registers",
+        "Minor wall niche 573 1",
+        "Minor wall niche 573 1 lintel registers",
+        "Minor wall niche 806 1",
+        "Minor wall niche 806 1 lintel registers",
+        "South-east goddess with elephant mount",
+        "Basement niche v704 -1",
+        "Basement niche pediment \u2014 south central three tiers",
+        "Basement niche v430 -1",
+        "Minor wall niche 573 -1 lintel registers",
+        "Minor wall niche 573 -1"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "title": "100% Unreduced v57 South Balconies, Niche Pediments & Elephant-Mount Goddess",
+      "proximity_auto": true
+    },
+    {
+      "id": "v57-lossless-shikhara-lattice",
+      "file": "lod0/heroes/v57-lossless-shikhara-lattice.mxr.gz",
+      "vertices": 4054650,
+      "triangles": 8034424,
+      "bytes": 94641168,
+      "bounds": [
+        -8.96310043334961,
+        0.001500000013038516,
+        -4.020500183105469,
+        4.020500183105469,
+        14.455400466918945,
+        4.100500106811523
+      ],
+      "center": [
+        -2.471299886703491,
+        7.228400230407715,
+        0.03999999910593033
+      ],
+      "source_objects": [
+        "Rev24 face 1 continuous horseshoe lattice",
+        "Rev24 face 2 continuous horseshoe lattice",
+        "Rev24 face 3 continuous horseshoe lattice",
+        "Rev24 face 4 continuous horseshoe lattice",
+        "Rev25 face 1 continuous horseshoe lattice",
+        "Rev25 face 2 continuous horseshoe lattice",
+        "Rev25 face 3 continuous horseshoe lattice",
+        "Rev25 face 4 continuous horseshoe lattice"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "title": "100% Unreduced v57 4-Face Shikhara Horseshoe Chandrashala Jala Lattice",
+      "proximity_auto": true
+    },
+    {
+      "id": "v57-lossless-interior-hall-sanctum",
+      "file": "lod0/heroes/v57-lossless-interior-hall-sanctum.mxr.gz",
+      "vertices": 3650966,
+      "triangles": 6794332,
+      "bytes": 62233834,
+      "bounds": [
+        -7.050000190734863,
+        1.2799999713897705,
+        -3.7829999923706055,
+        7.927999973297119,
+        6.199999809265137,
+        3.7829999923706055
+      ],
+      "center": [
+        0.4390000104904175,
+        3.740000009536743,
+        0.0
+      ],
+      "source_objects": [
+        "Perforated stone jali 430 -1",
+        "Perforated stone jali 704 -1",
+        "Perforated stone jali 905 -1",
+        "Perforated stone jali 704 1",
+        "Perforated stone jali 905 1",
+        "Hall and antarala pillar 1",
+        "Hall and antarala pillar 2",
+        "Hall and antarala pillar 3",
+        "Hall and antarala pillar 4",
+        "Hall and antarala pillar 5",
+        "Hall and antarala pillar 6",
+        "Hall and antarala pillar 7",
+        "Hall and antarala pillar 8",
+        "Interior two registers of rathikas",
+        "Interior two registers of rathikas.001",
+        "Interior two registers of rathikas.002",
+        "Interior two registers of rathikas.003",
+        "Mandapa pancasakha doorway",
+        "Mandapa pancasakha doorway lintel registers",
+        "Sanctum pancasakha doorway",
+        "Sanctum pancasakha doorway lintel registers",
+        "Ambulatory doorway -1",
+        "Ambulatory doorway -1 lintel registers",
+        "Ambulatory doorway 1",
+        "Ambulatory doorway 1 lintel registers",
+        "Hall and antarala pillar 1 individually carved floral faces",
+        "Hall and antarala pillar 2 individually carved floral faces",
+        "Hall and antarala pillar 3 individually carved floral faces",
+        "Hall and antarala pillar 4 individually carved floral faces",
+        "Hall and antarala pillar 5 individually carved floral faces",
+        "Hall and antarala pillar 6 individually carved floral faces",
+        "Hall and antarala pillar 7 individually carved floral faces",
+        "Hall and antarala pillar 8 individually carved floral faces",
+        "Restored front hall quatrefoil ceiling",
+        "Restored front hall quatrefoil ceiling stone soffit backing",
+        "Hall central octagonal circular lotus ceiling",
+        "Rear flat coffered ceiling \u2014 figures unresolved",
+        "Sanctum seated Jina \u2014 installed medieval image",
+        "Jina lotus halo canopy and lion pedestal",
+        "Standing Jina against south hall wall",
+        "Chakreshvari mandapa lalata-bimba",
+        "Hall and antarala pillar 1 rounded-square ribbed cushions",
+        "Hall and antarala pillar 2 rounded-square ribbed cushions",
+        "Hall and antarala pillar 3 rounded-square ribbed cushions",
+        "Hall and antarala pillar 4 rounded-square ribbed cushions",
+        "Hall and antarala pillar 5 rounded-square ribbed cushions",
+        "Hall and antarala pillar 6 rounded-square ribbed cushions",
+        "Hall and antarala pillar 7 rounded-square ribbed cushions",
+        "Hall and antarala pillar 8 rounded-square ribbed cushions",
+        "Perforated stone jali 430 1"
+      ],
+      "material": "sandstone_lod0",
+      "always_on": false,
+      "interior_auto": true,
+      "title": "100% Unreduced v57 Interior 8 Floral Pillars, Pancasakha Doorways, Ceilings & Jinas"
+    }
+  ],
+  "optix_views": [
+    {
+      "id": "rtx-target1-east-front",
+      "url": "/assets/gpu-renders/rtx-target1-east-front.png",
+      "unique_bvh_polys": 34165801,
+      "gpu": [
+        "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+      ],
+      "seconds": 101.51
+    },
+    {
+      "id": "rtx-target2-interior-hall",
+      "url": "/assets/gpu-renders/rtx-target2-interior-hall.png",
+      "unique_bvh_polys": 23718775,
+      "gpu": [
+        "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+      ],
+      "seconds": 95.98
+    },
+    {
+      "id": "rtx-target3-south-elevation",
+      "url": "/assets/gpu-renders/rtx-target3-south-elevation.png",
+      "unique_bvh_polys": 38892729,
+      "gpu": [
+        "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+      ],
+      "seconds": 112.06
+    },
+    {
+      "id": "rtx-target4-southeast-aerial",
+      "url": "/assets/gpu-renders/rtx-target4-southeast-aerial.png",
+      "unique_bvh_polys": 38892729,
+      "gpu": [
+        "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+      ],
+      "seconds": 139.96
+    },
+    {
+      "id": "rtx-target5-west-rear",
+      "url": "/assets/gpu-renders/rtx-target5-west-rear.png",
+      "unique_bvh_polys": 30228286,
+      "gpu": [
+        "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+      ],
+      "seconds": 97.55
+    }
+  ],
+  "total_seconds": 606.46
+}

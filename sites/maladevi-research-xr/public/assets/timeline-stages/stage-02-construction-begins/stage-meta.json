@@ -1,0 +1,211 @@
+{
+  "stageId": "stage-02-construction-begins",
+  "epochIds": [
+    "epoch-construction-begins"
+  ],
+  "mode": "replace_temple",
+  "hideBaseTempleLod2": true,
+  "hideBaseRock33Lod2": true,
+  "hideBaseHeroes": "all",
+  "keepBaseHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy",
+    "hyper-vindhyan-cliff-boulders"
+  ],
+  "hideBaseInstanced": true,
+  "materialPreset": {
+    "sandstoneTint": "#f5dfbe",
+    "sandstoneRoughness": 0.76,
+    "uWeatheringMix": 0.02,
+    "uMossAmount": 0.0,
+    "uStreakAmount": 0.0,
+    "bedrockTint": "#c6ae93"
+  },
+  "meshes": [
+    {
+      "file": "stage-02-construction-begins/stage02-excavated-cliff-cut.mxr.gz",
+      "vertices": 5760,
+      "triangles": 1920,
+      "bytes": 44782,
+      "bounds": [
+        -16.1857,
+        -0.1,
+        -11.8483,
+        0.2451,
+        6.5725,
+        6.0818
+      ],
+      "center": [
+        -7.9703,
+        3.2363,
+        -2.8832
+      ],
+      "id": "stage02-excavated-cliff-cut",
+      "materialKey": "cliff_bedrock",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-battered-revetment.mxr.gz",
+      "vertices": 82368,
+      "triangles": 27456,
+      "bytes": 318171,
+      "bounds": [
+        -13.525,
+        -3.24,
+        -5.1875,
+        23.27,
+        0.17,
+        12.223
+      ],
+      "center": [
+        4.8725,
+        -1.535,
+        3.5178
+      ],
+      "id": "stage02-battered-revetment",
+      "materialKey": "rubble",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-terrace-fill-ramp.mxr.gz",
+      "vertices": 1692,
+      "triangles": 1482,
+      "bytes": 19303,
+      "bounds": [
+        -12.7,
+        -5.2383,
+        -4.8,
+        32.58,
+        2.07,
+        10.8
+      ],
+      "center": [
+        9.94,
+        -1.5841,
+        3.0
+      ],
+      "id": "stage02-terrace-fill-ramp",
+      "materialKey": "earth_ramp",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-plinth-foundations.mxr.gz",
+      "vertices": 149650,
+      "triangles": 188280,
+      "bytes": 2537080,
+      "bounds": [
+        -10.6807,
+        -0.0923,
+        -5.8758,
+        11.0064,
+        2.33,
+        6.245
+      ],
+      "center": [
+        0.1628,
+        1.1189,
+        0.1846
+      ],
+      "id": "stage02-plinth-foundations",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-quarry-spoil.mxr.gz",
+      "vertices": 13440,
+      "triangles": 4480,
+      "bytes": 111965,
+      "bounds": [
+        -12.4943,
+        -0.123,
+        -5.9148,
+        21.2464,
+        0.5409,
+        10.7643
+      ],
+      "center": [
+        4.3761,
+        0.209,
+        2.4248
+      ],
+      "id": "stage02-quarry-spoil",
+      "materialKey": "rubble",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-ashlar-stacks-quarry.mxr.gz",
+      "vertices": 21504,
+      "triangles": 7168,
+      "bytes": 98296,
+      "bounds": [
+        -11.6194,
+        0.015,
+        -3.3713,
+        19.6587,
+        2.716,
+        9.1303
+      ],
+      "center": [
+        4.0196,
+        1.3655,
+        2.8795
+      ],
+      "id": "stage02-ashlar-stacks-quarry",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-scaffolding-timber.mxr.gz",
+      "vertices": 2660,
+      "triangles": 3608,
+      "bytes": 39778,
+      "bounds": [
+        -8.675,
+        -3.995,
+        -6.42,
+        31.8736,
+        5.241,
+        10.1247
+      ],
+      "center": [
+        11.5993,
+        0.623,
+        1.8524
+      ],
+      "id": "stage02-scaffolding-timber",
+      "materialKey": "timber_scaffolding",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-02-construction-begins/stage02-scaffolding-ropes.mxr.gz",
+      "vertices": 1408,
+      "triangles": 2496,
+      "bytes": 18472,
+      "bounds": [
+        -8.582,
+        -0.032,
+        -6.282,
+        15.25,
+        5.36,
+        10.45
+      ],
+      "center": [
+        3.334,
+        2.664,
+        2.084
+      ],
+      "id": "stage02-scaffolding-ropes",
+      "materialKey": "rope_lashing",
+      "provenance": "inferred_construction",
+      "castShadow": false
+    }
+  ]
+}

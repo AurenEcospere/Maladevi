@@ -1,0 +1,17 @@
+{
+  "name": "maladevi-research-xr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maladevi Temple (Gyaraspur) v57 Zero-Degradation WebXR, Knowledge Graph & Explainable AI (SHAP/LIME) Research Platform",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "setup:assets": "node scripts/setup_large_assets.mjs",
+    "verify:assets": "node scripts/setup_large_assets.mjs --verify",
+    "verify": "node scripts/verify_xai_and_assets.mjs",
+    "export:v57": "\"C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe\" --background --factory-startup --python-exit-code 1 --python scripts/export_v57_web_assets.py"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}

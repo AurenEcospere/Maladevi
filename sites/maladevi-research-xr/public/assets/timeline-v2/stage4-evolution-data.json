@@ -1,0 +1,619 @@
+{
+  "schema_version": "stage4_web_evolution_v1",
+  "generated_at": "2026-11-27T04:40:58.784Z",
+  "video": {
+    "id": "stage4-evolution",
+    "url": "/assets/videos/maladevi-stage4-evolution-1080p.mp4",
+    "media_api_url": "/media/video/stage4-evolution.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "total_frames": 3600,
+    "duration_seconds": 150,
+    "file_size_bytes": 191445306,
+    "sha256": "31d61e915f5521cef5e51fd9b756a64cfef6796b685a587c78c12fe298eff421",
+    "codec": "H.264 (yuv420p, faststart)",
+    "engine": "Blender Eevee (v57 canonical reconstruction)",
+    "disclaimer_en": "Blender Eevee reconstruction evolution film (150 s, 1080p 24 fps) built from the canonical v57 graphic-scale model; combines documented monument evidence with inferred construction/weathering phases and illustrative carving/scaffolding.",
+    "disclaimer_hi": "कैनोनिकल v57 मॉडल से निर्मित ब्लेंडर ईवी ऐतिहासिक विकास फ़िल्म (150 सेकंड, 1080p 24 fps); इसमें प्रमाणित स्मारक साक्ष्य के साथ अनुमानित निर्माण/क्षरण और चित्रणात्मक शिल्प-चरण सम्मिलित हैं।"
+  },
+  "phases": [
+    {
+      "index": 0,
+      "id": "stage4-p1-landscape",
+      "num": "I",
+      "timecode": "00:00",
+      "startSec": 0,
+      "endSec": 15,
+      "frameRange": [
+        1,
+        360
+      ],
+      "timelineT": 0,
+      "timelineEndT": 0.14,
+      "provenance": "Inferred",
+      "short_en": "Landscape",
+      "short_hi": "पहाड़ी",
+      "title_en": "Original Landscape & Ground Prep",
+      "title_hi": "मूल पहाड़ी एवं भूमि समतलीकरण",
+      "caption_en": "Natural Vindhyan sandstone hillside at Gyaraspur before masonry begins; surveyors clear the eastern slope and score bedding lines along the living rock.",
+      "caption_hi": "निर्माण से पूर्व ग्यारसपुर की विंध्यन बलुआ पत्थर पहाड़ी और जीवंत चट्टान पर प्रारंभिक रेखांकन।"
+    },
+    {
+      "index": 1,
+      "id": "stage4-p2-foundation",
+      "num": "II",
+      "timecode": "00:15",
+      "startSec": 15,
+      "endSec": 35,
+      "frameRange": [
+        361,
+        840
+      ],
+      "timelineT": 0.14,
+      "timelineEndT": 0.24,
+      "provenance": "Inferred",
+      "short_en": "Foundation",
+      "short_hi": "नींव व पुश्ता",
+      "title_en": "Foundation & Base Construction",
+      "title_hi": "नींव, पुश्ता एवं अधिष्ठान निर्माण",
+      "caption_en": "Dry-jointed retaining bastion courses climb from the hillside to anchor the leveled terrace platform and stepped adhiṣṭhāna plinth.",
+      "caption_hi": "पूर्वी ढलान पर शुष्क-जोड़ पुश्ता दीवार के स्तर और मंदिर का अधिष्ठान चबूतरा खड़ा किया जाता है।"
+    },
+    {
+      "index": 2,
+      "id": "stage4-p3-carving",
+      "num": "III",
+      "timecode": "00:35",
+      "startSec": 35,
+      "endSec": 55,
+      "frameRange": [
+        841,
+        1320
+      ],
+      "timelineT": 0.24,
+      "timelineEndT": 0.36,
+      "provenance": "Illustrative",
+      "short_en": "Carving",
+      "short_hi": "पाषाण तराश",
+      "title_en": "Stone Shaping & Carving",
+      "title_hi": "पाषाण तराश एवं शिल्प उत्कीर्णन",
+      "caption_en": "Illustrative mason yard sequence: rough sandstone blocks are squared and chiseled into fluted āmalaka ribs, ghaṭapallava capitals, and gavākṣa reliefs.",
+      "caption_hi": "चित्रणात्मक शिल्प-प्रांगण: अनगढ़ बलुआ पत्थर से आमलक, घटपल्लव स्तंभ-शीर्ष और गवाक्ष अलंकरण का उत्कीर्णन।"
+    },
+    {
+      "index": 3,
+      "id": "stage4-p4-assembly",
+      "num": "IV",
+      "timecode": "00:55",
+      "startSec": 55,
+      "endSec": 80,
+      "frameRange": [
+        1321,
+        1920
+      ],
+      "timelineT": 0.36,
+      "timelineEndT": 0.475,
+      "provenance": "Inferred",
+      "short_en": "Assembly",
+      "short_hi": "क्रमिक चिनाई",
+      "title_en": "Progressive Assembly (Walls → Śikhara → Finial)",
+      "title_hi": "क्रमिक स्थापना (भित्ति → शिखर → कलश)",
+      "caption_en": "Course-by-course erection of walls, carved columns, cantilevered balconies, phāṁsanā mandapa roof, navāṇḍaka śikhara, and crowning kalaśa.",
+      "caption_hi": "भित्तियों, अलंकृत स्तंभों, वातायनों, फांसना मंडप छत, नवांडक शिखर और कलश की स्तर-दर-स्तर स्थापना।"
+    },
+    {
+      "index": 4,
+      "id": "stage4-p5-completed",
+      "num": "V",
+      "timecode": "01:20",
+      "startSec": 80,
+      "endSec": 90,
+      "frameRange": [
+        1921,
+        2160
+      ],
+      "timelineT": 0.475,
+      "timelineEndT": 0.595,
+      "provenance": "Documented",
+      "short_en": "c. 900 Complete",
+      "short_hi": "900 ई. पूर्ण",
+      "title_en": "Original Completed Temple (c. 900 CE)",
+      "title_hi": "पूर्ण मूल प्रतिहार मंदिर (लगभग 900 ई.)",
+      "caption_en": "Completed late 9th-century Gurjara-Pratihāra temple in freshly dressed warm Malwa sandstone, keyed to Encyclopaedia of Jaina Studies Vol. 1 Fig. 58.",
+      "caption_hi": "ताजे तराशे गए मालवा बलुआ पत्थर में पूर्ण प्रतिहार मंदिर, जो जैन अध्ययन विश्वकोश खंड 1 चित्र 58 पर आधारित है।"
+    },
+    {
+      "index": 5,
+      "id": "stage4-p6-weathering",
+      "num": "VI",
+      "timecode": "01:30",
+      "startSec": 90,
+      "endSec": 110,
+      "frameRange": [
+        2161,
+        2640
+      ],
+      "timelineT": 0.595,
+      "timelineEndT": 0.715,
+      "provenance": "Inferred",
+      "short_en": "Weathering",
+      "short_hi": "क्षरण काल",
+      "title_en": "Passage of Time & Weathering",
+      "title_hi": "शताब्दियों का समय एवं पाषाण क्षरण",
+      "caption_en": "Asynchronous per-stone thermal patina, mineral darkening, and subtle crustose lichen appear first on damp north-facing and exposed upper courses.",
+      "caption_hi": "उत्तर-मुखी नमी वाले और ऊपरी पाषाण स्तरों पर असमान प्राकृतिक क्षरण, कालिमा और लाइकेन का क्रमशः उभरना।"
+    },
+    {
+      "index": 6,
+      "id": "stage4-p7-monsoon-jungle",
+      "num": "VII",
+      "timecode": "01:50",
+      "startSec": 110,
+      "endSec": 130,
+      "frameRange": [
+        2641,
+        3120
+      ],
+      "timelineT": 0.715,
+      "timelineEndT": 0.855,
+      "provenance": "Inferred",
+      "short_en": "Rain & Jungle",
+      "short_hi": "मानसून व जंगल",
+      "title_en": "Rainfall, Moss & Jungle Overgrowth",
+      "title_hi": "मानसूनी वर्षा, काई एवं जंगल विस्तार",
+      "caption_en": "Three monsoon cloudburst cycles darken wet stone, deepen ledge moss and drip streaks, and drive hillside creeper/shrub overgrowth documented by Beglar (1871).",
+      "caption_hi": "मानसूनी वर्षा-चक्रों से गीले पत्थर की चमक, दरारों में काई व धारियाँ तथा 1871 के बेगलर सर्वेक्षण जैसा जंगल विस्तार।"
+    },
+    {
+      "index": 7,
+      "id": "stage4-p8-deterioration",
+      "num": "VIII",
+      "timecode": "02:10",
+      "startSec": 130,
+      "endSec": 145,
+      "frameRange": [
+        3121,
+        3480
+      ],
+      "timelineT": 0.855,
+      "timelineEndT": 0.962,
+      "provenance": "Documented",
+      "short_en": "Collapse & ASI",
+      "short_hi": "ध्वंस व संरक्षण",
+      "title_en": "Asynchronous Deterioration & Conservation",
+      "title_hi": "क्रमिक पाषाण पतन एवं एएसआई संरक्षण",
+      "caption_en": "Gravity-eased localized stone loss along porch, mandapa roof, and shikhara flanks, followed by M. B. Garde (1932–36) jungle clearance and ASI masonry consolidation.",
+      "caption_hi": "मुखमंडप, मंडप छत और शिखर पार्श्व में स्थानिक पाषाण पतन, जिसके उपरांत 1932–36 व एएसआई संरक्षण कार्य हुए।"
+    },
+    {
+      "index": 8,
+      "id": "stage4-p9-present",
+      "num": "IX",
+      "timecode": "02:25",
+      "startSec": 145,
+      "endSec": 150,
+      "frameRange": [
+        3481,
+        3600
+      ],
+      "timelineT": 1,
+      "timelineEndT": 1,
+      "provenance": "Documented",
+      "short_en": "Present 2026",
+      "short_hi": "वर्तमान 2026",
+      "title_en": "Present-Day Monument (2026)",
+      "title_hi": "वर्तमान संरक्षित स्मारक (2026)",
+      "caption_en": "Stabilized ASI-protected monument (CPM #177) anchored into the Vindhyan cliff above Gyaraspur, matching the 2026 photographic and photogrammetric survey.",
+      "caption_hi": "ग्यारसपुर की विंध्यन चट्टान में संलग्न वर्तमान संरक्षित राष्ट्रीय स्मारक (ASI CPM #177)।"
+    }
+  ],
+  "simulations_summary": {
+    "construction": {
+      "schema_version": "stage4_construction_schedule_v1",
+      "total_scheduled_objects": 3728,
+      "total_added_stage4_tris": 28154,
+      "f1921_rest_invariant_verified": true,
+      "phase_bounds": {
+        "phase_1_ground_prep": [
+          1,
+          360
+        ],
+        "phase_2_foundation_bastion": [
+          361,
+          840
+        ],
+        "phase_3_stone_carving": [
+          841,
+          1320
+        ],
+        "phase_4_temple_assembly": [
+          1321,
+          1920
+        ],
+        "phase_5_completed_hold": [
+          1921,
+          2160
+        ]
+      },
+      "band_counts": {
+        "phase_4c_roofs_ceilings": 2519,
+        "phase_4a_walls_shafts": 185,
+        "phase_4b_capitals_balconies": 225,
+        "phase_2_temple_plinth": 19,
+        "phase_4d_finial": 14,
+        "phase_4d_shikhara": 740
+      },
+      "carving_yard_workpieces": [
+        {
+          "name": "Stage4_Carve_01_Amalaka_Crown_Disk",
+          "kind": "amalaka",
+          "arrive_frames": [
+            816,
+            872
+          ],
+          "carve_frames": [
+            1044,
+            1272
+          ],
+          "retire_frames": [
+            1838,
+            1898
+          ]
+        },
+        {
+          "name": "Stage4_Carve_02_Ornate_Pillar_Capital",
+          "kind": "pillar_capital",
+          "arrive_frames": [
+            830,
+            886
+          ],
+          "carve_frames": [
+            1058,
+            1286
+          ],
+          "retire_frames": [
+            1844,
+            1901
+          ]
+        },
+        {
+          "name": "Stage4_Carve_03_Doorway_Udumbara_Lintel",
+          "kind": "doorway_lintel",
+          "arrive_frames": [
+            840,
+            896
+          ],
+          "carve_frames": [
+            1068,
+            1296
+          ],
+          "retire_frames": [
+            1850,
+            1904
+          ]
+        },
+        {
+          "name": "Stage4_Carve_04_Kakshasana_Balcony_Slab",
+          "kind": "kakshasana",
+          "arrive_frames": [
+            824,
+            880
+          ],
+          "carve_frames": [
+            1052,
+            1280
+          ],
+          "retire_frames": [
+            1856,
+            1907
+          ]
+        },
+        {
+          "name": "Stage4_Carve_05_Shikhara_Gavaksha_Block",
+          "kind": "shikhara_gavaksa",
+          "arrive_frames": [
+            836,
+            892
+          ],
+          "carve_frames": [
+            1064,
+            1292
+          ],
+          "retire_frames": [
+            1862,
+            1910
+          ]
+        },
+        {
+          "name": "Stage4_Carve_06_Jangha_Sculpture_Niche",
+          "kind": "jangha_niche",
+          "arrive_frames": [
+            832,
+            888
+          ],
+          "carve_frames": [
+            1060,
+            1288
+          ],
+          "retire_frames": [
+            1868,
+            1913
+          ]
+        },
+        {
+          "name": "Stage4_Carve_07_Mandapa_Phamsana_Tier",
+          "kind": "phamsana_tier",
+          "arrive_frames": [
+            844,
+            900
+          ],
+          "carve_frames": [
+            1072,
+            1300
+          ],
+          "retire_frames": [
+            1874,
+            1916
+          ]
+        }
+      ]
+    },
+    "weathering": {
+      "schema_version": "1.0",
+      "node_group": "NG_Maladevi_MultiEra_Sandstone",
+      "async_per_stone_offset_range": [
+        -0.16,
+        0.16
+      ],
+      "monsoon_showers": [
+        {
+          "index": 1,
+          "start_frame": 2655,
+          "end_frame": 2795,
+          "peak_alpha": 0.5
+        },
+        {
+          "index": 2,
+          "start_frame": 2840,
+          "end_frame": 2975,
+          "peak_alpha": 0.56
+        },
+        {
+          "index": 3,
+          "start_frame": 3015,
+          "end_frame": 3120,
+          "peak_alpha": 0.52
+        }
+      ],
+      "curves": {
+        "MALADEVI_U_WEATHERING": [
+          {
+            "frame": 1,
+            "value": 0
+          },
+          {
+            "frame": 2160,
+            "value": 0
+          },
+          {
+            "frame": 2320,
+            "value": 0.16
+          },
+          {
+            "frame": 2480,
+            "value": 0.36
+          },
+          {
+            "frame": 2640,
+            "value": 0.52
+          },
+          {
+            "frame": 2800,
+            "value": 0.68
+          },
+          {
+            "frame": 2960,
+            "value": 0.82
+          },
+          {
+            "frame": 3120,
+            "value": 0.92
+          },
+          {
+            "frame": 3340,
+            "value": 0.9
+          },
+          {
+            "frame": 3480,
+            "value": 0.82
+          },
+          {
+            "frame": 3600,
+            "value": 0.82
+          }
+        ],
+        "MALADEVI_U_LICHEN": [
+          {
+            "frame": 1,
+            "value": 0
+          },
+          {
+            "frame": 2160,
+            "value": 0
+          },
+          {
+            "frame": 2340,
+            "value": 0.1
+          },
+          {
+            "frame": 2500,
+            "value": 0.26
+          },
+          {
+            "frame": 2640,
+            "value": 0.4
+          },
+          {
+            "frame": 2820,
+            "value": 0.6
+          },
+          {
+            "frame": 2980,
+            "value": 0.74
+          },
+          {
+            "frame": 3120,
+            "value": 0.82
+          },
+          {
+            "frame": 3340,
+            "value": 0.85
+          },
+          {
+            "frame": 3480,
+            "value": 0.84
+          },
+          {
+            "frame": 3600,
+            "value": 0.84
+          }
+        ],
+        "MALADEVI_U_MOSS": [
+          {
+            "frame": 1,
+            "value": 0
+          },
+          {
+            "frame": 2160,
+            "value": 0
+          },
+          {
+            "frame": 2360,
+            "value": 0.05
+          },
+          {
+            "frame": 2520,
+            "value": 0.14
+          },
+          {
+            "frame": 2640,
+            "value": 0.22
+          },
+          {
+            "frame": 2780,
+            "value": 0.48
+          },
+          {
+            "frame": 2940,
+            "value": 0.74
+          },
+          {
+            "frame": 3120,
+            "value": 0.9
+          },
+          {
+            "frame": 3340,
+            "value": 0.88
+          },
+          {
+            "frame": 3480,
+            "value": 0.58
+          },
+          {
+            "frame": 3600,
+            "value": 0.58
+          }
+        ],
+        "MALADEVI_U_WETNESS": [
+          {
+            "frame": 1,
+            "value": 0
+          },
+          {
+            "frame": 2160,
+            "value": 0
+          },
+          {
+            "frame": 2635,
+            "value": 0.05
+          },
+          {
+            "frame": 2690,
+            "value": 0.8
+          },
+          {
+            "frame": 2770,
+            "value": 0.78
+          },
+          {
+            "frame": 2820,
+            "value": 0.18
+          },
+          {
+            "frame": 2875,
+            "value": 0.88
+          },
+          {
+            "frame": 2950,
+            "value": 0.85
+          },
+          {
+            "frame": 2995,
+            "value": 0.22
+          },
+          {
+            "frame": 3050,
+            "value": 0.82
+          },
+          {
+            "frame": 3105,
+            "value": 0.78
+          },
+          {
+            "frame": 3160,
+            "value": 0.18
+          },
+          {
+            "frame": 3360,
+            "value": 0.18
+          },
+          {
+            "frame": 3480,
+            "value": 0.15
+          },
+          {
+            "frame": 3600,
+            "value": 0.15
+          }
+        ]
+      }
+    },
+    "collapse": {
+      "schema_version": "1.0",
+      "seed": 1871,
+      "gravity_mps2": 9.81,
+      "waves": {
+        "wave1_v704_frames": [
+          2960,
+          3070
+        ],
+        "wave2_mandapa_porch_frames": [
+          3085,
+          3230
+        ],
+        "wave3_shikhara_sukanasa_frames": [
+          3210,
+          3345
+        ]
+      },
+      "complete_only_counts": {
+        "wave1_v704": 3,
+        "wave2_mandapa_porch": 1111,
+        "wave3_shikhara_sukanasa": 229,
+        "complete_stairs": 2
+      },
+      "falling_blocks_count": 64
+    }
+  }
+}

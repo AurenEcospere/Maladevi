@@ -1,0 +1,78 @@
+# ==============================================================================
+# Maladevi Temple Reconstruction — Git Ignore Rules
+# Keeps the repository focused on the webpage, backend, model-integration
+# scripts, and runnable web 3D assets (<100 MB per file).
+#
+# Excluded:
+#   - Modeling master (.blend), photogrammetry/COLMAP, raw renders, backups
+#   - Generated Hostinger dist/ZIP, local runtime SQLite DB & deployment config
+#   - Files >100 MB (hosted in Google Drive & fetched via setup_large_assets.mjs)
+# ==============================================================================
+
+# --- OS / IDE / Python / Node caches ---
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+node_modules/
+*.log
+.env
+.env.*
+
+# --- Local modeling, raw source media, render frames, backups & temp ---
+*.blend
+*.blend[0-9]*
+*.apk
+*.keystore
+*.jks
+Real/
+renders/
+backups/
+logs/
+tmp/
+
+# --- Legacy prototype (separate nested git repo; superseded by maladevi-research-xr) ---
+sites/maladevi-explore/
+
+# --- Active web app generated outputs, local state & deployment metadata ---
+sites/maladevi-research-xr/hostinger-dist/
+sites/maladevi-research-xr/Maladevi-Hostinger-public_html.zip
+sites/maladevi-research-xr/bin/
+sites/maladevi-research-xr/data/
+sites/maladevi-research-xr/.hostinger/
+
+# --- >100 MB web assets (hosted on Google Drive; installed via setup_large_assets.mjs) ---
+sites/maladevi-research-xr/public/assets/videos/maladevi-stage4-evolution-1080p.mp4
+sites/maladevi-research-xr/public/assets/lod0/heroes/v57-lossless-porch-p3-p4.mxr.gz
+# Derived ranged-HTTP bundle (~599 MB; deterministically rebuilt from lod0/ by setup_large_assets.mjs)
+sites/maladevi-research-xr/public/assets/detail-transport/
+
+# --- output/ (~50.5 GB local): ignore everything except exact web runtime assets ---
+output/*
+!output/images.json
+!output/thumbnails/
+!output/quest3-xr/
+output/quest3-xr/*
+!output/quest3-xr/project/
+output/quest3-xr/project/*
+!output/quest3-xr/project/assets/
+output/quest3-xr/project/assets/*.translation
+output/quest3-xr/project/assets/*.import
+!output/quest3-xr/delivery/
+output/quest3-xr/delivery/*
+!output/quest3-xr/delivery/Maladevi-XR-Preview.mp4
+!output/blender-reconstruction/
+output/blender-reconstruction/*
+!output/blender-reconstruction/research/
+output/blender-reconstruction/research/*
+!output/blender-reconstruction/research/reconstruction-evidence.csv
+!output/blender-reconstruction/renders/
+output/blender-reconstruction/renders/*
+!output/blender-reconstruction/renders/pillar.png
+!output/blender-reconstruction/renders/balcony.png
+!output/blender-reconstruction/renders/interior.png
+!output/blender-reconstruction/renders/site.png

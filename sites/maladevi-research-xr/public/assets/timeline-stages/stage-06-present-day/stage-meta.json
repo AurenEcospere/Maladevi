@@ -1,0 +1,395 @@
+{
+  "stageId": "stage-06-present-day",
+  "epochIds": [
+    "epoch-gwalior",
+    "epoch-asi-cpm",
+    "epoch-2026-present"
+  ],
+  "mode": "replace_temple",
+  "hideBaseTempleLod2": true,
+  "hideBaseRock33Lod2": false,
+  "hideBaseHeroes": "all",
+  "keepBaseHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy",
+    "hyper-vindhyan-cliff-boulders",
+    "hyper-hillside-foliage",
+    "plan-structure-and-nw-rock",
+    "v11-east-asymmetric-railings",
+    "v57-middle-tier-img010",
+    "img086-third-separator-relief",
+    "p4-collar-img014",
+    "p4-upper-pot-and-capitals",
+    "porch-fascia-corbel-img109",
+    "south573-tall-pediment",
+    "v57-lossless-porch-p3-p4",
+    "v57-lossless-porch-p1-p2-balconies",
+    "v57-lossless-south-balconies-crests",
+    "v57-lossless-interior-hall-sanctum"
+  ],
+  "hideBaseInstanced": false,
+  "hideInstancedIds": [
+    "rev34-roof-flower",
+    "rev34-roof-lozenge"
+  ],
+  "materialPreset": {
+    "sandstoneTint": "#a2928d",
+    "sandstoneRoughness": 0.86,
+    "uWeatheringMix": 0.78,
+    "uMossAmount": 0.42,
+    "uStreakAmount": 0.74,
+    "bedrockTint": "#5c5655"
+  },
+  "meshes": [
+    {
+      "file": "stage-06-present-day/stage06-temple-shell.mxr.gz",
+      "vertices": 190521,
+      "triangles": 497038,
+      "bytes": 4696336,
+      "bounds": [
+        -10.7039,
+        -0.0923,
+        -5.9159,
+        11.3168,
+        16.06,
+        6.245
+      ],
+      "center": [
+        0.3064,
+        7.9838,
+        0.1646
+      ],
+      "id": "stage06-temple-shell",
+      "materialKey": "weathered_sandstone",
+      "provenance": "verified_survey",
+      "castShadow": true
+    },
+    {
+      "file": "stage-06-present-day/stage06-breach-core-blocks.mxr.gz",
+      "vertices": 37440,
+      "triangles": 12480,
+      "bytes": 279552,
+      "bounds": [
+        -8.4167,
+        4.3141,
+        -4.0235,
+        11.0992,
+        14.3386,
+        5.14
+      ],
+      "center": [
+        1.3412,
+        9.3263,
+        0.5582
+      ],
+      "id": "stage06-breach-core-blocks",
+      "materialKey": "rubble",
+      "provenance": "verified_survey",
+      "castShadow": true
+    },
+    {
+      "file": "stage-06-present-day/stage06-breach-cavities.mxr.gz",
+      "vertices": 864,
+      "triangles": 288,
+      "bytes": 3436,
+      "bounds": [
+        -8.06,
+        6.4,
+        -0.8225,
+        -1.9583,
+        14.3593,
+        4.025
+      ],
+      "center": [
+        -5.0091,
+        10.3796,
+        1.6013
+      ],
+      "id": "stage06-breach-cavities",
+      "materialKey": "dark_cavity",
+      "provenance": "verified_survey",
+      "castShadow": false
+    },
+    {
+      "file": "stage-06-present-day/stage06-gwalior-ashlar-piers.mxr.gz",
+      "vertices": 24384,
+      "triangles": 8128,
+      "bytes": 89712,
+      "bounds": [
+        -6.09,
+        1.285,
+        -3.2265,
+        5.23,
+        5.455,
+        5.86
+      ],
+      "center": [
+        -0.43,
+        3.37,
+        1.3168
+      ],
+      "id": "stage06-gwalior-ashlar-piers",
+      "materialKey": "ashlar_repair",
+      "provenance": "verified_survey",
+      "castShadow": true
+    },
+    {
+      "file": "stage-06-present-day/stage06-gwalior-iron-rails.mxr.gz",
+      "vertices": 270,
+      "triangles": 116,
+      "bytes": 1602,
+      "bounds": [
+        -1.5755,
+        3.6923,
+        -1.7,
+        0.615,
+        5.44,
+        1.6
+      ],
+      "center": [
+        -0.4802,
+        4.5662,
+        -0.05
+      ],
+      "id": "stage06-gwalior-iron-rails",
+      "materialKey": "iron_steel",
+      "provenance": "verified_survey",
+      "castShadow": true
+    },
+    {
+      "file": "stage-06-present-day/stage06-rescued-sculptures.mxr.gz",
+      "vertices": 3078,
+      "triangles": 2096,
+      "bytes": 28860,
+      "bounds": [
+        -8.1498,
+        0.04,
+        -1.0341,
+        9.14,
+        4.4814,
+        8.1949
+      ],
+      "center": [
+        0.4951,
+        2.2607,
+        3.5804
+      ],
+      "id": "stage06-rescued-sculptures",
+      "materialKey": "weathered_sandstone",
+      "provenance": "verified_survey",
+      "castShadow": true
+    },
+    {
+      "file": "stage-06-present-day/stage06-gwalior-cleared-terrace.mxr.gz",
+      "vertices": 6792,
+      "triangles": 2264,
+      "bytes": 31823,
+      "bounds": [
+        -10.5,
+        -3.0,
+        -12.6044,
+        30.7647,
+        6.26,
+        9.1099
+      ],
+      "center": [
+        10.1324,
+        1.63,
+        -1.7473
+      ],
+      "id": "stage06-gwalior-cleared-terrace",
+      "materialKey": "paving_stone",
+      "provenance": "documented_historical",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-gwalior"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-asi-5m-retaining-terrace.mxr.gz",
+      "vertices": 190956,
+      "triangles": 63652,
+      "bytes": 842938,
+      "bounds": [
+        -11.9142,
+        -12.2,
+        -5.4577,
+        24.1275,
+        1.3,
+        16.1286
+      ],
+      "center": [
+        6.1067,
+        -5.45,
+        5.3354
+      ],
+      "id": "stage06-asi-5m-retaining-terrace",
+      "materialKey": "paving_stone",
+      "provenance": "verified_survey",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-asi-cpm",
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-asi-concrete-steps.mxr.gz",
+      "vertices": 9216,
+      "triangles": 3072,
+      "bytes": 42748,
+      "bounds": [
+        16.1619,
+        -0.71,
+        -12.7495,
+        34.5372,
+        6.925,
+        -1.0622
+      ],
+      "center": [
+        25.3496,
+        3.1075,
+        -6.9059
+      ],
+      "id": "stage06-asi-concrete-steps",
+      "materialKey": "concrete_pitching",
+      "provenance": "verified_survey",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-asi-cpm",
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-asi-gi-pipe-railings.mxr.gz",
+      "vertices": 3402,
+      "triangles": 4228,
+      "bytes": 41721,
+      "bounds": [
+        16.4111,
+        0.05,
+        -12.3093,
+        34.2472,
+        7.95,
+        -1.1432
+      ],
+      "center": [
+        25.3291,
+        4.0,
+        -6.7263
+      ],
+      "id": "stage06-asi-gi-pipe-railings",
+      "materialKey": "gi_railing",
+      "provenance": "verified_survey",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-asi-cpm",
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-2026-east-grille-frame.mxr.gz",
+      "vertices": 360,
+      "triangles": 120,
+      "bytes": 1423,
+      "bounds": [
+        7.7225,
+        1.62,
+        -1.08,
+        7.791,
+        4.95,
+        1.08
+      ],
+      "center": [
+        7.7568,
+        3.285,
+        0.0
+      ],
+      "id": "stage06-2026-east-grille-frame",
+      "materialKey": "gi_railing",
+      "provenance": "verified_survey",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-2026-grille-and-props.mxr.gz",
+      "vertices": 1498,
+      "triangles": 1192,
+      "bytes": 11326,
+      "bounds": [
+        3.42,
+        0.05,
+        -5.725,
+        17.67,
+        5.44,
+        3.9809
+      ],
+      "center": [
+        10.545,
+        2.745,
+        -0.872
+      ],
+      "id": "stage06-2026-grille-and-props",
+      "materialKey": "iron_steel",
+      "provenance": "verified_survey",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-2026-moss-lichen.mxr.gz",
+      "vertices": 2880,
+      "triangles": 960,
+      "bytes": 25126,
+      "bounds": [
+        -2.4204,
+        5.4814,
+        -5.0928,
+        6.6604,
+        8.8194,
+        2.5487
+      ],
+      "center": [
+        2.12,
+        7.1504,
+        -1.2721
+      ],
+      "id": "stage06-2026-moss-lichen",
+      "materialKey": "moss_patina",
+      "provenance": "verified_survey",
+      "castShadow": false,
+      "epochOnly": [
+        "epoch-2026-present"
+      ]
+    },
+    {
+      "file": "stage-06-present-day/stage06-2026-present-shrubs.mxr.gz",
+      "vertices": 2244,
+      "triangles": 748,
+      "bytes": 30823,
+      "bounds": [
+        -10.1801,
+        -6.2573,
+        -11.5497,
+        21.7276,
+        9.726,
+        13.5904
+      ],
+      "center": [
+        5.7737,
+        1.7344,
+        1.0204
+      ],
+      "id": "stage06-2026-present-shrubs",
+      "materialKey": "leaf",
+      "provenance": "verified_survey",
+      "castShadow": false,
+      "epochOnly": [
+        "epoch-2026-present"
+      ]
+    }
+  ]
+}

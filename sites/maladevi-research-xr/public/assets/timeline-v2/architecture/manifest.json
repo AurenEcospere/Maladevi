@@ -1,0 +1,2601 @@
+{
+  "version": "v14",
+  "generated_at": "2026-11-25",
+  "monument": "Mala Devi Temple, Gyaraspur, Vidisha District, Madhya Pradesh (ASI CPM #177 / N-MP-283)",
+  "coordinateSystem": "Three.js right-handed Y-up meters (+X East, +Y Up, +Z South), 1:1 aligned to v57 canonical master",
+  "canonicalMasterSha256": "3a6bbb3bd091069e292b0e82932f8240cbd2fba242b3729bafa7d883c8b8f083",
+  "textures": {
+    "fresh_sandstone_diff": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+    "weathered_sandstone_diff": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+    "weathered_sandstone_rough": "/assets/timeline-v2/architecture/textures/weathered_sandstone_rough.jpg",
+    "moss_lichen_patina": "/assets/timeline-v2/architecture/textures/moss_lichen_patina.jpg",
+    "cliff_bedrock_real": "/assets/timeline-v2/architecture/textures/cliff_bedrock_real.jpg",
+    "ashlar_repair_1935": "/assets/timeline-v2/architecture/textures/ashlar_repair_1935.jpg"
+  },
+  "baseSceneControl": {
+    "hideBaseLod2Temple": true,
+    "hideBaseTempleLod2": true,
+    "hideBaseHeroes": true,
+    "hideBaseInstanced": true,
+    "hideLegacySurroundings": true,
+    "preserveRock33FromT": 0.085,
+    "keepBaseRock33FromT": 0.085,
+    "showBaseCarvingHeroesFromT": 2.0,
+    "hideBaseHeroIds": [
+      "v11-evidence-conservation-surviving",
+      "plan-structure-and-nw-rock",
+      "hyper-master-shikhara-facade"
+    ],
+    "note": "Persistent modular v2 unsimplified architecture replaces legacy coarse LOD2 & duplicate hero packs cleanly across t in [0,1]; zero z-fighting between persistent surviving modules and mutually exclusive detachable modules."
+  },
+  "gapRepairsApplied": [
+    "GAP-01",
+    "GAP-02",
+    "GAP-03",
+    "GAP-04",
+    "GAP-05",
+    "GAP-06",
+    "GAP-07",
+    "GAP-08",
+    "GAP-09"
+  ],
+  "components": [
+    {
+      "id": "arch-terrace-revetment-base",
+      "file": "components/arch-terrace-revetment-base.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "paving_stone",
+      "bounds": [
+        -10.59,
+        -5.37,
+        -5.1,
+        19.73,
+        0.01,
+        10.33
+      ],
+      "center": [
+        4.57,
+        -2.68,
+        2.615
+      ],
+      "vertices": 78600,
+      "triangles": 26200,
+      "bytes": 311668,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.12,
+        0.18
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.36,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Hillside Battered Revetment & Jagatī Terrace",
+        "name_hi": "पहाड़ी पुश्ता चबूतरा एवं जगती आधार",
+        "category": "Foundation & Terrace",
+        "period_en": "c. 850–875 CE (Gurjara–Pratihāra)",
+        "period_hi": "लगभग 850–875 ई. (गुर्जर–प्रतिहार)",
+        "material_en": "Dry-stone coursed Upper Vindhyan sandstone without lime mortar",
+        "material_hi": "बिना चूने के शुष्क-पाषाण विंध्यन बलुआ पत्थर",
+        "significance_en": "Massive battered retaining platform bridging the cut western bedrock shelf and steep eastern/southern Gyaraspur valley drop-off.",
+        "significance_hi": "पश्चिमी चट्टानी कगार और पूर्वी-दक्षिणी ढलान को जोड़ने वाला विशाल शुष्क-पाषाण पुश्ता चबूतरा।",
+        "original_condition_en": "Dressed battered stone apron carrying broad flat terrace flagstones.",
+        "original_condition_hi": "सुगठित ढलवाँ पाषाण पुश्ता और समतल प्रांगण।",
+        "damage_restoration_en": "Differential fill settlement over centuries required ASI rebuilding to 5 m+ height in 1968–73.",
+        "damage_restoration_hi": "सदियों के धंसाव के बाद 1968–73 में एएसआई ने 5 मीटर से अधिक ऊँची दीवार का पुनर्निर्माण किया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Krishna Deva 1968 p. 261; IAR 1968–69, 1972–73",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Battered sandstone retaining courses"
+      },
+      "retireRange": [
+        0.92,
+        0.946
+      ]
+    },
+    {
+      "id": "arch-courtyard-paving-original",
+      "file": "components/arch-courtyard-paving-original.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "paving_stone",
+      "bounds": [
+        -11.9,
+        -0.33,
+        -12.3102,
+        30.5589,
+        6.27,
+        9.09
+      ],
+      "center": [
+        9.3295,
+        2.97,
+        -1.6101
+      ],
+      "vertices": 34176,
+      "triangles": 11392,
+      "bytes": 125182,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.155,
+        0.195
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.22,
+      "provenance": "Inferred",
+      "inspectMeta": {
+        "name_en": "Original Dressed Sandstone Courtyard & Approach",
+        "name_hi": "मूल तराशा बलुआ पत्थर प्रांगण एवं सोपान",
+        "category": "Terrace & Courtyard",
+        "period_en": "c. 875 CE",
+        "period_hi": "लगभग 875 ई.",
+        "material_en": "Hand-dressed Malwa sandstone flagstones",
+        "material_hi": "हाथ से तराशी मालवा बलुआ पत्थर की पटियाँ",
+        "significance_en": "Broad ceremonial circumambulatory courtyard framing the East entrance and South facade overlooking Gyaraspur valley.",
+        "significance_hi": "ग्यारसपुर घाटी की ओर खुलता हुआ पूर्वमुखी एवं दक्षिणी प्रांगण।",
+        "original_condition_en": "Level tightly jointed stone paving slabs and chamfered perimeter parapet.",
+        "original_condition_hi": "समतल सुसंबद्ध पाषाण पटियाँ व किनारी दीवार।",
+        "damage_restoration_en": "Settled, cracked, and later consolidated by Gwalior State (1932–36) and ASI (1968–93).",
+        "damage_restoration_hi": "बाद में धँसाव व दरारें आईं, जिन्हें ग्वालियर राज्य व एएसआई ने सुदृढ़ किया।",
+        "provenance": "Inferred",
+        "citation": "Krishna Deva 1968; IAR 1990–93",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Dressed sandstone flagstones"
+      },
+      "retireRange": [
+        0.92,
+        0.946
+      ]
+    },
+    {
+      "id": "arch-foundation-plinth",
+      "file": "components/arch-foundation-plinth.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -10.6807,
+        -0.0923,
+        -5.8758,
+        9.23,
+        2.3529,
+        6.245
+      ],
+      "center": [
+        -0.7253,
+        1.1303,
+        0.1846
+      ],
+      "vertices": 83583,
+      "triangles": 97651,
+      "bytes": 1441765,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.18,
+        0.235
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Adhiṣṭhāna & Vedibandha Moulded Plinth",
+        "name_hi": "अधिष्ठान एवं वेदीबंध पादपीठ",
+        "category": "Foundation & Plinth",
+        "period_en": "c. 850–875 CE",
+        "period_hi": "लगभग 850–875 ई.",
+        "material_en": "Deeply recessed moulded Malwa sandstone ashlar courses",
+        "material_hi": "गहरे उत्कीर्णन युक्त मालवा बलुआ पत्थर",
+        "significance_en": "Bold pañcharatha basement mouldings (khura, kumbha, kalaśa, kapotapālī) carrying carved basement niches and bearing the entire superstructure.",
+        "significance_hi": "पंचरथ पादपीठ सज्जा (खुर, कुंभ, कलश, कपोतपाली) जो संपूर्ण प्रासाद का भार वहन करती है।",
+        "original_condition_en": "Crisp horizontal ashlar courses tightly locked onto the western bedrock and eastern revetment.",
+        "original_condition_hi": "चट्टान व पुश्ते पर सटीक बैठती हुई क्षैतिज पाषाण परतें।",
+        "damage_restoration_en": "Lower plinth survives largely intact with mild salt efflorescence and Nov 2026 ASI chalk numbering.",
+        "damage_restoration_hi": "निचली पीठिका सुरक्षित है; नवंबर 2026 में एएसआई द्वारा पत्थर क्रमांकन किया गया।",
+        "provenance": "Documented",
+        "citation": "Krishna Deva 1968 pp. 261–262; EJS Vol. 1 Fig. 58; MG__1872–1885",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Moulded vedibandha basement"
+      }
+    },
+    {
+      "id": "arch-porch-pillars",
+      "file": "components/arch-porch-pillars.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        7.6806,
+        -0.04,
+        -4.1615,
+        11.3168,
+        4.4189,
+        4.2078
+      ],
+      "center": [
+        9.4987,
+        2.1894,
+        0.0231
+      ],
+      "vertices": 286168,
+      "triangles": 400522,
+      "bytes": 5813589,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.235,
+        0.295
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.26,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Mukhamandapa Porch Pillars (P1–P4) & Lotus Ceiling",
+        "name_hi": "मुखमंडप स्तंभ (P1–P4) एवं कमल वितान",
+        "category": "Columns & Porch",
+        "period_en": "c. 865–875 CE",
+        "period_hi": "लगभग 865–875 ई.",
+        "material_en": "Monolithic carved sandstone with ghaṭa-pallava vase capitals",
+        "material_hi": "घट-पल्लव व कीर्तिमुख उत्कीर्ण एकाश्म बलुआ पत्थर",
+        "significance_en": "Four tall Pratihāra entrance columns with vase-and-foliage collars, kīrtimukha masks, ribbed double cushions, and multi-lotus coffered porch ceiling.",
+        "significance_hi": "चार भव्य प्रतिहार स्तंभ जिनमें घट-पल्लव, कीर्तिमुख पट्टिका और अष्टदल कमल छत विद्यमान है।",
+        "original_condition_en": "Sharp relief carving crowned by overhanging stone chādya eaves and stepped porch roof.",
+        "original_condition_hi": "तीक्ष्ण उत्कीर्णन और ऊपर ढलवाँ छज्जा व पिरामिडाकार छत।",
+        "damage_restoration_en": "Columns P1–P4 and lotus ceiling survive well; NE cornice fractured and porch roof canopy collapsed.",
+        "damage_restoration_hi": "चारों स्तंभ व कमल छत सुरक्षित हैं; ऊपरी मंडप छत व उत्तर-पूर्वी कंगनी क्षतिग्रस्त हैं।",
+        "provenance": "Documented",
+        "citation": "EJS Vol. 1 Pl. 23–24; IMG-014, IMG-048, IMG-068, IMG-109; DJI_0194",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Mukhamandapa carved porch columns"
+      }
+    },
+    {
+      "id": "arch-sanctum-doorway-rock-ceiling",
+      "file": "components/arch-sanctum-doorway-rock-ceiling.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -10.7039,
+        1.2045,
+        -4.6289,
+        6.9095,
+        6.003,
+        5.5083
+      ],
+      "center": [
+        -1.8972,
+        3.6037,
+        0.4397
+      ],
+      "vertices": 185757,
+      "triangles": 186962,
+      "bytes": 2776950,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.25,
+        0.315
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Garbhagṛha Sanctum, Pañcaśākhā Doorway & Rock Ceiling",
+        "name_hi": "गर्भगृह, पंचशाखा द्वार एवं प्राकृतिक चट्टान छत",
+        "category": "Sanctum & Rock-Cut Core",
+        "period_en": "c. 850–875 CE",
+        "period_hi": "लगभग 850–875 ई.",
+        "material_en": "Hybrid structural sandstone masonry & living Upper Vindhyan bedrock",
+        "material_hi": "तराशा बलुआ पत्थर एवं प्राकृतिक विंध्यन शैल छत",
+        "significance_en": "More than three-quarters of the sanctum ceiling is formed directly by trimmed living cliff bedrock, entered through a five-band pañcaśākhā Jaina portal with Gaṅgā, Yamunā, and seated Jinas.",
+        "significance_hi": "गर्भगृह की तीन-चौथाई से अधिक छत स्वयं पहाड़ी की प्राकृतिक चट्टान से बनी है; द्वार पर गंगा-यमुना व जिन प्रतिमाएँ हैं।",
+        "original_condition_en": "Enclosed ambulatory (pradakṣiṇāpatha) wrapping three built sides and locking flush into the NW rock cliff.",
+        "original_condition_hi": "तीन ओर से निर्मित प्रदक्षिणापथ और उत्तर-पश्चिमी चट्टान से जुड़ाव।",
+        "damage_restoration_en": "Vestibule ceiling slabs slumped diagonally; braced with twin horizontal iron rails and diagonal strut in 1935–36.",
+        "damage_restoration_hi": "अंतराल की छत की पटियाँ खिसक गई थीं; 1935–36 में लोहे की रेल व टेक से सुरक्षित किया गया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Krishna Deva 1968 p. 261; DJI_0240–0254",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/cliff_bedrock_real.jpg",
+        "photoCaption": "Rock-cut sanctum interface"
+      }
+    },
+    {
+      "id": "arch-hall-pillars-and-beams",
+      "file": "components/arch-hall-pillars-and-beams.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -0.105,
+        1.2224,
+        -4.2215,
+        8.1201,
+        5.9492,
+        4.0183
+      ],
+      "center": [
+        4.0076,
+        3.5858,
+        -0.1016
+      ],
+      "vertices": 327829,
+      "triangles": 342272,
+      "bytes": 4936649,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.24,
+        0.3
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Sabhāmaṇḍapa Aisled Hall Pillars (H1–H8) & Architraves",
+        "name_hi": "सभामंडप स्तंभ (H1–H8) एवं धरनें",
+        "category": "Interior Structure",
+        "period_en": "c. 865–875 CE",
+        "period_hi": "लगभग 865–875 ई.",
+        "material_en": "Carved sandstone columns with dual-tier rathikā architrave friezes",
+        "material_hi": "द्वि-स्तरीय रथिका धरनों व उत्कीर्ण स्तंभों वाला बलुआ पत्थर",
+        "significance_en": "Two longitudinal rows of four richly carved pillars divide the elongated hall into a central nave and side aisles crowned by miniature shrine architrave friezes.",
+        "significance_hi": "आठ उत्कीर्ण स्तंभों की दो पंक्तियाँ मंडप को मध्य गलियारे व पार्श्व वीथिकाओं में विभाजित करती हैं।",
+        "original_condition_en": "Load-bearing carved shafts supporting flat side-aisle coffers and central octagonal lotus dome.",
+        "original_condition_hi": "मध्य अष्टकोणीय कमल गुंबद व पार्श्व छतों को धारण करने वाले भार-वाही स्तंभ।",
+        "damage_restoration_en": "Differential subsidence cracked the transverse architraves, requiring two Gwalior State ashlar piers in 1934–36.",
+        "damage_restoration_hi": "असमान धंसाव से धरनों में दरारें आईं, जिन्हें 1934–36 में दो अशलर स्तंभों से सहारा दिया गया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Krishna Deva 1968 p. 262; DJI_0230–0255",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Hall pillars and rathika architraves"
+      }
+    },
+    {
+      "id": "arch-lower-janga-walls",
+      "file": "components/arch-lower-janga-walls.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -4.1073,
+        1.2045,
+        -5.4379,
+        8.4445,
+        6.0148,
+        5.2689
+      ],
+      "center": [
+        2.1686,
+        3.6097,
+        -0.0845
+      ],
+      "vertices": 53256,
+      "triangles": 29221,
+      "bytes": 407568,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.225,
+        0.29
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Jaṅghā Carved Perimeter Walls & Vidyādevī Niches",
+        "name_hi": "जंघा उत्कीर्ण बाह्य भित्ति एवं विद्यादेवी ताखे",
+        "category": "Exterior Wall & Iconography",
+        "period_en": "c. 865–875 CE",
+        "period_hi": "लगभग 865–875 ई.",
+        "material_en": "Dry-jointed carved Malwa sandstone ashlar wall registers",
+        "material_hi": "शुष्क-संयुक्त उत्कीर्ण मालवा बलुआ पत्थर",
+        "significance_en": "Pañcharatha exterior walls articulated with deep recessed rathikā niches housing Jaina Yakṣīs, Vidyādevīs (Tārapatī, Rohiṇī, Puruṣadattā, Gaurī), Dharaṇendra, and Padmāvatī.",
+        "significance_hi": "पंचरथ बाह्य भित्तियों के गहरे ताखों में जैन यक्षी, विद्यादेवी व धरणेन्द्र-पद्मावती प्रतिमाएँ स्थापित हैं।",
+        "original_condition_en": "Crisp high-relief deity niches crowned by multi-tiered udgama lattice pediments.",
+        "original_condition_hi": "उद्गम शिखरों से सुसज्जित उच्च-उत्कीर्ण देव ताखे।",
+        "damage_restoration_en": "Survives well with heavy monsoon black-cyanobacteria vertical streaks on upper registers.",
+        "damage_restoration_hi": "मूल दीवारें सुदृढ़ हैं; ऊपरी भाग पर मानसून की काली धारियाँ व लाइकेन जमे हैं।",
+        "provenance": "Documented",
+        "citation": "Krishna Deva 1968 pp. 264–269; Tiwari EJS Vol. 1; DJI_0078–0097",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "South facade jangha wall registers"
+      }
+    },
+    {
+      "id": "arch-balconies-south-north",
+      "file": "components/arch-balconies-south-north.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -9.621,
+        1.2214,
+        -5.9159,
+        7.5736,
+        6.46,
+        6.1592
+      ],
+      "center": [
+        -1.0237,
+        3.8407,
+        0.1217
+      ],
+      "vertices": 277020,
+      "triangles": 333335,
+      "bytes": 5308481,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.265,
+        0.325
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.25,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Projecting Kakṣāsana Balconies & Perforated Jālīs",
+        "name_hi": "प्रक्षेपित कक्षासन गवाक्ष एवं जालीदार झरोखे",
+        "category": "Balconies & Light Wells",
+        "period_en": "c. 865–875 CE",
+        "period_hi": "लगभग 865–875 ई.",
+        "material_en": "Carved sandstone balusters, foliage dividers & stone jālī screens",
+        "material_hi": "उत्कीर्ण बलुआ पत्थर के स्तंभक व जाली पट्टियाँ",
+        "significance_en": "Three south and two north projecting balconies admit daylight into the hall and ambulatory through turned balusters (5×3 + 4 separators on south-central v704) and square checkered stone jālīs.",
+        "significance_hi": "दक्षिण में तीन व उत्तर में दो प्रक्षेपित झरोखे मंडप व प्रदक्षिणापथ को प्राकृतिक प्रकाश प्रदान करते हैं।",
+        "original_condition_en": "Outward-raked kakṣāsana seat backs crowned by three-tier gavaksha crests.",
+        "original_condition_hi": "बाहर की ओर झुकी कक्षासन पीठिका व त्रि-स्तरीय गवाक्ष मुकुट।",
+        "damage_restoration_en": "SE balcony eave corner sheared; masonry props inserted in balcony openings during conservation.",
+        "damage_restoration_hi": "दक्षिण-पूर्वी छज्जा खंडित है; संरक्षण हेतु झरोखों में सहारा स्तंभ लगाए गए।",
+        "provenance": "Documented",
+        "citation": "EJS Vol. 1 Fig. 58; IMG-050, IMG-065, IMG-086; DJI_0164–0169",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "South projecting balconies"
+      }
+    },
+    {
+      "id": "arch-upper-entablature-cornice",
+      "file": "components/arch-upper-entablature-cornice.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -4.1072,
+        4.688,
+        -4.945,
+        8.1104,
+        6.1873,
+        5.0755
+      ],
+      "center": [
+        2.0016,
+        5.4376,
+        0.0652
+      ],
+      "vertices": 101534,
+      "triangles": 99812,
+      "bytes": 1495901,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.305,
+        0.348
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.24,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Varaṇḍikā Entablature, Eaves & Aisle Ceilings",
+        "name_hi": "वरंडिका कंगनी, छज्जा एवं पार्श्व वितान",
+        "category": "Entablature & Ceiling",
+        "period_en": "c. 870–875 CE",
+        "period_hi": "लगभग 870–875 ई.",
+        "material_en": "Stepped projecting sandstone kapota eaves & coffered ceiling slabs",
+        "material_hi": "उभरे हुए कपोत छज्जे व पाषाण छत पटियाँ",
+        "significance_en": "Continuous overhanging eave cornice shedding monsoon rain away from carved wall sculptures while carrying the hall ceiling coffers.",
+        "significance_hi": "मानसूनी वर्षा से दीवारों की मूर्तियों को बचाने वाला प्रक्षेपित छज्जा व मंडप छत आधार।",
+        "original_condition_en": "Intact perimeter eave band wrapping hall and sanctum walls.",
+        "original_condition_hi": "संपूर्ण मंडप व गर्भगृह भित्तियों के चारों ओर अखंड छज्जा पट्टी।",
+        "damage_restoration_en": "Side aisle coffers survive; central dome & west antarala ceiling collapsed into open skylight holes.",
+        "damage_restoration_hi": "पार्श्व वितान सुरक्षित हैं; मध्य गुंबद व पश्चिमी अंतराल छत ध्वस्त होकर खुले विवर बन गए हैं।",
+        "provenance": "Documented",
+        "citation": "Krishna Deva 1968; DJI_0142, DJI_0224, DJI_0230–0239",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Entablature eaves"
+      }
+    },
+    {
+      "id": "arch-mandapa-roof-surviving",
+      "file": "components/arch-mandapa-roof-surviving.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -1.3009,
+        5.7079,
+        -5.536,
+        7.92,
+        8.8493,
+        5.5906
+      ],
+      "center": [
+        3.3095,
+        7.2786,
+        0.0273
+      ],
+      "vertices": 225605,
+      "triangles": 180655,
+      "bytes": 1817139,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.32,
+        0.368
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Surviving Lower Phāṁsanā Maṇḍapa Roof Core",
+        "name_hi": "अवशिष्ट निचली फांसना मंडप छत",
+        "category": "Superstructure & Roof",
+        "period_en": "c. 875 CE",
+        "period_hi": "लगभग 875 ई.",
+        "material_en": "Stepped unmortared dry-stone sandstone courses",
+        "material_hi": "शुष्क-चिनाई सीढ़ीदार बलुआ पत्थर परतें",
+        "significance_en": "Lower stepped horizontal tiers of the hall roof carrying integral north/south Cakreśvarī–Jina–Ambikā pediments confirming original Jaina dedication.",
+        "significance_hi": "मंडप छत की निचली सीढ़ीदार परतें, जिनके उत्तरी-दक्षिणी शिखरों पर चक्रेश्वरी-जिन-अंबिका त्रयी उत्कीर्ण है।",
+        "original_condition_en": "Carried a complete multi-tiered pyramidal phāṁsanā roof crowned by a ribbed ghaṇṭā bell and kalaśa finial.",
+        "original_condition_hi": "मूलतः बहुस्तरीय पिरामिडाकार फांसना छत व घंटा-कलश से आच्छादित।",
+        "damage_restoration_en": "Upper pyramid collapsed leaving ragged stepped masonry and two open skylight pits (Holes #1 & #2).",
+        "damage_restoration_hi": "ऊपरी पिरामिड ध्वस्त हो गया जिससे सीढ़ीदार किनारा व दो खुले विवर (छिद्र 1 व 2) बन गए।",
+        "provenance": "Documented",
+        "citation": "Krishna Deva 1968 p. 269; DJI_0140–0159, DJI_0226, IMG-109",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Surviving stepped mandapa roof"
+      }
+    },
+    {
+      "id": "arch-shikhara-surviving-body",
+      "file": "components/arch-shikhara-surviving-body.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -10.7039,
+        5.54,
+        -4.6289,
+        0.2691,
+        14.4866,
+        5.7804
+      ],
+      "center": [
+        -5.2174,
+        10.0133,
+        0.5758
+      ],
+      "vertices": 240920,
+      "triangles": 204052,
+      "bytes": 3128279,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.345,
+        0.422
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.32,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Navāṇḍaka Pañcharatha Śikhara Spire",
+        "name_hi": "नवांडक पंचरथ शिखर",
+        "category": "Main Temple Spire",
+        "period_en": "c. 870–885 CE",
+        "period_hi": "लगभग 870–885 ई.",
+        "material_en": "Unmortared dry-stone carved sandstone jāla lattice & bhūmi-āmalakas",
+        "material_hi": "शुष्क-चिनाई उत्कीर्ण चंद्रशाला जालक एवं भूमि-आमलक",
+        "significance_en": "Curvilinear nine-spired (navāṇḍaka) Nāgara tower soaring 16 m above the terrace with corner bhūmi-āmalakas and horseshoe gavaksha lattice.",
+        "significance_hi": "प्रांगण से 16 मीटर ऊँचा नवांडक नागर शिखर, जिस पर कोणीय भूमि-आमलक व चंद्रशाला जालक उत्कीर्ण हैं।",
+        "original_condition_en": "Intact continuous four-face carved lattice spire crowned by śukanāsa gable.",
+        "original_condition_hi": "चारों दिशाओं में अखंड उत्कीर्ण जालक व पूर्वमुखी शुकनासिका।",
+        "damage_restoration_en": "Dry-stone shear opened three documented breaches (West vertical slot, East śukanāsa cavity, South lower void); North face remains continuous.",
+        "damage_restoration_hi": "शुष्क चिनाई खिसकने से पश्चिम, पूर्व व दक्षिण में तीन प्रमुख विवर बने; उत्तरी पार्श्व अखंड है।",
+        "provenance": "Documented",
+        "citation": "Krishna Deva 1968 p. 262; EJS Vol. 1 p. 94; IMG-188; DJI_0006–0068, DJI_0178",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Navandaka shikhara spire"
+      }
+    },
+    {
+      "id": "arch-shikhara-amalaka-kalasa",
+      "file": "components/arch-shikhara-amalaka-kalasa.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -6.3246,
+        14.478,
+        -1.2903,
+        -3.5645,
+        16.06,
+        1.4709
+      ],
+      "center": [
+        -4.9445,
+        15.269,
+        0.0903
+      ],
+      "vertices": 906,
+      "triangles": 1166,
+      "bytes": 19336,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.415,
+        0.442
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.22,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "24-Ribbed Mahā-Āmalaka & Crowning Kalaśa",
+        "name_hi": "24-पसलियों वाला महा-आमलक एवं कलश",
+        "category": "Spire Crown",
+        "period_en": "c. 875–885 CE",
+        "period_hi": "लगभग 875–885 ई.",
+        "material_en": "Deeply fluted Malwa sandstone disk & stone pot finial",
+        "material_hi": "गहरी खड़ी धारियों वाला बलुआ पत्थर चक्र व कलश",
+        "significance_en": "Monumental ribbed āmalaka lotus-fruit crown locking the upper grīvā neck courses of the dry-stone śikhara under gravity.",
+        "significance_hi": "शिखर की ऊपरी शुष्क परतों को गुरुत्व से बाँधे रखने वाला विशाल महा-आमलक एवं कलश।",
+        "original_condition_en": "Crisp fluted stone disk topped by a complete chandrikā, kalaśa, and bījapūraka spire.",
+        "original_condition_hi": "तीक्ष्ण महा-आमलक के ऊपर चंद्रिका, कलश व बीजपूरक शिखर।",
+        "damage_restoration_en": "Remains intact in 2026 survey (`DJI_0018/0036`) with pale sage crustose lichen across upper ribs.",
+        "damage_restoration_hi": "2026 सर्वेक्षण में सुरक्षित, ऊपरी पसलियों पर हल्का हरित-धूसर लाइकेन जमा है।",
+        "provenance": "Documented",
+        "citation": "DJI_0018, DJI_0036, DJI_0142, IMG-117",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/moss_lichen_patina.jpg",
+        "photoCaption": "Amalaka crown with lichen patina"
+      }
+    },
+    {
+      "id": "arch-sculptural-reliefs",
+      "file": "components/arch-sculptural-reliefs.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -5.32,
+        0.5,
+        3.04,
+        2.93,
+        3.12,
+        6.0365
+      ],
+      "center": [
+        -1.195,
+        1.81,
+        4.5382
+      ],
+      "vertices": 798,
+      "triangles": 1080,
+      "bytes": 12452,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.4,
+        0.458
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.22,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "In-Situ Jaina Reliefs (3-Jina Slab & Vīṇā Siddhāyikā)",
+        "name_hi": "स्थापित जैन प्रतिमाएँ (त्रिजिन पट्ट एवं वीणा सिद्धायिका)",
+        "category": "Sculpture & Iconography",
+        "period_en": "c. 875–950 CE",
+        "period_hi": "लगभग 875–950 ई.",
+        "material_en": "Fine-grained carved Malwa sandstone",
+        "material_hi": "सूक्ष्म उत्कीर्ण मालवा बलुआ पत्थर",
+        "significance_en": "Three standing Digambara Jinas in kāyotsarga on the interior south wall (IMG-070) and subordinate two-armed vīṇā-playing Siddhāyikā beside Mahāvīra in the south sanctum niche (EJS p. 338).",
+        "significance_hi": "दक्षिणी दीवार पर कायोत्सर्ग मुद्रा में तीन दिगंबर जिन और दक्षिणी ताखे में द्विभुजा वीणाधारिणी सिद्धायिका।",
+        "original_condition_en": "Crisply sculpted sacred Jaina iconographic suite.",
+        "original_condition_hi": "सुस्पष्ट उत्कीर्ण जैन प्रतिमा शृंखला।",
+        "damage_restoration_en": "Survives in situ inside the hall and south basement niche with surface weathering.",
+        "damage_restoration_hi": "हॉल व दक्षिणी ताखे में मूल स्थान पर सुरक्षित।",
+        "provenance": "Documented",
+        "citation": "IMG-070; EJS Vol. 1 viewer p. 338; Krishna Deva 1968",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "In-situ Jaina relief carving"
+      }
+    },
+    {
+      "id": "arch-votive-courtyard-10c",
+      "file": "components/arch-votive-courtyard-10c.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "fresh_sandstone",
+      "bounds": [
+        -3.875,
+        0.0,
+        -2.92,
+        16.075,
+        6.1088,
+        8.0
+      ],
+      "center": [
+        6.1,
+        3.0544,
+        2.54
+      ],
+      "vertices": 5314,
+      "triangles": 5128,
+      "bytes": 56193,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.505,
+        0.545
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "10th-c. Devotional Mānastambha & Votive Shrines",
+        "name_hi": "10वीं शती का मानस्तंभ एवं देवकुलिकाएँ",
+        "category": "Devotional Additions",
+        "period_en": "c. 950–1050 CE",
+        "period_hi": "लगभग 950–1050 ई.",
+        "material_en": "Carved sandstone votive column & pedestals",
+        "material_hi": "उत्कीर्ण बलुआ पत्थर मानस्तंभ व वेदी",
+        "significance_en": "Illustrative reconstruction of active 10th–11th c. Jaina devotional additions reflecting documented Vidyādevī labels (Tārapatī, Vahniśikhā, Himā), pilgrim graffiti, and installed Śāntinātha images.",
+        "significance_hi": "10वीं–11वीं शती के यात्री अभिलेखों (तारापती, वह्निशिखा, हिमा) व शांतिनाथ प्रतिमा के सक्रिय उपासना काल का प्रतीकात्मक चित्रण।",
+        "original_condition_en": "Freestanding ceremonial column, oil-lamp pedestals, and courtyard votive steles.",
+        "original_condition_hi": "प्रांगण में स्वतंत्र मानस्तंभ, दीपस्तंभ व उपासना वेदिकायें।",
+        "damage_restoration_en": "Lost during post-medieval abandonment; surviving loose Jina images were likely shifted downhill to Bajramath.",
+        "damage_restoration_hi": "उत्तर-मध्यकाल में लुप्त; अनेक चलित जिन प्रतिमाएँ नीचे बजरमठ ले जाई गईं।",
+        "provenance": "Illustrative",
+        "citation": "Cunningham 1880 p. 34; Bhandarkar 1914 pp. 60–63; Tiwari EJS Vol. 1",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Fresh Malwa sandstone reference"
+      },
+      "detachRange": [
+        0.665,
+        0.715
+      ],
+      "detachMode": "clip_down"
+    },
+    {
+      "id": "detach-porch-phamsana-roof",
+      "file": "components/detach-porch-phamsana-roof.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        7.6557,
+        4.2203,
+        -4.2366,
+        11.3875,
+        7.02,
+        4.05
+      ],
+      "center": [
+        9.5216,
+        5.6201,
+        -0.0933
+      ],
+      "vertices": 16021,
+      "triangles": 8615,
+      "bytes": 119332,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.325,
+        0.365
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Inferred",
+      "inspectMeta": {
+        "name_en": "Inferred Mukhamandapa Pyramidal Porch Roof",
+        "name_hi": "अनुमानित मुखमंडप पिरामिडाकार छत",
+        "category": "Lost Superstructure",
+        "period_en": "c. 875 CE (Lost c. 13th–17th c.)",
+        "period_hi": "लगभग 875 ई. (उत्तर-मध्यकाल में ध्वस्त)",
+        "material_en": "Stepped sandstone pīḍhā courses & crowning kalaśa",
+        "material_hi": "सीढ़ीदार बलुआ पत्थर की पीढ़ा परतें व कलश",
+        "significance_en": "Inferred multi-tiered Pratihāra pyramidal canopy matching contemporary central Indian porch roofs above the intact lotus ceiling.",
+        "significance_hi": "अखंड कमल वितान के ऊपर समकालीन प्रतिहार शैली की अनुमानित सीढ़ीदार मुखमंडप छत।",
+        "original_condition_en": "Five stepped eave tiers with cardinal gavaksha gables and miniature kalaśa.",
+        "original_condition_hi": "पाँच सीढ़ीदार छज्जा स्तर व लघु कलश शिखर।",
+        "damage_restoration_en": "Completely lost prior to 1871; only 2–3 ragged dry-stone courses remain above the porch cornice today (`DJI_0194`).",
+        "damage_restoration_hi": "1871 से पूर्व पूर्णतः ध्वस्त; वर्तमान में कंगनी के ऊपर मात्र 2–3 खंडित परतें शेष हैं।",
+        "provenance": "Inferred",
+        "citation": "Krishna Deva 1968; DJI_0194, DJI_0198, IMG-109",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Stripped porch cornice condition"
+      },
+      "detachRange": [
+        0.645,
+        0.682
+      ],
+      "detachMode": "clip_down"
+    },
+    {
+      "id": "detach-mandapa-upper-phamsana",
+      "file": "components/detach-mandapa-upper-phamsana.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -8.3764,
+        4.451,
+        -5.9159,
+        8.1498,
+        12.766,
+        5.5975
+      ],
+      "center": [
+        -0.1133,
+        8.6085,
+        -0.1592
+      ],
+      "vertices": 128346,
+      "triangles": 119621,
+      "bytes": 1509875,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.355,
+        0.405
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.34,
+      "provenance": "Inferred",
+      "inspectMeta": {
+        "name_en": "Inferred Upper Phāṁsanā Hall Roof Pyramid",
+        "name_hi": "अनुमानित ऊपरी फांसना सभामंडप छत",
+        "category": "Lost Superstructure",
+        "period_en": "c. 875 CE (Collapsed c. 13th–18th c.)",
+        "period_hi": "लगभग 875 ई. (उत्तर-मध्यकाल में ध्वस्त)",
+        "material_en": "Stepped dry-stone pīḍhā tiers & bell-shaped ghaṇṭā finial",
+        "material_hi": "सीढ़ीदार पाषाण पीढ़ा परतें व घंटा-कलश शिखर",
+        "significance_en": "Inferred upper stepped pyramidal hall roof completing the surviving lower phāṁsanā courses.",
+        "significance_hi": "अवशिष्ट निचली परतों को पूर्ण करने वाला अनुमानित पिरामिडाकार फांसना शिखर।",
+        "original_condition_en": "Seven receding horizontal eave tiers crowned by a ribbed ghaṇṭā bell and kalaśa.",
+        "original_condition_hi": "सात घटते हुए छज्जा स्तर, घंटा और कलश शिखर।",
+        "damage_restoration_en": "Sheared off above Y≈7.6–8.7 m before Beglar's 1871–72 survey, burying the hall floor under fallen masonry.",
+        "damage_restoration_hi": "1871–72 के बेगलर सर्वेक्षण से पूर्व ही यह ऊपरी भाग गिरकर मंडप में मलबे के रूप में जमा हो गया।",
+        "provenance": "Inferred",
+        "citation": "Beglar 1878 p. 92; Krishna Deva 1968; DJI_0142, DJI_0268",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Collapsed mandapa roof profile"
+      },
+      "detachRange": [
+        0.662,
+        0.718
+      ],
+      "detachMode": "clip_down"
+    },
+    {
+      "id": "detach-roof-hole1-central-dome",
+      "file": "components/detach-roof-hole1-central-dome.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -0.7874,
+        5.2803,
+        -4.3766,
+        7.382,
+        9.2194,
+        4.3769
+      ],
+      "center": [
+        3.2973,
+        7.2499,
+        0.0002
+      ],
+      "vertices": 42557,
+      "triangles": 42082,
+      "bytes": 607747,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.33,
+        0.37
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Central Hall Lotus Dome Collapse Opening (Hole #1)",
+        "name_hi": "मध्य मंडप कमल गुंबद विवर (छिद्र #1)",
+        "category": "Documented Collapse Void",
+        "period_en": "c. 875 CE (Collapsed pre-1932)",
+        "period_hi": "लगभग 875 ई. (1932-पूर्व ध्वस्त)",
+        "material_en": "Corbelled concentric sandstone lotus-ceiling rings",
+        "material_hi": "संकेन्द्रित कोर्बेल बलुआ पत्थर कमल वलय",
+        "significance_en": "Corbelled octagonal/circular central hall lotus ceiling (center X=3.52, Z=0, radius 1.18 m) whose central capstone collapsed straight down onto the hall floor.",
+        "significance_hi": "सभामंडप के मध्य स्थित अष्टकोणीय कमल गुंबद का मध्य भाग ध्वस्त होकर सीधा फर्श पर गिर गया।",
+        "original_condition_en": "Closed multi-ring carved concentric lotus dome shading the hall nave.",
+        "original_condition_hi": "मंडप के मध्य भाग को ढकने वाला अखंड उत्कीर्ण कमल गुंबद।",
+        "damage_restoration_en": "Open circular/octagonal skylight shaft verified by nadir drone descent (`DJI_0142`, `DJI_0224`, `DJI_0226`).",
+        "damage_restoration_hi": "ड्रोन सर्वेक्षण (`DJI_0142`, `DJI_0226`) द्वारा प्रमाणित खुला वृत्ताकार विवर।",
+        "provenance": "Documented",
+        "citation": "DJI_0142, DJI_0224, DJI_0226, DJI_0213.MP4, MG__1929",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/moss_lichen_patina.jpg",
+        "photoCaption": "Mossy rim of Hole #1"
+      },
+      "detachRange": [
+        0.685,
+        0.722
+      ],
+      "detachMode": "drop_course"
+    },
+    {
+      "id": "detach-roof-hole2-west-antarala",
+      "file": "components/detach-roof-hole2-west-antarala.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -2.9927,
+        5.41,
+        -3.8254,
+        6.9745,
+        9.4394,
+        3.8178
+      ],
+      "center": [
+        1.9909,
+        7.4247,
+        -0.0038
+      ],
+      "vertices": 58671,
+      "triangles": 59464,
+      "bytes": 580639,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.335,
+        0.375
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.28,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "West Antarāla Transverse Roof Collapse (Hole #2)",
+        "name_hi": "पश्चिमी अंतराल छत विवर (छिद्र #2)",
+        "category": "Documented Collapse Void",
+        "period_en": "c. 875 CE (Collapsed pre-1932)",
+        "period_hi": "लगभग 875 ई. (1932-पूर्व ध्वस्त)",
+        "material_en": "Spanning sandstone ceiling lintels & roof courses",
+        "material_hi": "बलुआ पत्थर की छत धरनें व परतें",
+        "significance_en": "Transverse roof bay (X=[-0.55,1.15], Z=[-1.45,1.45]) directly east of the śikhara where ceiling beams broke, leaving a deep daylight void separated from Hole #1 by tilted lintels.",
+        "significance_hi": "शिखर के ठीक पूर्व में स्थित अंतराल छत का भाग जहाँ धरनें टूटकर गहरी दरार व विवर बन गया।",
+        "original_condition_en": "Flat coffered vestibule ceiling bridged by heavy dressed sandstone lintels.",
+        "original_condition_hi": "भारी बलुआ पत्थर धरनों पर आधारित समतल अंतराल वितान।",
+        "damage_restoration_en": "Open jagged rectangular roof void with adjacent tilted lintel bridge (`DJI_0142`, `DJI_0147`).",
+        "damage_restoration_hi": "खुला आयताकार छत विवर और समीप तिरछी अटकी हुई धरनें (`DJI_0142`, `DJI_0147`)।",
+        "provenance": "Documented",
+        "citation": "DJI_0142, DJI_0147, DJI_0274, MG__1913",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Antarala roof collapse"
+      },
+      "detachRange": [
+        0.724,
+        0.758
+      ],
+      "detachMode": "drop_course"
+    },
+    {
+      "id": "detach-shikhara-south-bhadra",
+      "file": "components/detach-shikhara-south-bhadra.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -6.1037,
+        6.03,
+        0.0903,
+        -3.7847,
+        9.7176,
+        4.2321
+      ],
+      "center": [
+        -4.9442,
+        7.8738,
+        2.1612
+      ],
+      "vertices": 7324,
+      "triangles": 4342,
+      "bytes": 80289,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.355,
+        0.395
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "South Lower Bhadra Carved Facing (Breach C)",
+        "name_hi": "दक्षिणी निचला भद्र उत्कीर्ण आवरण (विवर C)",
+        "category": "Documented Shikhara Breach",
+        "period_en": "c. 875 CE (Sheared post-medieval)",
+        "period_hi": "लगभग 875 ई. (उत्तर-मध्यकाल में क्षरित)",
+        "material_en": "Carved sandstone gavaksha & udgama pediment facing",
+        "material_hi": "उत्कीर्ण बलुआ पत्थर गवाक्ष व उद्गम पट्टियाँ",
+        "significance_en": "Lower south central shikhara facing directly above the v430 tower balcony where dry-stone blocks slipped out, leaving a three-tier stepped triangular void.",
+        "significance_hi": "दक्षिणी शिखर के निचले भद्र भाग का आवरण जिसके खिसकने से तीन स्तरों वाला त्रिकोणीय विवर बना।",
+        "original_condition_en": "Continuous carved horseshoe-arch pediment rising smoothly into the south śikhara spine.",
+        "original_condition_hi": "दक्षिणी शिखर मेरुदंड से अखंड जुड़ा उत्कीर्ण गवाक्ष शिखर।",
+        "damage_restoration_en": "Exposed stepped pink-buff dry-stone backing shelves visible in `DJI_0031`, `DJI_0055–0068`, and `IMG-117`.",
+        "damage_restoration_hi": "`DJI_0055–0068` व `IMG-117` में स्पष्ट सीढ़ीदार शुष्क-पाषाण भीतरी परतें।",
+        "provenance": "Documented",
+        "citation": "DJI_0031, DJI_0055, DJI_0056, DJI_0068, IMG-117",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Fresh exposed inner slab in DJI_0055"
+      },
+      "detachRange": [
+        0.75,
+        0.782
+      ],
+      "detachMode": "drop_course"
+    },
+    {
+      "id": "detach-shikhara-east-sukanasa",
+      "file": "components/detach-shikhara-east-sukanasa.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -4.9445,
+        6.03,
+        -2.2742,
+        0.025,
+        12.7427,
+        2.4103
+      ],
+      "center": [
+        -2.4597,
+        9.3864,
+        0.068
+      ],
+      "vertices": 12192,
+      "triangles": 8874,
+      "bytes": 135177,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.365,
+        0.415
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.32,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "East Śukanāsa Antefix Gable (Breach B)",
+        "name_hi": "पूर्वी शुकनासिका तोरण (विवर B)",
+        "category": "Documented Shikhara Breach",
+        "period_en": "c. 875 CE (Collapsed post-medieval)",
+        "period_hi": "लगभग 875 ई. (उत्तर-मध्यकाल में ध्वस्त)",
+        "material_en": "Carved sandstone barrel-gable & corbelled chamber lintels",
+        "material_hi": "उत्कीर्ण बलुआ पत्थर शुकनासिका एवं धरनें",
+        "significance_en": "East projecting śukanāsa gable bridging the hall roof to the śikhara; its collapse opened a tall dark chamber breach choked with diagonally slipped lintel slabs.",
+        "significance_hi": "मंडप छत व शिखर को जोड़ने वाली पूर्वी शुकनासिका जिसके गिरने से शिखर का आंतरिक कोष्ठ खुल गया।",
+        "original_condition_en": "Vaulted horseshoe-arch antefix crowning the eastern antarāla.",
+        "original_condition_hi": "अंतराल के ऊपर गवाक्ष-युक्त भव्य शुकनासिका।",
+        "damage_restoration_en": "Deep dark chamber void (X=[-2.35,-0.55], Y=[7.85,12.65]) with tumbled diagonal lintels (`DJI_0178`, `DJI_0179`).",
+        "damage_restoration_hi": "गहरा अंधकारमय विवर व तिरछी गिरी हुई धरनें (`DJI_0178`, `DJI_0179`)।",
+        "provenance": "Documented",
+        "citation": "DJI_0178, DJI_0179, DJI_0274, DJI_0002",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "East sukanasa breach"
+      },
+      "detachRange": [
+        0.772,
+        0.805
+      ],
+      "detachMode": "drop_course"
+    },
+    {
+      "id": "detach-shikhara-west-slot",
+      "file": "components/detach-shikhara-west-slot.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "sandstone",
+      "bounds": [
+        -9.0863,
+        6.03,
+        -1.7234,
+        -4.9445,
+        14.4866,
+        1.9713
+      ],
+      "center": [
+        -7.0154,
+        10.2583,
+        0.124
+      ],
+      "vertices": 8721,
+      "triangles": 4414,
+      "bytes": 106470,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.36,
+        0.422
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.32,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "West Rear Śikhara Central Bhadra Veneer (Breach A)",
+        "name_hi": "पश्चिमी शिखर मध्य भद्र आवरण (विवर A)",
+        "category": "Documented Shikhara Breach",
+        "period_en": "c. 875 CE (Sheared post-medieval)",
+        "period_hi": "लगभग 875 ई. (उत्तर-मध्यकाल में क्षरित)",
+        "material_en": "Unmortared carved sandstone horseshoe-lattice veneer",
+        "material_hi": "शुष्क-संयुक्त उत्कीर्ण चंद्रशाला जालक आवरण",
+        "significance_en": "Full-height vertical central spine of the West śikhara (Y=7.35..14.35 m) where the entire carved outer facing sheared away right up to the āmalaka neck.",
+        "significance_hi": "पश्चिमी शिखर का संपूर्ण मध्य ऊर्ध्वाधर आवरण जो आमलक की ग्रीवा तक खिसक कर गिर गया।",
+        "original_condition_en": "Continuous carved chandrashala jāla band matching the intact North śikhara spine.",
+        "original_condition_hi": "उत्तरी पार्श्व के समान अखंड चंद्रशाला जालक पट्टी।",
+        "damage_restoration_en": "Exposes stacked unmortared horizontal sandstone core courses and dark fissures (`IMG-188`, `DJI_0006–0012`, `DJI_0273`).",
+        "damage_restoration_hi": "भीतरी शुष्क-चिनाई की क्षैतिज परतें व गहरी दरारें स्पष्ट दिखती हैं (`IMG-188`, `DJI_0006–0012`)।",
+        "provenance": "Documented",
+        "citation": "IMG-188, DJI_0006, DJI_0011, DJI_0012, DJI_0273",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "West shikhara vertical breach"
+      },
+      "detachRange": [
+        0.796,
+        0.83
+      ],
+      "detachMode": "drop_course"
+    },
+    {
+      "id": "detach-shikhara-original-spire-tip",
+      "file": "components/detach-shikhara-original-spire-tip.mxr.gz",
+      "format": "mxr",
+      "layer": "original",
+      "materialKey": "fresh_sandstone",
+      "bounds": [
+        -5.5706,
+        15.72,
+        -0.5396,
+        -4.3194,
+        17.4496,
+        0.7116
+      ],
+      "center": [
+        -4.945,
+        16.5848,
+        0.086
+      ],
+      "vertices": 408,
+      "triangles": 808,
+      "bytes": 9337,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.425,
+        0.448
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.18,
+      "provenance": "Inferred",
+      "inspectMeta": {
+        "name_en": "Inferred Original Crowning Kalaśa & Bījapūraka Spire",
+        "name_hi": "अनुमानित मूल कलश एवं बीजपूरक शिखर",
+        "category": "Spire Crown Finial",
+        "period_en": "c. 885 CE",
+        "period_hi": "लगभग 885 ई.",
+        "material_en": "Turned fresh Malwa sandstone finial",
+        "material_hi": "तराशा हुआ ताज़ा मालवा बलुआ पत्थर",
+        "significance_en": "Inferred tall pristine upper finial tip completing the surviving āmalaka and eroded stone kalaśa base.",
+        "significance_hi": "जीवित महा-आमलक व कलश आधार को पूर्ण करने वाला अनुमानित ऊपरी शिखर कलश।",
+        "original_condition_en": "Sharp, finely profiled multi-tiered kalaśa and pointed bījapūraka citron.",
+        "original_condition_hi": "सुस्पष्ट बहुस्तरीय कलश व नुकीला बीजपूरक।",
+        "damage_restoration_en": "Upper tip eroded over centuries while the 24-rib āmalaka and lower kalaśa pot survive (`DJI_0018/0036`).",
+        "damage_restoration_hi": "ऊपरी नोक क्षरित हुई है जबकि 24-पसलियों वाला आमलक व निचला कलश सुरक्षित है।",
+        "provenance": "Inferred",
+        "citation": "Krishna Deva 1968; DJI_0018, DJI_0036",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Fresh sandstone finial reference"
+      },
+      "detachRange": [
+        0.695,
+        0.735
+      ],
+      "detachMode": "clip_down"
+    },
+    {
+      "id": "const-quarry-bench-spoil",
+      "file": "components/const-quarry-bench-spoil.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "sandstone",
+      "bounds": [
+        -13.2,
+        -0.12,
+        -7.45,
+        18.4173,
+        4.83,
+        7.8408
+      ],
+      "center": [
+        2.6087,
+        2.355,
+        0.1954
+      ],
+      "vertices": 14976,
+      "triangles": 4992,
+      "bytes": 104680,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.068,
+        0.13
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.36,
+      "provenance": "Inferred",
+      "inspectMeta": {
+        "name_en": "NW Cliff Quarry Bench & Dressed Spoil Piles",
+        "name_hi": "उत्तर-पश्चिमी शैल उत्खनन स्थल एवं पाषाण ढेर",
+        "category": "Construction Site Prep",
+        "period_en": "c. 850 CE",
+        "period_hi": "लगभग 850 ई.",
+        "material_en": "Freshly split Upper Vindhyan sandstone bedrock",
+        "material_hi": "ताज़ा तराशा विंध्यन बलुआ पत्थर",
+        "significance_en": "Inferred cliff-cutting bench where Pratihāra quarrymen split bedding planes directly out of the NW hillside to form the sanctum rock-cut shelf and reuse quarried blocks in the retaining revetment.",
+        "significance_hi": "उत्तर-पश्चिमी चट्टान को काटकर गर्भगृह आधार बनाने व निकले पत्थरों को पुश्ते में लगाने का उत्खनन स्थल।",
+        "original_condition_en": "Stepped quarry faces with wedge-split blocks and dressing spalls.",
+        "original_condition_hi": "सीढ़ीदार उत्खनन सतह व ताज़ा टूटे पाषाण खंड।",
+        "damage_restoration_en": "Cleared as terrace paving and lower walls rose.",
+        "damage_restoration_hi": "प्रांगण निर्माण के साथ साफ कर दिया गया।",
+        "provenance": "Inferred",
+        "citation": "Krishna Deva 1968 p. 261; Beglar 1878 p. 92",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/cliff_bedrock_real.jpg",
+        "photoCaption": "Bedrock quarry strata reference"
+      },
+      "retireRange": [
+        0.22,
+        0.275
+      ]
+    },
+    {
+      "id": "const-stone-yard-blocks",
+      "file": "components/const-stone-yard-blocks.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "fresh_sandstone",
+      "bounds": [
+        -2.91,
+        0.05,
+        -4.125,
+        17.57,
+        1.09,
+        7.94
+      ],
+      "center": [
+        7.33,
+        0.57,
+        1.9075
+      ],
+      "vertices": 12296,
+      "triangles": 4416,
+      "bytes": 52778,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.105,
+        0.165
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Pratihāra Masons' Stone-Dressing Yard",
+        "name_hi": "प्रतिहार शिल्पियों का पाषाण तक्षण प्रांगण",
+        "category": "Construction Workshop",
+        "period_en": "c. 855–880 CE",
+        "period_hi": "लगभग 855–880 ई.",
+        "material_en": "Fresh warm buff-pink Malwa sandstone ashlar & pillar blanks",
+        "material_hi": "ताज़ा पीत-गुलाबी मालवा बलुआ पत्थर",
+        "significance_en": "Illustrative depiction of the active stone-carving yard where dressed ashlar courses, fluted monoliths, and āmalaka disks were pre-fitted before dry-stone hoisting.",
+        "significance_hi": "ताज़ा तराशे पाषाण खंडों, एकाश्म स्तंभों और आमलक चक्रों की तैयारी का प्रतीकात्मक शिल्प प्रांगण।",
+        "original_condition_en": "Neatly stacked ashlar blocks, skidded pillar blanks, and carving workbenches.",
+        "original_condition_hi": "पाषाण खंडों के ढेर, स्तंभ आधार व तक्षण मंच।",
+        "damage_restoration_en": "Dismantled once the śikhara finial and devotional consecration completed.",
+        "damage_restoration_hi": "शिखर कलश स्थापना व प्रतिष्ठा के उपरांत हटाया गया।",
+        "provenance": "Illustrative",
+        "citation": "Meister & Dhaky (EITA); Krishna Deva 1968",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Fresh hand-worked sandstone"
+      },
+      "retireRange": [
+        0.415,
+        0.448
+      ]
+    },
+    {
+      "id": "const-haulage-ramps",
+      "file": "components/const-haulage-ramps.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "earth_ramp",
+      "bounds": [
+        5.84,
+        -5.7287,
+        0.6693,
+        26.6563,
+        5.4,
+        8.1
+      ],
+      "center": [
+        16.2482,
+        -0.1643,
+        4.3846
+      ],
+      "vertices": 5760,
+      "triangles": 1920,
+      "bytes": 30285,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.125,
+        0.175
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.45,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Earthen & Stone Masonry Haulage Ramps",
+        "name_hi": "पाषाण ढुलाई के लिए मिट्टी व पत्थर के रैंप",
+        "category": "Construction Engineering",
+        "period_en": "c. 855–880 CE",
+        "period_hi": "लगभग 855–880 ई.",
+        "material_en": "Compacted hillside earth, rubble fill & dry-stone curbing",
+        "material_hi": "कुटी हुई पहाड़ी मिट्टी व शुष्क पाषाण भराव",
+        "significance_en": "Illustrative inclined construction ramps used across medieval Indian temples to sledge heavy architraves, ceiling slabs, and the monolithic āmalaka up onto upper courses.",
+        "significance_hi": "भारी धरनों व महा-आमलक को ऊपरी स्तर तक ले जाने के लिए मध्यकालीन भारतीय मंदिरों में प्रयुक्त ढलवाँ रैंप।",
+        "original_condition_en": "Broad compacted haulage causeways along the east approach and south-east terrace.",
+        "original_condition_hi": "पूर्वी ढलान और दक्षिण-पूर्वी प्रांगण में बने चौड़े ढुलाई मार्ग।",
+        "damage_restoration_en": "Excavated and cleared away completely once upper masonry finished.",
+        "damage_restoration_hi": "ऊपरी निर्माण पूर्ण होने पर पूरी तरह हटा दिया गया।",
+        "provenance": "Illustrative",
+        "citation": "Traditional Indian temple engineering (Samarāṅgaṇasūtradhāra / Bṛhatsaṁhitā)",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/cliff_bedrock_real.jpg",
+        "photoCaption": "Local hillside rock & earth fill"
+      },
+      "retireRange": [
+        0.42,
+        0.452
+      ]
+    },
+    {
+      "id": "const-scaffolding-low",
+      "file": "components/const-scaffolding-low.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "timber",
+      "bounds": [
+        -11.57,
+        -0.1,
+        -2.92,
+        18.086,
+        6.4722,
+        7.7117
+      ],
+      "center": [
+        3.258,
+        3.1861,
+        2.3959
+      ],
+      "vertices": 8658,
+      "triangles": 5340,
+      "bytes": 54021,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.185,
+        0.23
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.55,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Lower Bamboo & Sal-Wood Scaffolding & Derrick",
+        "name_hi": "निचला बाँस व साल-काष्ठ मचान एवं उत्तोलक",
+        "category": "Construction Scaffolding",
+        "period_en": "c. 855–885 CE",
+        "period_hi": "लगभग 855–885 ई.",
+        "material_en": "Lashed bamboo poles, sal-wood beams & timber walkways",
+        "material_hi": "बाँस व साल की लकड़ी के स्तंभ व पाट",
+        "significance_en": "Lower tied bamboo scaffolding and ground A-frame sheer-legs hoist serving plinth, walls, and porch columns.",
+        "significance_hi": "पादपीठ, भित्तियों व मुखमंडप स्तंभों के निर्माण हेतु निचला बाँस मचान व उत्तोलक।",
+        "original_condition_en": "Multi-bay external timber staging erected without mortar joints.",
+        "original_condition_hi": "बाँस व काष्ठ से निर्मित बहुस्तरीय बाह्य मचान।",
+        "damage_restoration_en": "Stripped systematically top-down upon spire completion.",
+        "damage_restoration_hi": "शिखर पूर्ण होने पर ऊपर से नीचे क्रमबद्ध हटाया गया।",
+        "provenance": "Illustrative",
+        "citation": "Historical Indian timber scaffolding practice",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Construction staging phase"
+      },
+      "retireRange": [
+        0.425,
+        0.452
+      ]
+    },
+    {
+      "id": "const-scaffolding-mid",
+      "file": "components/const-scaffolding-mid.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "timber",
+      "bounds": [
+        -10.67,
+        5.8,
+        -5.37,
+        9.3992,
+        11.45,
+        5.97
+      ],
+      "center": [
+        -0.6354,
+        8.625,
+        0.3
+      ],
+      "vertices": 8928,
+      "triangles": 5012,
+      "bytes": 52375,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.275,
+        0.325
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.55,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Mid-Tier Mandapa Roof & Shikhara Scaffolding",
+        "name_hi": "मध्य-स्तरीय मंडप छत व शिखर मचान",
+        "category": "Construction Scaffolding",
+        "period_en": "c. 855–885 CE",
+        "period_hi": "लगभग 855–885 ई.",
+        "material_en": "Lashed bamboo poles, sal-wood beams & timber walkways",
+        "material_hi": "बाँस व साल की लकड़ी के स्तंभ व पाट",
+        "significance_en": "Elevated cantilevered scaffolding bays and roof-level derrick hoisting architraves and mid-śikhara courses.",
+        "significance_hi": "ऊपरी धरनों, मंडप छत व मध्य शिखर के निर्माण हेतु मध्य-स्तरीय मचान।",
+        "original_condition_en": "Multi-bay external timber staging erected without mortar joints.",
+        "original_condition_hi": "बाँस व काष्ठ से निर्मित बहुस्तरीय बाह्य मचान।",
+        "damage_restoration_en": "Stripped systematically top-down upon spire completion.",
+        "damage_restoration_hi": "शिखर पूर्ण होने पर ऊपर से नीचे क्रमबद्ध हटाया गया।",
+        "provenance": "Illustrative",
+        "citation": "Historical Indian timber scaffolding practice",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Construction staging phase"
+      },
+      "retireRange": [
+        0.418,
+        0.448
+      ]
+    },
+    {
+      "id": "const-scaffolding-high",
+      "file": "components/const-scaffolding-high.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "timber",
+      "bounds": [
+        -9.42,
+        10.8094,
+        -4.07,
+        1.446,
+        17.0772,
+        4.57
+      ],
+      "center": [
+        -3.987,
+        13.9433,
+        0.25
+      ],
+      "vertices": 8210,
+      "triangles": 4572,
+      "bytes": 47064,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.355,
+        0.39
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.55,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "High Shikhara Tower Scaffold & Āmalaka Hoist",
+        "name_hi": "ऊपरी शिखर मचान एवं महा-आमलक उत्तोलक",
+        "category": "Construction Scaffolding",
+        "period_en": "c. 855–885 CE",
+        "period_hi": "लगभग 855–885 ई.",
+        "material_en": "Lashed bamboo poles, sal-wood beams & timber walkways",
+        "material_hi": "बाँस व साल की लकड़ी के स्तंभ व पाट",
+        "significance_en": "Upper tapered bamboo tower scaffolding and cantilevered gin-pole hoist seating the 24-ribbed āmalaka and kalaśa, retiring first from the top down.",
+        "significance_hi": "महा-आमलक व कलश की स्थापना हेतु सर्वोच्च शिखर मचान जो ऊपर से नीचे की ओर खुलता है।",
+        "original_condition_en": "Multi-bay external timber staging erected without mortar joints.",
+        "original_condition_hi": "बाँस व काष्ठ से निर्मित बहुस्तरीय बाह्य मचान।",
+        "damage_restoration_en": "Stripped systematically top-down upon spire completion.",
+        "damage_restoration_hi": "शिखर पूर्ण होने पर ऊपर से नीचे क्रमबद्ध हटाया गया।",
+        "provenance": "Illustrative",
+        "citation": "Historical Indian timber scaffolding practice",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Construction staging phase"
+      },
+      "retireRange": [
+        0.415,
+        0.44
+      ]
+    },
+    {
+      "id": "const-scaffolding-ropes",
+      "file": "components/const-scaffolding-ropes.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "rope",
+      "bounds": [
+        -11.542,
+        0.3809,
+        -5.342,
+        18.0281,
+        17.17,
+        7.192
+      ],
+      "center": [
+        3.243,
+        8.7755,
+        0.925
+      ],
+      "vertices": 3006,
+      "triangles": 5180,
+      "bytes": 31540,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.19,
+        0.285
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.6,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Coir Rope Lashings, Pulleys & Hoist Slings",
+        "name_hi": "नारियल-रस्सी बंधन, घिरनियाँ एवं पाषाण झूले",
+        "category": "Construction Rigging",
+        "period_en": "c. 855–885 CE",
+        "period_hi": "लगभग 855–885 ई.",
+        "material_en": "Braided hemp/coir rope & wooden pulley blocks",
+        "material_hi": "गुँथी हुई सन/नारियल रस्सी व काष्ठ घिरनी",
+        "significance_en": "Cross-lashed bamboo joint bindings, derrick guy lines, and suspended ashlar stone cradles.",
+        "significance_hi": "बाँस के जोड़ों के बंधन व पाषाण उठाने की घिरनी रस्सियाँ।",
+        "original_condition_en": "Hand-lashed rigging throughout all three scaffold tiers.",
+        "original_condition_hi": "तीनों मचान स्तरों पर हाथ से बँधी रस्सियाँ।",
+        "damage_restoration_en": "Removed together with scaffolding at consecration.",
+        "damage_restoration_hi": "प्रतिष्ठा के समय मचान के साथ हटाई गईं।",
+        "provenance": "Illustrative",
+        "citation": "Traditional Indian timber rigging",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Construction rigging"
+      },
+      "retireRange": [
+        0.415,
+        0.448
+      ]
+    },
+    {
+      "id": "const-active-course-masons",
+      "file": "components/const-active-course-masons.mxr.gz",
+      "format": "mxr",
+      "layer": "construction",
+      "materialKey": "fresh_sandstone",
+      "bounds": [
+        -4.18,
+        2.48,
+        -0.45,
+        12.68,
+        15.55,
+        6.99
+      ],
+      "center": [
+        4.25,
+        9.015,
+        3.27
+      ],
+      "vertices": 2160,
+      "triangles": 720,
+      "bytes": 10794,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.195,
+        0.355
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.35,
+      "provenance": "Illustrative",
+      "inspectMeta": {
+        "name_en": "Hoisted Ashlar Courses & Lifting Bosses",
+        "name_hi": "उत्थापित पाषाण खंड एवं उभरे पकड़-बिंदु",
+        "category": "Active Masonry Courses",
+        "period_en": "c. 860–885 CE",
+        "period_hi": "लगभग 860–885 ई.",
+        "material_en": "Fresh Malwa sandstone with temporary lifting lugs",
+        "material_hi": "अस्थायी पकड़-बिंदुओं सहित ताज़ा बलुआ पत्थर",
+        "significance_en": "Dressed dry-stone blocks mid-hoist and staged on active courses with temporary projecting lifting bosses later chiseled flush.",
+        "significance_hi": "उठाने के लिए उभरे हुए पकड़-बिंदुओं वाले ताज़ा पाषाण खंड जो स्थापना के बाद समतल तराशे जाते थे।",
+        "original_condition_en": "Dry-fitted ashlar blocks awaiting seating.",
+        "original_condition_hi": "शुष्क चिनाई में स्थापित होने वाले ताज़ा पत्थर।",
+        "damage_restoration_en": "Seated and chiseled flush before consecration.",
+        "damage_restoration_hi": "निर्माण पूर्ण होने पर समतल तराशे गए।",
+        "provenance": "Illustrative",
+        "citation": "Pratihāra dry-stone masonry practice",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "Freshly dressed ashlar block"
+      },
+      "retireRange": [
+        0.412,
+        0.442
+      ]
+    },
+    {
+      "id": "deter-slumped-lintels-breaches",
+      "file": "components/deter-slumped-lintels-breaches.mxr.gz",
+      "format": "mxr",
+      "layer": "deterioration",
+      "materialKey": "sandstone",
+      "bounds": [
+        -2.5484,
+        3.4064,
+        -1.8093,
+        10.9299,
+        8.9754,
+        1.5678
+      ],
+      "center": [
+        4.1907,
+        6.1909,
+        -0.1207
+      ],
+      "vertices": 6912,
+      "triangles": 2304,
+      "bytes": 54835,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.724,
+        0.805
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.32,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Tumbled Ceiling Lintels & Fractured Porch Courses",
+        "name_hi": "गिरी हुई छत धरनें एवं खंडित मुखमंडप परतें",
+        "category": "Documented Collapse Features",
+        "period_en": "Post-medieval – Present (2026)",
+        "period_hi": "उत्तर-मध्यकाल से वर्तमान (2026)",
+        "material_en": "Dislodged Malwa sandstone lintels & fractured ashlar blocks",
+        "material_hi": "खिसकी हुई मालवा बलुआ पत्थर की धरनें",
+        "significance_en": "Survey-matched precarious tilted lintel bridge separating Holes #1 & #2, diagonally jammed East śukanāsa lintels, slumped vestibule slabs, and ragged porch rubble courses.",
+        "significance_hi": "छिद्र #1 व #2 के बीच तिरछी अटकी धरनें, पूर्वी शुकनासिका में फँसी शिलाएँ व अंतराल की खिसकी पटियाँ।",
+        "original_condition_en": "Originally horizontal interlocking sandstone ceiling beams.",
+        "original_condition_hi": "मूलतः क्षैतिज सुसंबद्ध छत धरनें।",
+        "damage_restoration_en": "Endures today under stabilization (`DJI_0142`, `DJI_0178`, `DJI_0194`, `DJI_0240`).",
+        "damage_restoration_hi": "वर्तमान में संरक्षण के अंतर्गत यथास्थिति विद्यमान (`DJI_0142`, `DJI_0178`, `DJI_0240`)।",
+        "provenance": "Documented",
+        "citation": "DJI_0142, DJI_0147, DJI_0178, DJI_0179, DJI_0194, DJI_0240–0243",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Dislodged lintels & broken masonry"
+      }
+    },
+    {
+      "id": "deter-shikhara-breach-cavities",
+      "file": "components/deter-shikhara-breach-cavities.mxr.gz",
+      "format": "mxr",
+      "layer": "deterioration",
+      "materialKey": "dark_cavity",
+      "bounds": [
+        -2.62,
+        8.375,
+        -0.54,
+        -1.94,
+        11.925,
+        0.64
+      ],
+      "center": [
+        -2.28,
+        10.15,
+        0.05
+      ],
+      "vertices": 36,
+      "triangles": 12,
+      "bytes": 212,
+      "castShadow": false,
+      "receiveShadow": false,
+      "buildRange": [
+        0.772,
+        0.805
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Hollow Śikhara Interior Cavity Shadows",
+        "name_hi": "शिखर के आंतरिक खोखले कोष्ठ की छाया",
+        "category": "Documented Breach Interior",
+        "period_en": "Post-medieval – Present (2026)",
+        "period_hi": "उत्तर-मध्यकाल से वर्तमान (2026)",
+        "material_en": "Deep unlit unmortared corbelled śikhara core",
+        "material_hi": "शुष्क-चिनाई शिखर का गहरा आंतरिक कोष्ठ",
+        "significance_en": "Recessed shadow depth inside the unlit hollow corbelled chambers exposed by the East śukanāsa, West rear, and South bhadra breaches.",
+        "significance_hi": "पूर्वी शुकनासिका, पश्चिमी व दक्षिणी विवरों के भीतर खुलता अंधकारमय शिखर कोष्ठ।",
+        "original_condition_en": "Sealed internal load-relieving corbel chambers hidden behind exterior lattice.",
+        "original_condition_hi": "मूलतः बाह्य जालक के पीछे बंद भार-नियंत्रक कोष्ठ।",
+        "damage_restoration_en": "Exposed to daylight after outer veneer blocks sheared away (`DJI_0178`, `IMG-188`).",
+        "damage_restoration_hi": "बाह्य आवरण गिरने के बाद खुला दिखाई देता है (`DJI_0178`, `IMG-188`)।",
+        "provenance": "Documented",
+        "citation": "DJI_0178, DJI_0179, DJI_0055, IMG-188",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Recessed breach cavity"
+      }
+    },
+    {
+      "id": "deter-rubble-hall-01",
+      "file": "components/deter-rubble-hall-01.mxr.gz",
+      "format": "mxr",
+      "layer": "rubble",
+      "materialKey": "rubble_earth",
+      "bounds": [
+        -1.1369,
+        1.004,
+        -2.1276,
+        5.6008,
+        2.553,
+        2.134
+      ],
+      "center": [
+        2.2319,
+        1.7785,
+        0.0032
+      ],
+      "vertices": 17664,
+      "triangles": 5888,
+      "bytes": 136511,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.685,
+        0.758
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.35,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Pre-1932 Collapsed Hall Roof Debris",
+        "name_hi": "1932-पूर्व मंडप में गिरा छत का मलबा",
+        "category": "Abandonment Debris",
+        "period_en": "c. 16th–19th c. (Cleared 1932–34)",
+        "period_hi": "16वीं–19वीं शती (1932–34 में हटाया गया)",
+        "material_en": "Fallen carved lotus-dome blocks, lintel fragments & silt",
+        "material_hi": "गिरी हुई कमल-गुंबद शिलाएँ व मलबा",
+        "significance_en": "Heavy talus of collapsed central dome and antarāla masonry that choked the sabhāmaṇḍapa floor prior to M. B. Garde's 1932–34 clearance.",
+        "significance_hi": "1932–34 में एम. बी. गर्दे द्वारा सफाई से पूर्व मंडप के फर्श पर जमा ध्वस्त छत का भारी मलबा।",
+        "original_condition_en": "No debris during active worship.",
+        "original_condition_hi": "सक्रिय उपासना काल में स्वच्छ फर्श।",
+        "damage_restoration_en": "Cleared completely during Gwalior State archaeological excavation (AR 1932–35).",
+        "damage_restoration_hi": "ग्वालियर राज्य पुरातत्व विभाग द्वारा 1932–35 में पूर्णतः साफ किया गया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Gwalior AR 1932–34",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Weathered fallen sandstone blocks"
+      },
+      "retireRange": [
+        0.858,
+        0.88
+      ]
+    },
+    {
+      "id": "deter-rubble-terrace-01",
+      "file": "components/deter-rubble-terrace-01.mxr.gz",
+      "format": "mxr",
+      "layer": "rubble",
+      "materialKey": "rubble_earth",
+      "bounds": [
+        -4.714,
+        -0.2,
+        -1.6798,
+        13.1681,
+        1.1916,
+        8.9408
+      ],
+      "center": [
+        4.2271,
+        0.4958,
+        3.6305
+      ],
+      "vertices": 24000,
+      "triangles": 8000,
+      "bytes": 186638,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.645,
+        0.695
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.35,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Pre-1932 Courtyard & Porch Collapse Rubble",
+        "name_hi": "1932-पूर्व प्रांगण व मुखमंडप का मलबा",
+        "category": "Abandonment Debris",
+        "period_en": "c. 14th–19th c. (Cleared 1932–35)",
+        "period_hi": "14वीं–19वीं शती (1932–35 में हटाया गया)",
+        "material_en": "Fallen porch roof tiers, broken eaves & carved fragments",
+        "material_hi": "गिरे हुए छत के पत्थर व खंडित मूर्ति-अंश",
+        "significance_en": "Mounds of fallen porch canopy blocks and detached exterior cornices documented in Beglar (1878) and Leiden Kern photograph P-041005 before Gwalior State terrace clearance.",
+        "significance_hi": "बेगलर (1878) व लीडेन छायाचित्र P-041005 में दिखने वाला प्रांगण का मलबा, जिसे 1932–35 में हटाया गया।",
+        "original_condition_en": "Clean dressed flagstones in 10th c.",
+        "original_condition_hi": "10वीं शती में स्वच्छ प्रांगण।",
+        "damage_restoration_en": "Cleared by Garde in 1932–35; rescued sculptures preserved on site.",
+        "damage_restoration_hi": "1932–35 में हटाया गया और प्राप्त मूर्तियों को सुरक्षित किया गया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Leiden P-041005; Gwalior AR 1932–35",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Fallen sandstone rubble"
+      },
+      "retireRange": [
+        0.855,
+        0.878
+      ]
+    },
+    {
+      "id": "deter-rubble-west-rear",
+      "file": "components/deter-rubble-west-rear.mxr.gz",
+      "format": "mxr",
+      "layer": "rubble",
+      "materialKey": "rubble_earth",
+      "bounds": [
+        -12.2872,
+        -0.134,
+        -0.3884,
+        -3.5017,
+        1.0277,
+        8.0364
+      ],
+      "center": [
+        -7.8944,
+        0.4469,
+        3.824
+      ],
+      "vertices": 14016,
+      "triangles": 4672,
+      "bytes": 110683,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.75,
+        0.83
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "West & South Śikhara Shear Talus Blocks",
+        "name_hi": "पश्चिमी व दक्षिणी शिखर से गिरे पाषाण खंड",
+        "category": "Shikhara Collapse Debris",
+        "period_en": "c. 16th–19th c. (Cleared 1932–36)",
+        "period_hi": "16वीं–19वीं शती (1932–36 में हटाया गया)",
+        "material_en": "Carved horseshoe-lattice sandstone facing blocks",
+        "material_hi": "उत्कीर्ण चंद्रशाला जालक के गिरे हुए पत्थर",
+        "significance_en": "Fallen outer veneer blocks shed from the West rear vertical slot and South lower bhadra breach into the SW rock cleft and terrace.",
+        "significance_hi": "पश्चिमी व दक्षिणी शिखर विवरों से गिरे हुए उत्कीर्ण जालक पाषाण खंड।",
+        "original_condition_en": "Originally locked flush into the śikhara bhadra spines.",
+        "original_condition_hi": "मूलतः शिखर भद्रों में सुसंबद्ध।",
+        "damage_restoration_en": "Largely cleared from the terrace during 1932–36 conservation.",
+        "damage_restoration_hi": "1932–36 के संरक्षण कार्य में प्रांगण से हटाए गए।",
+        "provenance": "Documented",
+        "citation": "IMG-188; DJI_0027; Gwalior AR 1933–36",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Weathered sandstone blocks"
+      },
+      "retireRange": [
+        0.863,
+        0.885
+      ]
+    },
+    {
+      "id": "deter-creeping-vines-roots",
+      "file": "components/deter-creeping-vines-roots.mxr.gz",
+      "format": "mxr",
+      "layer": "flora_overgrowth",
+      "materialKey": "bark",
+      "bounds": [
+        -3.8696,
+        -4.6182,
+        0.951,
+        15.3621,
+        8.2288,
+        10.2401
+      ],
+      "center": [
+        5.7462,
+        1.8053,
+        5.5956
+      ],
+      "vertices": 480,
+      "triangles": 832,
+      "bytes": 13531,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.74,
+        0.845
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Pre-1932 Banyan Roots & Creeping Woody Vines",
+        "name_hi": "1932-पूर्व बरगद की जड़ें एवं लताएँ",
+        "category": "Historical Biological Decay",
+        "period_en": "c. 18th–19th c. (Cleared 1932–34)",
+        "period_hi": "18वीं–19वीं शती (1932–34 में हटाई गईं)",
+        "material_en": "Woody ficus roots & Vindhyan climbers wedged in dry masonry",
+        "material_hi": "शुष्क चिनाई की दरारों में जमी पीपल-बरगद की जड़ें",
+        "significance_en": "Woody roots wedging open unmortared sandstone joints across the cornice and retaining wall prior to Gwalior State jungle clearance (Beglar 1878, Leiden P-041005).",
+        "significance_hi": "1932-पूर्व शुष्क पाषाण जोड़ों को चौड़ा करती हुई जड़ें व लताएँ (बेगलर 1878, लीडेन P-041005)।",
+        "original_condition_en": "Kept cleared during active worship.",
+        "original_condition_hi": "सक्रिय उपासना काल में मुक्त।",
+        "damage_restoration_en": "Uprooted and treated during Garde's 1932–34 conservation campaign.",
+        "damage_restoration_hi": "1932–34 के संरक्षण अभियान में जड़ों को उखाड़कर सुरक्षित किया गया।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Leiden P-041005; Gwalior AR 1932–34",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/moss_lichen_patina.jpg",
+        "photoCaption": "Biological patina & root growth"
+      },
+      "retireRange": [
+        0.855,
+        0.876
+      ]
+    },
+    {
+      "id": "deter-jungle-overgrowth-foliage",
+      "file": "components/deter-jungle-overgrowth-foliage.mxr.gz",
+      "format": "mxr",
+      "layer": "flora_overgrowth",
+      "materialKey": "jungle_shrub",
+      "bounds": [
+        -8.8694,
+        -0.3637,
+        -3.6199,
+        17.0997,
+        9.1728,
+        8.8573
+      ],
+      "center": [
+        4.1151,
+        4.4046,
+        2.6187
+      ],
+      "vertices": 6552,
+      "triangles": 2184,
+      "bytes": 87494,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.74,
+        0.85
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Pre-1932 Jungle Scrub & Roof Overgrowth",
+        "name_hi": "1932-पूर्व झाड़ियाँ एवं छत पर उगी वनस्पति",
+        "category": "Historical Overgrowth",
+        "period_en": "c. 18th–19th c. (Cleared 1932–34)",
+        "period_hi": "18वीं–19वीं शती (1932–34 में साफ की गई)",
+        "material_en": "Dense Vindhyan scrub, monsoon grass & thorn bushes",
+        "material_hi": "घनी विंध्यन झाड़ियाँ व मानसूनी वनस्पति",
+        "significance_en": "Heavy wild jungle overgrowth choking the terrace and collapsed mandapa roof rims recorded by Beglar (1878) and photographed before 1932.",
+        "significance_hi": "1932 से पूर्व प्रांगण व ध्वस्त मंडप छत को ढँकने वाली घनी झाड़ियाँ।",
+        "original_condition_en": "Maintained clear stone terrace during worship.",
+        "original_condition_hi": "उपासना काल में स्वच्छ प्रांगण।",
+        "damage_restoration_en": "Cleared by M. B. Garde's Gwalior Archaeological Department in 1932–34.",
+        "damage_restoration_hi": "1932–34 में ग्वालियर पुरातत्व विभाग द्वारा पूर्णतः साफ की गईं।",
+        "provenance": "Documented",
+        "citation": "Beglar 1878 p. 92; Leiden P-041005; Gwalior AR 1932–34",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/moss_lichen_patina.jpg",
+        "photoCaption": "Hillside moss & scrub overgrowth"
+      },
+      "retireRange": [
+        0.855,
+        0.876
+      ]
+    },
+    {
+      "id": "rest-1932-screw-jacks-props",
+      "file": "components/rest-1932-screw-jacks-props.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "iron_steel",
+      "bounds": [
+        0.38,
+        1.28,
+        -2.9,
+        2.0,
+        5.47,
+        0.8
+      ],
+      "center": [
+        1.19,
+        3.375,
+        -1.05
+      ],
+      "vertices": 552,
+      "triangles": 576,
+      "bytes": 5732,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.862,
+        0.88
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1932–34 Temporary Hall Shoring Props & Screw-Jacks",
+        "name_hi": "1932–34 अस्थायी लौह टेक एवं स्क्रू-जैक",
+        "category": "Emergency Shoring",
+        "period_en": "1932–1935 CE (Gwalior State)",
+        "period_hi": "1932–1935 ई. (ग्वालियर राज्य)",
+        "material_en": "Tubular steel shoring props & screw-jack collars",
+        "material_hi": "इस्पात टेक एवं स्क्रू-जैक",
+        "significance_en": "Temporary shoring jacks bracing cracked transverse hall architraves during debris clearance before permanent ashlar masonry piers took the structural load.",
+        "significance_hi": "मलबे की सफाई के दौरान दरारयुक्त धरनों को सहारा देने हेतु लगाए गए अस्थायी स्क्रू-जैक।",
+        "original_condition_en": "Temporary conservation intervention.",
+        "original_condition_hi": "अस्थायी संरक्षण व्यवस्था।",
+        "damage_restoration_en": "Replaced by permanent 1934–36 ashlar piers; absent from open nave floor in Aug 2026 survey (`DJI_0224`, `DJI_0254`).",
+        "damage_restoration_hi": "स्थायी अशलर स्तंभ बनने के बाद हटाए गए; अगस्त 2026 सर्वेक्षण में मध्य गलियारा मुक्त है।",
+        "provenance": "Documented",
+        "citation": "Gwalior AR 1932–35; DJI_0224, DJI_0254",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/ashlar_repair_1935.jpg",
+        "photoCaption": "Interior stabilization context"
+      },
+      "retireRange": [
+        0.896,
+        0.914
+      ]
+    },
+    {
+      "id": "rest-1934-ashlar-pier-1",
+      "file": "components/rest-1934-ashlar-pier-1.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "ashlar_1935",
+      "bounds": [
+        0.1,
+        1.28,
+        -1.1643,
+        1.02,
+        5.48,
+        -0.08
+      ],
+      "center": [
+        0.56,
+        3.38,
+        -0.6221
+      ],
+      "vertices": 4992,
+      "triangles": 1664,
+      "bytes": 27430,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.875,
+        0.898
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.19,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1934–35 Gwalior State Ashlar Support Pier #1",
+        "name_hi": "1934–35 ग्वालियर राज्य अशलर सहारा स्तंभ #1",
+        "category": "Historic Conservation Pier",
+        "period_en": "1934–35 CE (Samvat 1991, M. B. Garde)",
+        "period_hi": "1934–35 ई. (संवत् 1991, एम. बी. गर्दे)",
+        "material_en": "22-course dressed pink-buff sandstone ashlar with lime mortar",
+        "material_hi": "22-परतीय गुलाबी-पीत बलुआ पत्थर अशलर व चूना गारा",
+        "significance_en": "Freestanding 0.75 m × 0.75 m coursed ashlar pier erected in front of the sanctum doorway to brace the fractured transverse hall architrave; exhibits a documented 3.0° northward lean (`DJI_0254`).",
+        "significance_hi": "गर्भगृह द्वार के सामने दरारयुक्त धरन को थामने हेतु निर्मित 22 परतों वाला अशलर स्तंभ, जिसमें उत्तर की ओर 3.0° का झुकाव मापा गया है (`DJI_0254`)।",
+        "original_condition_en": "Not part of original 9th-century temple.",
+        "original_condition_hi": "मूल 9वीं शती के मंदिर का भाग नहीं।",
+        "damage_restoration_en": "Retained as a documented historic Gwalior State conservation intervention (`Gwalior AR 1934–35`).",
+        "damage_restoration_hi": "ऐतिहासिक संरक्षण प्रमाण के रूप में वर्तमान में सुरक्षित (`ग्वालियर वार्षिक प्रतिवेदन 1934–35`)।",
+        "provenance": "Documented",
+        "citation": "Gwalior AR 1934–35; DJI_0254, DJI_0253, DJI_0224, IMG-139",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/ashlar_repair_1935.jpg",
+        "photoCaption": "Rectified 1934-35 ashlar masonry (DJI_0254)"
+      }
+    },
+    {
+      "id": "rest-1935-ashlar-pier-2-balcony",
+      "file": "components/rest-1935-ashlar-pier-2-balcony.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "ashlar_1935",
+      "bounds": [
+        -5.12,
+        1.28,
+        -3.21,
+        5.99,
+        5.47,
+        5.35
+      ],
+      "center": [
+        0.435,
+        3.375,
+        1.07
+      ],
+      "vertices": 5376,
+      "triangles": 1792,
+      "bytes": 24327,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.888,
+        0.908
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.2,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1935–36 North Aisle Ashlar Pier #2 & Balcony Props",
+        "name_hi": "1935–36 उत्तरी वीथिका अशलर स्तंभ #2 व झरोखा टेक",
+        "category": "Historic Conservation Pier",
+        "period_en": "1935–36 CE (Samvat 1992, M. B. Garde)",
+        "period_hi": "1935–36 ई. (संवत् 1992, एम. बी. गर्दे)",
+        "material_en": "Coursed pink-buff sandstone ashlar masonry",
+        "material_hi": "सुसंबद्ध गुलाबी-पीत अशलर चिनाई",
+        "significance_en": "Second rectangular Gwalior State ashlar pier inserted north of Hall Pillar H8 beneath the checkered stone jālī window, plus masonry props stabilizing projecting balcony eaves.",
+        "significance_hi": "उत्तरी वीथिका में स्तंभ H8 के उत्तर में निर्मित द्वितीय अशलर स्तंभ व झरोखा छज्जों के संरक्षण स्तंभ।",
+        "original_condition_en": "Not part of original 9th-century temple.",
+        "original_condition_hi": "मूल 9वीं शती के मंदिर का भाग नहीं।",
+        "damage_restoration_en": "Survives intact in Aug 2026 interior drone survey (`DJI_0253`, `DJI_0254`).",
+        "damage_restoration_hi": "अगस्त 2026 आंतरिक सर्वेक्षण में सुरक्षित (`DJI_0253`, `DJI_0254`)।",
+        "provenance": "Documented",
+        "citation": "Gwalior AR 1935–36 para 10(d); DJI_0253, DJI_0254",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/ashlar_repair_1935.jpg",
+        "photoCaption": "1935-36 coursed ashlar pier"
+      }
+    },
+    {
+      "id": "rest-1935-iron-lintel-rails",
+      "file": "components/rest-1935-iron-lintel-rails.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "iron_steel",
+      "bounds": [
+        -1.63,
+        3.66,
+        -1.08,
+        -0.685,
+        4.27,
+        1.08
+      ],
+      "center": [
+        -1.1575,
+        3.965,
+        0.0
+      ],
+      "vertices": 270,
+      "triangles": 116,
+      "bytes": 1615,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.892,
+        0.91
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.25,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1935–36 Sanctum Doorway Iron Lintel Rails & Strut",
+        "name_hi": "1935–36 गर्भगृह द्वार की लौह रेल व तिरछी टेक",
+        "category": "Structural Iron Bracing",
+        "period_en": "1935–36 CE (Gwalior State)",
+        "period_hi": "1935–36 ई. (ग्वालियर राज्य)",
+        "material_en": "Rolled steel rail sections & forged iron strut",
+        "material_hi": "रोल्ड स्टील रेल खंड एवं लौह टेक",
+        "significance_en": "Twin parallel angle-iron rails inserted directly beneath the fractured pañcaśākhā sanctum doorway lintel together with a diagonal iron bar holding slumped vestibule slabs.",
+        "significance_hi": "दरारयुक्त गर्भगृह द्वार धरन के नीचे लगाई गई दो समानांतर लोहे की रेलें व अंतराल में लगी तिरछी टेक।",
+        "original_condition_en": "Not original; inserted during emergency stabilization.",
+        "original_condition_hi": "आपात संरक्षण हेतु जोड़ा गया।",
+        "damage_restoration_en": "Verified intact in 2026 interior drone photographs (`DJI_0240`, `DJI_0241`, `DJI_0254`).",
+        "damage_restoration_hi": "2026 आंतरिक ड्रोन चित्रों में यथास्थिति विद्यमान (`DJI_0240`, `DJI_0241`, `DJI_0254`)।",
+        "provenance": "Documented",
+        "citation": "Gwalior AR 1935–36 para 10(d); DJI_0240–0242, DJI_0254",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/ashlar_repair_1935.jpg",
+        "photoCaption": "Sanctum doorway conservation"
+      }
+    },
+    {
+      "id": "rest-1936-rescued-sculptures",
+      "file": "components/rest-1936-rescued-sculptures.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "sandstone",
+      "bounds": [
+        -4.59,
+        0.05,
+        -1.5,
+        12.21,
+        1.61,
+        8.37
+      ],
+      "center": [
+        3.81,
+        0.83,
+        3.435
+      ],
+      "vertices": 2688,
+      "triangles": 896,
+      "bytes": 13136,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.898,
+        0.915
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.25,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Reset Entrance Threshold & Rescued Courtyard Stones",
+        "name_hi": "पुनर्स्थापित प्रवेश देहरी एवं सुरक्षित मूर्ति-खंड",
+        "category": "Archaeological Rescue",
+        "period_en": "1935–36 CE (Gwalior State)",
+        "period_hi": "1935–36 ई. (ग्वालियर राज्य)",
+        "material_en": "Re-stacked weathered Malwa sandstone blocks",
+        "material_hi": "पुनर्व्यवस्थित बलुआ पत्थर के खंड",
+        "significance_en": "Worn entrance threshold steps with stacked sandstone sill blocks (`MG__1847–1848`) and rescued loose carved fragments arrayed along the terrace perimeter.",
+        "significance_hi": "प्रवेश द्वार की पुनर्व्यवस्थित सीढ़ियाँ (`MG__1847–1848`) और प्रांगण किनारे सहेजे गए उत्कीर्ण शिलाखंड।",
+        "original_condition_en": "Original steps were continuous moulded flights.",
+        "original_condition_hi": "मूल सीढ़ियाँ सममित उत्कीर्ण थीं।",
+        "damage_restoration_en": "Reset after 1932–36 debris clearance; enduring in present-day survey.",
+        "damage_restoration_hi": "1932–36 की सफाई के बाद पुनर्व्यवस्थित।",
+        "provenance": "Documented",
+        "citation": "Gwalior AR 1935–36; MG__1847, MG__1848, DJI_0194",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Weathered sandstone threshold"
+      }
+    },
+    {
+      "id": "rest-1968-asi-5m-retaining-wall",
+      "file": "components/rest-1968-asi-5m-retaining-wall.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "paving_stone",
+      "bounds": [
+        -10.65,
+        -12.0,
+        -5.85,
+        23.1584,
+        1.44,
+        13.8367
+      ],
+      "center": [
+        6.2542,
+        -5.28,
+        3.9934
+      ],
+      "vertices": 252396,
+      "triangles": 84132,
+      "bytes": 1275131,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.92,
+        0.948
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.4,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1968–73 ASI 5.5 m Battered Retaining Wall & Terrace",
+        "name_hi": "1968–73 एएसआई 5.5 मी. ढलवाँ पुश्ता दीवार एवं प्रांगण",
+        "category": "ASI Retaining Engineering",
+        "period_en": "1968–1973 CE (ASI Bhopal Circle)",
+        "period_hi": "1968–1973 ई. (भारतीय पुरातत्व सर्वेक्षण)",
+        "material_en": "Coursed battered dry-stone sandstone revetment & flagstones",
+        "material_hi": "ढलवाँ शुष्क-पाषाण पुश्ता एवं प्रांगण पटियाँ",
+        "significance_en": "Monumental 5.5 m battered dry-stone hillside retaining wall (14° batter) over a lower 12 m bastion, rebuilt by ASI (`IAR 1968–69, 1972–73`) together with cracked terrace paving, diagonal drainage curb, and SE corner bastion block.",
+        "significance_hi": "एएसआई द्वारा 1968–73 में पुनर्निर्मित 5.5 मीटर ऊँची ढलवाँ पुश्ता दीवार, निचला गढ़ आधार, जल-निकास मेड़ व दक्षिण-पूर्वी बुर्ज।",
+        "original_condition_en": "Replaced slumped medieval terrace edge.",
+        "original_condition_hi": "धँसे हुए मध्यकालीन पुश्ते का सुदृढ़ीकरण।",
+        "damage_restoration_en": "Verified 1:1 from 2026 drone survey (`DJI_0121–0127`, `DJI_0004`, `DJI_0142`).",
+        "damage_restoration_hi": "2026 ड्रोन सर्वेक्षण से शत-प्रतिशत मिलान (`DJI_0121–0127`, `DJI_0004`)।",
+        "provenance": "Documented",
+        "citation": "IAR 1968–69, 1972–73; DJI_0004, DJI_0121, DJI_0123, DJI_0127, DJI_0142",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "ASI battered retaining wall"
+      }
+    },
+    {
+      "id": "rest-1990-asi-ne-stairs",
+      "file": "components/rest-1990-asi-ne-stairs.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "paving_stone",
+      "bounds": [
+        16.0553,
+        -1.6,
+        -12.8576,
+        34.6133,
+        9.8779,
+        -0.7912
+      ],
+      "center": [
+        25.3343,
+        4.139,
+        -6.8244
+      ],
+      "vertices": 23256,
+      "triangles": 7752,
+      "bytes": 103546,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.95,
+        0.968
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.3,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1990–93 ASI Concrete-Pitched NE Approach Stairway",
+        "name_hi": "1990–93 एएसआई उत्तर-पूर्वी पहाड़ी सीढ़ियाँ",
+        "category": "Visitor Access Infrastructure",
+        "period_en": "1990–1993 CE (ASI)",
+        "period_hi": "1990–1993 ई. (एएसआई)",
+        "material_en": "Concrete-pitched stone treads & dressed flank curbs",
+        "material_hi": "कंक्रीट व तराशे पत्थर की 38 सीढ़ियाँ",
+        "significance_en": "38-step hillside approach stairway descending from the upper Gyaraspur ridge directly to the NE terrace landing, aligned clear of Vindhyan cliff boulders.",
+        "significance_hi": "ऊपरी पहाड़ी मार्ग से उत्तर-पूर्वी प्रांगण तक उतरती 38 सीढ़ियों वाली सुरक्षित पहुँच सीढ़ी।",
+        "original_condition_en": "Replaced rough eroded medieval footpath.",
+        "original_condition_hi": "कच्चे पहाड़ी मार्ग के स्थान पर निर्मित।",
+        "damage_restoration_en": "Verified in 2026 aerial drone flights (`DJI_0003`, `DJI_0004`, `DJI_0142`, `IAR 1990–93`).",
+        "damage_restoration_hi": "2026 ड्रोन सर्वेक्षण में प्रमाणित (`DJI_0003`, `DJI_0004`, `DJI_0142`)।",
+        "provenance": "Documented",
+        "citation": "IAR 1990–91, 1992–93 p. 157; DJI_0003, DJI_0004, DJI_0142",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "NE concrete-pitched stairway"
+      }
+    },
+    {
+      "id": "rest-1992-asi-gi-railings",
+      "file": "components/rest-1992-asi-gi-railings.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "gi_railing",
+      "bounds": [
+        16.3579,
+        0.265,
+        -12.6607,
+        34.3105,
+        10.9079,
+        -0.9736
+      ],
+      "center": [
+        25.3342,
+        5.5865,
+        -6.8171
+      ],
+      "vertices": 4212,
+      "triangles": 5408,
+      "bytes": 55893,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.962,
+        0.978
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.4,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "1992–93 ASI Painted GI Pipe Safety Railings",
+        "name_hi": "1992–93 एएसआई जीआई पाइप सुरक्षा रेलिंग",
+        "category": "Visitor Safety Infrastructure",
+        "period_en": "1992–93 CE (ASI)",
+        "period_hi": "1992–93 ई. (एएसआई)",
+        "material_en": "Off-white painted galvanized iron tubular railings",
+        "material_hi": "सफ़ेद-धूसर रंग की जीआई पाइप रेलिंग",
+        "significance_en": "Three-rail tubular GI pipe safety balustrades flanking both sides of the NE hillside stairway and upper ridge turn (`IAR 1992–93 p. 157`).",
+        "significance_hi": "उत्तर-पूर्वी सीढ़ियों के दोनों ओर लगी तीन-पाइप वाली सुरक्षा रेलिंग (`IAR 1992–93 पृ. 157`)।",
+        "original_condition_en": "Modern visitor safety addition.",
+        "original_condition_hi": "आधुनिक दर्शक सुरक्षा संरचना।",
+        "damage_restoration_en": "Verified intact in 2026 survey (`DJI_0003`, `DJI_0004`, `DJI_0142`, `DJI_0273`).",
+        "damage_restoration_hi": "2026 ड्रोन सर्वेक्षण में यथास्थिति विद्यमान (`DJI_0003`, `DJI_0004`, `DJI_0273`)।",
+        "provenance": "Documented",
+        "citation": "IAR 1992–93 p. 157; DJI_0003, DJI_0004, DJI_0142, DJI_0273",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "GI pipe safety railings"
+      }
+    },
+    {
+      "id": "rest-2026-east-grille-frame",
+      "file": "components/rest-2026-east-grille-frame.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "gi_railing",
+      "bounds": [
+        7.7225,
+        1.62,
+        -1.086,
+        7.797,
+        4.95,
+        1.086
+      ],
+      "center": [
+        7.7598,
+        3.285,
+        0.0
+      ],
+      "vertices": 396,
+      "triangles": 132,
+      "bytes": 1533,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.978,
+        0.988
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "East Entrance Steel Grille Frame & ASI Hindi Plaque",
+        "name_hi": "पूर्वी प्रवेश द्वार का स्टील गेट फ्रेम व एएसआई पट्टिका",
+        "category": "Modern Security Gate",
+        "period_en": "Late 20th–21st c. (ASI)",
+        "period_hi": "उत्तर 20वीं–21वीं शती (एएसआई)",
+        "material_en": "Off-white painted square-tube steel frame & enamel sign",
+        "material_hi": "क्रीम/सफ़ेद पेंटेड स्टील फ्रेम व सूचना पट्ट",
+        "significance_en": "Double-leaf off-white steel portal frame installed inside the East hall doorway (`MG__1843–1846`) with an ASI Hindi prohibition notice bolted to the upper-north quadrant.",
+        "significance_hi": "पूर्वी मुख्य द्वार पर लगा दो पल्लों वाला सफ़ेद स्टील गेट फ्रेम और ऊपरी उत्तरी भाग पर लगी हिंदी एएसआई सूचना पट्टिका (`MG__1843`)।",
+        "original_condition_en": "Original doorway was open carved sandstone.",
+        "original_condition_hi": "मूल प्रवेश द्वार खुला उत्कीर्ण पाषाण द्वार था।",
+        "damage_restoration_en": "Locked during 29 Aug 2026 survey (`MG__1843`, `MG__1845`, `DJI_0194`, `DJI_0250`).",
+        "damage_restoration_hi": "29 अगस्त 2026 सर्वेक्षण में तालाबंद (`MG__1843`, `DJI_0194`, `DJI_0250`)।",
+        "provenance": "Documented",
+        "citation": "MG__1843, MG__1845, MG__1846, DJI_0194, DJI_0250",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "East portal grille frame"
+      }
+    },
+    {
+      "id": "rest-2026-grille-mesh-fixtures",
+      "file": "components/rest-2026-grille-mesh-fixtures.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "iron_steel",
+      "bounds": [
+        7.5061,
+        0.04,
+        -5.495,
+        17.79,
+        4.905,
+        4.0671
+      ],
+      "center": [
+        12.648,
+        2.4725,
+        -0.714
+      ],
+      "vertices": 2420,
+      "triangles": 1004,
+      "bytes": 13192,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.982,
+        0.992
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.5,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "Portal Wire-Mesh, NE Rock-Gap Fence & Solar Poles",
+        "name_hi": "द्वार जाली, उत्तर-पूर्वी बाड़ एवं सौर प्रकाश स्तंभ",
+        "category": "Modern Site Fixtures",
+        "period_en": "21st c. – 2026 (ASI)",
+        "period_hi": "21वीं शती – 2026 (एएसआई)",
+        "material_en": "Dark steel wire-mesh, padlocks, fence posts & solar poles",
+        "material_hi": "काली स्टील जाली, ताले, बाड़ व सौर दीप स्तंभ",
+        "significance_en": "Fine wire-mesh infill with twin padlocks on the East portal gate, NE cliff crevice fence (`MG__1841–1842`), and perimeter solar lamp posts (`DJI_0004`, `DJI_0281`).",
+        "significance_hi": "पूर्वी द्वार की जाली व दो ताले, उत्तर-पूर्वी चट्टान दरार की बाड़ (`MG__1841–1842`) और प्रांगण किनारे सौर प्रकाश स्तंभ।",
+        "original_condition_en": "Modern security and lighting additions.",
+        "original_condition_hi": "आधुनिक सुरक्षा एवं प्रकाश व्यवस्था।",
+        "damage_restoration_en": "Verified in 29 Aug 2026 survey (`MG__1841–1846`, `DJI_0004`, `DJI_0281`).",
+        "damage_restoration_hi": "29 अगस्त 2026 सर्वेक्षण में प्रमाणित (`MG__1841–1846`, `DJI_0004`)।",
+        "provenance": "Documented",
+        "citation": "MG__1841–1846, DJI_0004, DJI_0281",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/weathered_sandstone_diff.jpg",
+        "photoCaption": "Modern site fixtures"
+      }
+    },
+    {
+      "id": "rest-2026-stone-numbering-plaques",
+      "file": "components/rest-2026-stone-numbering-plaques.mxr.gz",
+      "format": "mxr",
+      "layer": "restoration",
+      "materialKey": "gi_railing",
+      "bounds": [
+        -8.27,
+        0.05,
+        -5.225,
+        16.41,
+        2.33,
+        4.63
+      ],
+      "center": [
+        4.07,
+        1.19,
+        -0.2975
+      ],
+      "vertices": 1188,
+      "triangles": 448,
+      "bytes": 5903,
+      "castShadow": true,
+      "receiveShadow": true,
+      "buildRange": [
+        0.988,
+        0.996
+      ],
+      "buildAxis": "y",
+      "courseHeight": 0.4,
+      "provenance": "Documented",
+      "inspectMeta": {
+        "name_en": "2026 ASI Stone-Numbering Survey Markers & Kiosk",
+        "name_hi": "2026 एएसआई पत्थर क्रमांकन, सूचना पट्ट एवं प्रहरी कक्ष",
+        "category": "2026 Conservation Survey",
+        "period_en": "2026 CE (ASI CPM #177 / N-MP-283)",
+        "period_hi": "2026 ई. (एएसआई संरक्षित स्मारक)",
+        "material_en": "Painted conservation numbers, enamel sign & guard booth",
+        "material_hi": "पत्थर क्रमांकन चिह्न, सूचना पट्ट व प्रहरी कक्ष",
+        "significance_en": "Temporary ASI stone-mapping numbers along the lower plinth (`MG__1872–1885`), official ASI protected-monument signboard, and NE terrace guard kiosk documented in Aug 2026 drone flights.",
+        "significance_hi": "निचली पीठिका पर एएसआई के पत्थर क्रमांकन (`MG__1872–1885`), संरक्षित स्मारक पट्ट व उत्तर-पूर्वी प्रहरी कक्ष।",
+        "original_condition_en": "Active 2026 ASI monitoring & visitor management.",
+        "original_condition_hi": "सक्रिय 2026 एएसआई संरक्षण व प्रबंधन।",
+        "damage_restoration_en": "Photographed in full during the 29 Aug 2026 drone and DSLR survey.",
+        "damage_restoration_hi": "29 अगस्त 2026 के ड्रोन व डीएसएलआर सर्वेक्षण में पूर्णतः प्रलेखित।",
+        "provenance": "Documented",
+        "citation": "MG__1872–1885, DJI_0004, DJI_0281",
+        "photoUrl": "/assets/timeline-v2/architecture/textures/fresh_sandstone_diff.jpg",
+        "photoCaption": "2026 ASI plinth documentation"
+      }
+    }
+  ]
+}

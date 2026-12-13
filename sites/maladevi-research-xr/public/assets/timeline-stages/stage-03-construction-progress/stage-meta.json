@@ -1,0 +1,188 @@
+{
+  "stageId": "stage-03-construction-progress",
+  "epochIds": [
+    "epoch-construction-progress"
+  ],
+  "mode": "replace_temple",
+  "hideBaseTempleLod2": true,
+  "hideBaseRock33Lod2": false,
+  "hideBaseHeroes": "all",
+  "keepBaseHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy",
+    "hyper-vindhyan-cliff-boulders"
+  ],
+  "hideBaseInstanced": true,
+  "materialPreset": {
+    "sandstoneTint": "#f5dfbe",
+    "sandstoneRoughness": 0.76,
+    "uWeatheringMix": 0.02,
+    "uMossAmount": 0.0,
+    "uStreakAmount": 0.0,
+    "bedrockTint": "#c4ad94"
+  },
+  "meshes": [
+    {
+      "file": "stage-03-construction-progress/stage03-rising-temple-masonry.mxr.gz",
+      "vertices": 156437,
+      "triangles": 426771,
+      "bytes": 3900257,
+      "bounds": [
+        -10.7039,
+        -0.0923,
+        -5.9159,
+        11.3168,
+        10.95,
+        6.245
+      ],
+      "center": [
+        0.3064,
+        5.4288,
+        0.1646
+      ],
+      "id": "stage03-rising-temple-masonry",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-unfinished-top-courses.mxr.gz",
+      "vertices": 12576,
+      "triangles": 4192,
+      "bytes": 47650,
+      "bounds": [
+        -8.05,
+        5.63,
+        -4.01,
+        7.63,
+        11.72,
+        4.01
+      ],
+      "center": [
+        -0.21,
+        8.675,
+        0.0
+      ],
+      "id": "stage03-unfinished-top-courses",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-terrace-revetment.mxr.gz",
+      "vertices": 79524,
+      "triangles": 26508,
+      "bytes": 285499,
+      "bounds": [
+        -12.8,
+        -3.24,
+        -5.19,
+        23.375,
+        0.29,
+        12.145
+      ],
+      "center": [
+        5.2875,
+        -1.475,
+        3.4775
+      ],
+      "id": "stage03-terrace-revetment",
+      "materialKey": "paving_stone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-masonry-ramps.mxr.gz",
+      "vertices": 1548,
+      "triangles": 516,
+      "bytes": 5982,
+      "bounds": [
+        4.475,
+        -5.2879,
+        0.0,
+        32.36,
+        5.51,
+        10.15
+      ],
+      "center": [
+        18.4175,
+        0.1111,
+        5.075
+      ],
+      "id": "stage03-masonry-ramps",
+      "materialKey": "earth_ramp",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-staged-stone-blocks.mxr.gz",
+      "vertices": 8888,
+      "triangles": 4000,
+      "bytes": 50210,
+      "bounds": [
+        -6.2931,
+        0.04,
+        -2.9568,
+        18.8647,
+        8.832,
+        9.4996
+      ],
+      "center": [
+        6.2858,
+        4.436,
+        3.2714
+      ],
+      "id": "stage03-staged-stone-blocks",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-scaffolding-timber.mxr.gz",
+      "vertices": 9858,
+      "triangles": 12528,
+      "bytes": 128405,
+      "bounds": [
+        -12.32,
+        -0.1503,
+        -7.12,
+        19.6624,
+        12.9101,
+        9.75
+      ],
+      "center": [
+        3.6712,
+        6.3799,
+        1.315
+      ],
+      "id": "stage03-scaffolding-timber",
+      "materialKey": "timber_scaffolding",
+      "provenance": "inferred_construction",
+      "castShadow": true
+    },
+    {
+      "file": "stage-03-construction-progress/stage03-scaffolding-ropes.mxr.gz",
+      "vertices": 5584,
+      "triangles": 9920,
+      "bytes": 60629,
+      "bounds": [
+        -12.182,
+        -0.032,
+        -6.982,
+        16.0601,
+        12.21,
+        7.482
+      ],
+      "center": [
+        1.939,
+        6.089,
+        0.25
+      ],
+      "id": "stage03-scaffolding-ropes",
+      "materialKey": "rope_lashing",
+      "provenance": "inferred_construction",
+      "castShadow": false
+    }
+  ]
+}

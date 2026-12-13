@@ -1,0 +1,145 @@
+{
+  "stageId": "stage-01-preconstruction",
+  "epochIds": [
+    "epoch-geology",
+    "epoch-buddhist"
+  ],
+  "mode": "replace_temple",
+  "hideBaseTempleLod2": true,
+  "hideBaseRock33Lod2": true,
+  "hideBaseHeroes": "all",
+  "keepBaseHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy"
+  ],
+  "hideBaseInstanced": true,
+  "materialPreset": {
+    "sandstoneTint": "#e5cdb0",
+    "sandstoneRoughness": 0.85,
+    "uWeatheringMix": 0.12,
+    "uMossAmount": 0.18,
+    "uStreakAmount": 0.1,
+    "bedrockTint": "#b59d84"
+  },
+  "meshes": [
+    {
+      "file": "stage-01-preconstruction/stage01-natural-hillside.mxr.gz",
+      "vertices": 7680,
+      "triangles": 15010,
+      "bytes": 174706,
+      "bounds": [
+        -42.0,
+        -16.2022,
+        -36.0,
+        46.0,
+        8.7856,
+        28.0
+      ],
+      "center": [
+        2.0,
+        -3.7083,
+        -4.0
+      ],
+      "id": "stage01-natural-hillside",
+      "materialKey": "soil",
+      "provenance": "documented_historical",
+      "castShadow": false
+    },
+    {
+      "file": "stage-01-preconstruction/stage01-bedrock-outcrops.mxr.gz",
+      "vertices": 151680,
+      "triangles": 50560,
+      "bytes": 1234846,
+      "bounds": [
+        -26.3103,
+        -1.0121,
+        -20.5139,
+        27.1261,
+        10.7212,
+        14.2726
+      ],
+      "center": [
+        0.4079,
+        4.8545,
+        -3.1206
+      ],
+      "id": "stage01-bedrock-outcrops",
+      "materialKey": "cliff_bedrock",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-01-preconstruction/stage01-wild-trees-bark.mxr.gz",
+      "vertices": 1632,
+      "triangles": 2816,
+      "bytes": 42892,
+      "bounds": [
+        -22.1157,
+        -0.5921,
+        -14.2378,
+        26.3782,
+        13.3062,
+        12.1495
+      ],
+      "center": [
+        2.1312,
+        6.3571,
+        -1.0442
+      ],
+      "id": "stage01-wild-trees-bark",
+      "materialKey": "bark",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-01-preconstruction/stage01-wild-trees-foliage.mxr.gz",
+      "vertices": 27024,
+      "triangles": 9008,
+      "bytes": 358011,
+      "bounds": [
+        -23.5499,
+        -0.752,
+        -16.0278,
+        27.7854,
+        14.1742,
+        13.7162
+      ],
+      "center": [
+        2.1177,
+        6.7111,
+        -1.1558
+      ],
+      "id": "stage01-wild-trees-foliage",
+      "materialKey": "leaf",
+      "provenance": "documented_historical",
+      "castShadow": false
+    },
+    {
+      "file": "stage-01-preconstruction/stage01-buddhist-stupa-mound.mxr.gz",
+      "vertices": 5562,
+      "triangles": 2320,
+      "bytes": 46989,
+      "bounds": [
+        -8.5347,
+        5.4392,
+        -28.7982,
+        5.375,
+        8.9292,
+        -16.2525
+      ],
+      "center": [
+        -1.5799,
+        7.1842,
+        -22.5254
+      ],
+      "id": "stage01-buddhist-stupa-mound",
+      "materialKey": "rubble",
+      "provenance": "documented_historical",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-buddhist"
+      ]
+    }
+  ]
+}

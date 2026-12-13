@@ -1,0 +1,12 @@
+{
+  "preset": "east-entrance-south-v57",
+  "output": "/assets/gpu-renders/east-entrance-south-v57.png",
+  "gpu_devices": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU (OPTIX)"
+  ],
+  "denoiser": "OPTIX_TENSOR_AI",
+  "samples": 24,
+  "scoped_v57_objects": 112,
+  "render_seconds": 89.04,
+  "master_saved": false
+}

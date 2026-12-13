@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "fps": 24,
+  "frame_range": [
+    1,
+    3600
+  ],
+  "node_group": "NG_Maladevi_MultiEra_Sandstone",
+  "async_per_stone_offset_range": [
+    -0.16,
+    0.16
+  ],
+  "monsoon_showers": [
+    {
+      "index": 1,
+      "start_frame": 2655,
+      "end_frame": 2795,
+      "peak_alpha": 0.5
+    },
+    {
+      "index": 2,
+      "start_frame": 2840,
+      "end_frame": 2975,
+      "peak_alpha": 0.56
+    },
+    {
+      "index": 3,
+      "start_frame": 3015,
+      "end_frame": 3120,
+      "peak_alpha": 0.52
+    }
+  ],
+  "curves": {
+    "MALADEVI_U_WEATHERING": [
+      {
+        "frame": 1,
+        "value": 0.0
+      },
+      {
+        "frame": 2160,
+        "value": 0.0
+      },
+      {
+        "frame": 2320,
+        "value": 0.16
+      },
+      {
+        "frame": 2480,
+        "value": 0.36
+      },
+      {
+        "frame": 2640,
+        "value": 0.52
+      },
+      {
+        "frame": 2800,
+        "value": 0.68
+      },
+      {
+        "frame": 2960,
+        "value": 0.82
+      },
+      {
+        "frame": 3120,
+        "value": 0.92
+      },
+      {
+        "frame": 3340,
+        "value": 0.9
+      },
+      {
+        "frame": 3480,
+        "value": 0.82
+      },
+      {
+        "frame": 3600,
+        "value": 0.82
+      }
+    ],
+    "MALADEVI_U_LICHEN": [
+      {
+        "frame": 1,
+        "value": 0.0
+      },
+      {
+        "frame": 2160,
+        "value": 0.0
+      },
+      {
+        "frame": 2340,
+        "value": 0.1
+      },
+      {
+        "frame": 2500,
+        "value": 0.26
+      },
+      {
+        "frame": 2640,
+        "value": 0.4
+      },
+      {
+        "frame": 2820,
+        "value": 0.6
+      },
+      {
+        "frame": 2980,
+        "value": 0.74
+      },
+      {
+        "frame": 3120,
+        "value": 0.82
+      },
+      {
+        "frame": 3340,
+        "value": 0.85
+      },
+      {
+        "frame": 3480,
+        "value": 0.84
+      },
+      {
+        "frame": 3600,
+        "value": 0.84
+      }
+    ],
+    "MALADEVI_U_MOSS": [
+      {
+        "frame": 1,
+        "value": 0.0
+      },
+      {
+        "frame": 2160,
+        "value": 0.0
+      },
+      {
+        "frame": 2360,
+        "value": 0.05
+      },
+      {
+        "frame": 2520,
+        "value": 0.14
+      },
+      {
+        "frame": 2640,
+        "value": 0.22
+      },
+      {
+        "frame": 2780,
+        "value": 0.48
+      },
+      {
+        "frame": 2940,
+        "value": 0.74
+      },
+      {
+        "frame": 3120,
+        "value": 0.9
+      },
+      {
+        "frame": 3340,
+        "value": 0.88
+      },
+      {
+        "frame": 3480,
+        "value": 0.58
+      },
+      {
+        "frame": 3600,
+        "value": 0.58
+      }
+    ],
+    "MALADEVI_U_WETNESS": [
+      {
+        "frame": 1,
+        "value": 0.0
+      },
+      {
+        "frame": 2160,
+        "value": 0.0
+      },
+      {
+        "frame": 2635,
+        "value": 0.05
+      },
+      {
+        "frame": 2690,
+        "value": 0.8
+      },
+      {
+        "frame": 2770,
+        "value": 0.78
+      },
+      {
+        "frame": 2820,
+        "value": 0.18
+      },
+      {
+        "frame": 2875,
+        "value": 0.88
+      },
+      {
+        "frame": 2950,
+        "value": 0.85
+      },
+      {
+        "frame": 2995,
+        "value": 0.22
+      },
+      {
+        "frame": 3050,
+        "value": 0.82
+      },
+      {
+        "frame": 3105,
+        "value": 0.78
+      },
+      {
+        "frame": 3160,
+        "value": 0.18
+      },
+      {
+        "frame": 3360,
+        "value": 0.18
+      },
+      {
+        "frame": 3480,
+        "value": 0.15
+      },
+      {
+        "frame": 3600,
+        "value": 0.15
+      }
+    ]
+  }
+}

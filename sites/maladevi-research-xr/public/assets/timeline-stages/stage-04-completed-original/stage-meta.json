@@ -1,0 +1,98 @@
+{
+  "stageId": "stage-04-completed-original",
+  "epochIds": [
+    "epoch-completed-original",
+    "epoch-vidyadevi"
+  ],
+  "mode": "blend_with_base",
+  "hideBaseTempleLod2": false,
+  "hideBaseRock33Lod2": false,
+  "hideBaseHeroes": false,
+  "hideBaseHeroIds": [
+    "v11-evidence-conservation-surviving",
+    "v11-terrace-parapet-steps"
+  ],
+  "hideBaseInstanced": false,
+  "materialPreset": {
+    "sandstoneTint": "#f4dcba",
+    "sandstoneRoughness": 0.74,
+    "uWeatheringMix": 0.04,
+    "uMossAmount": 0.0,
+    "uStreakAmount": 0.02,
+    "bedrockTint": "#c4ad95"
+  },
+  "meshes": [
+    {
+      "file": "stage-04-completed-original/stage04-phamsana-crown-finials.mxr.gz",
+      "vertices": 35366,
+      "triangles": 14384,
+      "bytes": 175986,
+      "bounds": [
+        -5.7474,
+        4.26,
+        -3.23,
+        11.4388,
+        17.8684,
+        3.23
+      ],
+      "center": [
+        2.8457,
+        11.0642,
+        0.0
+      ],
+      "id": "stage04-phamsana-crown-finials",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_restoration",
+      "castShadow": true
+    },
+    {
+      "file": "stage-04-completed-original/stage04-pristine-terrace-steps.mxr.gz",
+      "vertices": 19200,
+      "triangles": 6400,
+      "bytes": 72593,
+      "bounds": [
+        -13.09,
+        -2.71,
+        -0.47,
+        29.33,
+        0.94,
+        11.45
+      ],
+      "center": [
+        8.12,
+        -0.885,
+        5.49
+      ],
+      "id": "stage04-pristine-terrace-steps",
+      "materialKey": "paving_stone",
+      "provenance": "inferred_restoration",
+      "castShadow": true
+    },
+    {
+      "file": "stage-04-completed-original/stage04-vidyadevi-votive-shrines.mxr.gz",
+      "vertices": 8206,
+      "triangles": 6432,
+      "bytes": 76070,
+      "bounds": [
+        -3.575,
+        0.0,
+        -3.04,
+        18.325,
+        6.1664,
+        9.575
+      ],
+      "center": [
+        7.375,
+        3.0832,
+        3.2675
+      ],
+      "id": "stage04-vidyadevi-votive-shrines",
+      "materialKey": "fresh_sandstone",
+      "provenance": "inferred_restoration",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-vidyadevi"
+      ]
+    }
+  ]
+}

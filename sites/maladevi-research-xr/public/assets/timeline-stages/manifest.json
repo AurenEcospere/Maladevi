@@ -1,0 +1,1271 @@
+{
+  "version": "v13",
+  "coordinate_system": "Three.js WebGL Y-up metres (+X East, +Y Up, +Z South; matches v57)",
+  "v57_master_sha256": "3a6bbb3bd091069e292b0e82932f8240cbd2fba242b3729bafa7d883c8b8f083",
+  "survey_spec_source": "output/timeline-evolution/survey-audit/present-day-structural-spec.json",
+  "textures": {
+    "fresh_sandstone_diff": "textures/fresh_sandstone_diff.jpg",
+    "weathered_sandstone_diff": "textures/weathered_sandstone_diff.jpg",
+    "weathered_sandstone_rough": "textures/weathered_sandstone_rough.jpg",
+    "moss_lichen_patina": "textures/moss_lichen_patina.jpg",
+    "cliff_bedrock_real": "textures/cliff_bedrock_real.jpg",
+    "ashlar_repair_1935": "textures/ashlar_repair_1935.jpg"
+  },
+  "stages": [
+    {
+      "stageId": "stage-01-preconstruction",
+      "epochIds": [
+        "epoch-geology",
+        "epoch-buddhist"
+      ],
+      "mode": "replace_temple",
+      "hideBaseTempleLod2": true,
+      "hideBaseRock33Lod2": true,
+      "hideBaseHeroes": "all",
+      "keepBaseHeroIds": [
+        "v11-surroundings-valley-terrain",
+        "v11-surroundings-trees-bark",
+        "v11-surroundings-trees-canopy"
+      ],
+      "hideBaseInstanced": true,
+      "materialPreset": {
+        "sandstoneTint": "#cfac86",
+        "sandstoneRoughness": 0.78,
+        "uWeatheringMix": 0.0,
+        "uMossAmount": 0.18,
+        "uStreakAmount": 0.0,
+        "bedrockTint": "#6b615d"
+      },
+      "meshes": [
+        {
+          "file": "stage-01-preconstruction/stage01-natural-hillside.mxr.gz",
+          "vertices": 7680,
+          "triangles": 15010,
+          "bytes": 174706,
+          "bounds": [
+            -42.0,
+            -16.2022,
+            -36.0,
+            46.0,
+            8.7856,
+            28.0
+          ],
+          "center": [
+            2.0,
+            -3.7083,
+            -4.0
+          ],
+          "id": "stage01-natural-hillside",
+          "materialKey": "soil",
+          "provenance": "documented_historical",
+          "castShadow": false
+        },
+        {
+          "file": "stage-01-preconstruction/stage01-bedrock-outcrops.mxr.gz",
+          "vertices": 151680,
+          "triangles": 50560,
+          "bytes": 1234846,
+          "bounds": [
+            -26.3103,
+            -1.0121,
+            -20.5139,
+            27.1261,
+            10.7212,
+            14.2726
+          ],
+          "center": [
+            0.4079,
+            4.8545,
+            -3.1206
+          ],
+          "id": "stage01-bedrock-outcrops",
+          "materialKey": "cliff_bedrock",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-01-preconstruction/stage01-wild-trees-bark.mxr.gz",
+          "vertices": 1632,
+          "triangles": 2816,
+          "bytes": 42892,
+          "bounds": [
+            -22.1157,
+            -0.5921,
+            -14.2378,
+            26.3782,
+            13.3062,
+            12.1495
+          ],
+          "center": [
+            2.1312,
+            6.3571,
+            -1.0442
+          ],
+          "id": "stage01-wild-trees-bark",
+          "materialKey": "bark",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-01-preconstruction/stage01-wild-trees-foliage.mxr.gz",
+          "vertices": 27024,
+          "triangles": 9008,
+          "bytes": 358011,
+          "bounds": [
+            -23.5499,
+            -0.752,
+            -16.0278,
+            27.7854,
+            14.1742,
+            13.7162
+          ],
+          "center": [
+            2.1177,
+            6.7111,
+            -1.1558
+          ],
+          "id": "stage01-wild-trees-foliage",
+          "materialKey": "leaf",
+          "provenance": "documented_historical",
+          "castShadow": false
+        },
+        {
+          "file": "stage-01-preconstruction/stage01-buddhist-stupa-mound.mxr.gz",
+          "vertices": 5562,
+          "triangles": 2320,
+          "bytes": 46989,
+          "bounds": [
+            -8.5347,
+            5.4392,
+            -28.7982,
+            5.375,
+            8.9292,
+            -16.2525
+          ],
+          "center": [
+            -1.5799,
+            7.1842,
+            -22.5254
+          ],
+          "id": "stage01-buddhist-stupa-mound",
+          "materialKey": "rubble",
+          "provenance": "documented_historical",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-buddhist"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "stage-02-construction-begins",
+      "epochIds": [
+        "epoch-construction-begins"
+      ],
+      "mode": "replace_temple",
+      "hideBaseTempleLod2": true,
+      "hideBaseRock33Lod2": true,
+      "hideBaseHeroes": "all",
+      "keepBaseHeroIds": [
+        "v11-surroundings-valley-terrain",
+        "v11-surroundings-trees-bark",
+        "v11-surroundings-trees-canopy",
+        "hyper-vindhyan-cliff-boulders"
+      ],
+      "hideBaseInstanced": true,
+      "materialPreset": {
+        "sandstoneTint": "#d8b892",
+        "sandstoneRoughness": 0.74,
+        "uWeatheringMix": 0.04,
+        "uMossAmount": 0.02,
+        "uStreakAmount": 0.0,
+        "bedrockTint": "#7c6758"
+      },
+      "meshes": [
+        {
+          "file": "stage-02-construction-begins/stage02-excavated-cliff-cut.mxr.gz",
+          "vertices": 5760,
+          "triangles": 1920,
+          "bytes": 44782,
+          "bounds": [
+            -16.1857,
+            -0.1,
+            -11.8483,
+            0.2451,
+            6.5725,
+            6.0818
+          ],
+          "center": [
+            -7.9703,
+            3.2363,
+            -2.8832
+          ],
+          "id": "stage02-excavated-cliff-cut",
+          "materialKey": "cliff_bedrock",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-battered-revetment.mxr.gz",
+          "vertices": 82368,
+          "triangles": 27456,
+          "bytes": 318171,
+          "bounds": [
+            -13.525,
+            -3.24,
+            -5.1875,
+            23.27,
+            0.17,
+            12.223
+          ],
+          "center": [
+            4.8725,
+            -1.535,
+            3.5178
+          ],
+          "id": "stage02-battered-revetment",
+          "materialKey": "rubble",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-terrace-fill-ramp.mxr.gz",
+          "vertices": 1692,
+          "triangles": 1482,
+          "bytes": 19303,
+          "bounds": [
+            -12.7,
+            -5.2383,
+            -4.8,
+            32.58,
+            2.07,
+            10.8
+          ],
+          "center": [
+            9.94,
+            -1.5841,
+            3.0
+          ],
+          "id": "stage02-terrace-fill-ramp",
+          "materialKey": "earth_ramp",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-plinth-foundations.mxr.gz",
+          "vertices": 149650,
+          "triangles": 188280,
+          "bytes": 2537080,
+          "bounds": [
+            -10.6807,
+            -0.0923,
+            -5.8758,
+            11.0064,
+            2.33,
+            6.245
+          ],
+          "center": [
+            0.1628,
+            1.1189,
+            0.1846
+          ],
+          "id": "stage02-plinth-foundations",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-quarry-spoil.mxr.gz",
+          "vertices": 13440,
+          "triangles": 4480,
+          "bytes": 111965,
+          "bounds": [
+            -12.4943,
+            -0.123,
+            -5.9148,
+            21.2464,
+            0.5409,
+            10.7643
+          ],
+          "center": [
+            4.3761,
+            0.209,
+            2.4248
+          ],
+          "id": "stage02-quarry-spoil",
+          "materialKey": "rubble",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-ashlar-stacks-quarry.mxr.gz",
+          "vertices": 21504,
+          "triangles": 7168,
+          "bytes": 98296,
+          "bounds": [
+            -11.6194,
+            0.015,
+            -3.3713,
+            19.6587,
+            2.716,
+            9.1303
+          ],
+          "center": [
+            4.0196,
+            1.3655,
+            2.8795
+          ],
+          "id": "stage02-ashlar-stacks-quarry",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-scaffolding-timber.mxr.gz",
+          "vertices": 2660,
+          "triangles": 3608,
+          "bytes": 39778,
+          "bounds": [
+            -8.675,
+            -3.995,
+            -6.42,
+            31.8736,
+            5.241,
+            10.1247
+          ],
+          "center": [
+            11.5993,
+            0.623,
+            1.8524
+          ],
+          "id": "stage02-scaffolding-timber",
+          "materialKey": "timber_scaffolding",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-02-construction-begins/stage02-scaffolding-ropes.mxr.gz",
+          "vertices": 1408,
+          "triangles": 2496,
+          "bytes": 18472,
+          "bounds": [
+            -8.582,
+            -0.032,
+            -6.282,
+            15.25,
+            5.36,
+            10.45
+          ],
+          "center": [
+            3.334,
+            2.664,
+            2.084
+          ],
+          "id": "stage02-scaffolding-ropes",
+          "materialKey": "rope_lashing",
+          "provenance": "inferred_construction",
+          "castShadow": false
+        }
+      ]
+    },
+    {
+      "stageId": "stage-03-construction-progress",
+      "epochIds": [
+        "epoch-construction-progress"
+      ],
+      "mode": "replace_temple",
+      "hideBaseTempleLod2": true,
+      "hideBaseRock33Lod2": false,
+      "hideBaseHeroes": "all",
+      "keepBaseHeroIds": [
+        "v11-surroundings-valley-terrain",
+        "v11-surroundings-trees-bark",
+        "v11-surroundings-trees-canopy",
+        "hyper-vindhyan-cliff-boulders"
+      ],
+      "hideBaseInstanced": true,
+      "materialPreset": {
+        "sandstoneTint": "#d4b28b",
+        "sandstoneRoughness": 0.75,
+        "uWeatheringMix": 0.05,
+        "uMossAmount": 0.02,
+        "uStreakAmount": 0.0,
+        "bedrockTint": "#6e5f57"
+      },
+      "meshes": [
+        {
+          "file": "stage-03-construction-progress/stage03-rising-temple-masonry.mxr.gz",
+          "vertices": 156437,
+          "triangles": 426771,
+          "bytes": 3900257,
+          "bounds": [
+            -10.7039,
+            -0.0923,
+            -5.9159,
+            11.3168,
+            10.95,
+            6.245
+          ],
+          "center": [
+            0.3064,
+            5.4288,
+            0.1646
+          ],
+          "id": "stage03-rising-temple-masonry",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-unfinished-top-courses.mxr.gz",
+          "vertices": 12576,
+          "triangles": 4192,
+          "bytes": 47650,
+          "bounds": [
+            -8.05,
+            5.63,
+            -4.01,
+            7.63,
+            11.72,
+            4.01
+          ],
+          "center": [
+            -0.21,
+            8.675,
+            0.0
+          ],
+          "id": "stage03-unfinished-top-courses",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-terrace-revetment.mxr.gz",
+          "vertices": 79524,
+          "triangles": 26508,
+          "bytes": 285499,
+          "bounds": [
+            -12.8,
+            -3.24,
+            -5.19,
+            23.375,
+            0.29,
+            12.145
+          ],
+          "center": [
+            5.2875,
+            -1.475,
+            3.4775
+          ],
+          "id": "stage03-terrace-revetment",
+          "materialKey": "paving_stone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-masonry-ramps.mxr.gz",
+          "vertices": 1548,
+          "triangles": 516,
+          "bytes": 5982,
+          "bounds": [
+            4.475,
+            -5.2879,
+            0.0,
+            32.36,
+            5.51,
+            10.15
+          ],
+          "center": [
+            18.4175,
+            0.1111,
+            5.075
+          ],
+          "id": "stage03-masonry-ramps",
+          "materialKey": "earth_ramp",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-staged-stone-blocks.mxr.gz",
+          "vertices": 8888,
+          "triangles": 4000,
+          "bytes": 50210,
+          "bounds": [
+            -6.2931,
+            0.04,
+            -2.9568,
+            18.8647,
+            8.832,
+            9.4996
+          ],
+          "center": [
+            6.2858,
+            4.436,
+            3.2714
+          ],
+          "id": "stage03-staged-stone-blocks",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-scaffolding-timber.mxr.gz",
+          "vertices": 9858,
+          "triangles": 12528,
+          "bytes": 128405,
+          "bounds": [
+            -12.32,
+            -0.1503,
+            -7.12,
+            19.6624,
+            12.9101,
+            9.75
+          ],
+          "center": [
+            3.6712,
+            6.3799,
+            1.315
+          ],
+          "id": "stage03-scaffolding-timber",
+          "materialKey": "timber_scaffolding",
+          "provenance": "inferred_construction",
+          "castShadow": true
+        },
+        {
+          "file": "stage-03-construction-progress/stage03-scaffolding-ropes.mxr.gz",
+          "vertices": 5584,
+          "triangles": 9920,
+          "bytes": 60629,
+          "bounds": [
+            -12.182,
+            -0.032,
+            -6.982,
+            16.0601,
+            12.21,
+            7.482
+          ],
+          "center": [
+            1.939,
+            6.089,
+            0.25
+          ],
+          "id": "stage03-scaffolding-ropes",
+          "materialKey": "rope_lashing",
+          "provenance": "inferred_construction",
+          "castShadow": false
+        }
+      ]
+    },
+    {
+      "stageId": "stage-04-completed-original",
+      "epochIds": [
+        "epoch-completed-original",
+        "epoch-vidyadevi"
+      ],
+      "mode": "blend_with_base",
+      "hideBaseTempleLod2": false,
+      "hideBaseRock33Lod2": false,
+      "hideBaseHeroes": false,
+      "hideBaseHeroIds": [
+        "v11-evidence-conservation-surviving",
+        "v11-terrace-parapet-steps"
+      ],
+      "hideBaseInstanced": false,
+      "materialPreset": {
+        "sandstoneTint": "#cfac86",
+        "sandstoneRoughness": 0.76,
+        "uWeatheringMix": 0.06,
+        "uMossAmount": 0.03,
+        "uStreakAmount": 0.02,
+        "bedrockTint": "#675d58"
+      },
+      "meshes": [
+        {
+          "file": "stage-04-completed-original/stage04-phamsana-crown-finials.mxr.gz",
+          "vertices": 35366,
+          "triangles": 14384,
+          "bytes": 175986,
+          "bounds": [
+            -5.7474,
+            4.26,
+            -3.23,
+            11.4388,
+            17.8684,
+            3.23
+          ],
+          "center": [
+            2.8457,
+            11.0642,
+            0.0
+          ],
+          "id": "stage04-phamsana-crown-finials",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_restoration",
+          "castShadow": true
+        },
+        {
+          "file": "stage-04-completed-original/stage04-pristine-terrace-steps.mxr.gz",
+          "vertices": 19200,
+          "triangles": 6400,
+          "bytes": 72593,
+          "bounds": [
+            -13.09,
+            -2.71,
+            -0.47,
+            29.33,
+            0.94,
+            11.45
+          ],
+          "center": [
+            8.12,
+            -0.885,
+            5.49
+          ],
+          "id": "stage04-pristine-terrace-steps",
+          "materialKey": "paving_stone",
+          "provenance": "inferred_restoration",
+          "castShadow": true
+        },
+        {
+          "file": "stage-04-completed-original/stage04-vidyadevi-votive-shrines.mxr.gz",
+          "vertices": 8206,
+          "triangles": 6432,
+          "bytes": 76070,
+          "bounds": [
+            -3.575,
+            0.0,
+            -3.04,
+            18.325,
+            6.1664,
+            9.575
+          ],
+          "center": [
+            7.375,
+            3.0832,
+            3.2675
+          ],
+          "id": "stage04-vidyadevi-votive-shrines",
+          "materialKey": "fresh_sandstone",
+          "provenance": "inferred_restoration",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-vidyadevi"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "stage-05-deterioration",
+      "epochIds": [
+        "epoch-deterioration",
+        "epoch-surveys"
+      ],
+      "mode": "replace_temple",
+      "hideBaseTempleLod2": true,
+      "hideBaseRock33Lod2": false,
+      "hideBaseHeroes": "all",
+      "keepBaseHeroIds": [
+        "v11-surroundings-valley-terrain",
+        "v11-surroundings-trees-bark",
+        "v11-surroundings-trees-canopy",
+        "hyper-vindhyan-cliff-boulders"
+      ],
+      "hideBaseInstanced": true,
+      "materialPreset": {
+        "sandstoneTint": "#8e7f7a",
+        "sandstoneRoughness": 0.9,
+        "uWeatheringMix": 0.88,
+        "uMossAmount": 0.65,
+        "uStreakAmount": 0.82,
+        "bedrockTint": "#524c4a"
+      },
+      "meshes": [
+        {
+          "file": "stage-05-deterioration/stage05-temple-shell.mxr.gz",
+          "vertices": 189764,
+          "triangles": 495600,
+          "bytes": 4679543,
+          "bounds": [
+            -10.7039,
+            -0.0923,
+            -5.9159,
+            11.3168,
+            16.06,
+            6.245
+          ],
+          "center": [
+            0.3064,
+            7.9838,
+            0.1646
+          ],
+          "id": "stage05-temple-shell",
+          "materialKey": "weathered_sandstone",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-05-deterioration/stage05-breach-core-blocks.mxr.gz",
+          "vertices": 37440,
+          "triangles": 12480,
+          "bytes": 279552,
+          "bounds": [
+            -8.4167,
+            4.3141,
+            -4.0235,
+            11.0992,
+            14.3386,
+            5.14
+          ],
+          "center": [
+            1.3412,
+            9.3263,
+            0.5582
+          ],
+          "id": "stage05-breach-core-blocks",
+          "materialKey": "rubble",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-05-deterioration/stage05-breach-cavities.mxr.gz",
+          "vertices": 864,
+          "triangles": 288,
+          "bytes": 3436,
+          "bounds": [
+            -8.06,
+            6.4,
+            -0.8225,
+            -1.9583,
+            14.3593,
+            4.025
+          ],
+          "center": [
+            -5.0091,
+            10.3796,
+            1.6013
+          ],
+          "id": "stage05-breach-cavities",
+          "materialKey": "dark_cavity",
+          "provenance": "documented_historical",
+          "castShadow": false
+        },
+        {
+          "file": "stage-05-deterioration/stage05-rubble-talus-debris.mxr.gz",
+          "vertices": 92976,
+          "triangles": 30992,
+          "bytes": 753696,
+          "bounds": [
+            -13.1589,
+            -0.6094,
+            -2.7237,
+            21.8197,
+            2.682,
+            13.0984
+          ],
+          "center": [
+            4.3304,
+            1.0363,
+            5.1874
+          ],
+          "id": "stage05-rubble-talus-debris",
+          "materialKey": "rubble",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-05-deterioration/stage05-ruined-terrace.mxr.gz",
+          "vertices": 28836,
+          "triangles": 9612,
+          "bytes": 211962,
+          "bounds": [
+            -12.87,
+            -3.0,
+            -5.0685,
+            22.47,
+            0.7479,
+            11.5045
+          ],
+          "center": [
+            4.8,
+            -1.126,
+            3.218
+          ],
+          "id": "stage05-ruined-terrace",
+          "materialKey": "paving_stone",
+          "provenance": "documented_historical",
+          "castShadow": true
+        },
+        {
+          "file": "stage-05-deterioration/stage05-early-scrub.mxr.gz",
+          "vertices": 2016,
+          "triangles": 672,
+          "bytes": 27567,
+          "bounds": [
+            -11.2614,
+            -0.403,
+            -4.5515,
+            17.4799,
+            10.1238,
+            9.1346
+          ],
+          "center": [
+            3.1093,
+            4.8604,
+            2.2916
+          ],
+          "id": "stage05-early-scrub",
+          "materialKey": "foliage_jungle",
+          "provenance": "documented_historical",
+          "castShadow": false
+        },
+        {
+          "file": "stage-05-deterioration/stage05-beglar-jungle-foliage.mxr.gz",
+          "vertices": 26136,
+          "triangles": 8712,
+          "bytes": 345828,
+          "bounds": [
+            -13.2098,
+            -0.5643,
+            -6.4686,
+            22.4661,
+            12.8012,
+            11.7325
+          ],
+          "center": [
+            4.6282,
+            6.1185,
+            2.6319
+          ],
+          "id": "stage05-beglar-jungle-foliage",
+          "materialKey": "foliage_jungle",
+          "provenance": "documented_historical",
+          "castShadow": false,
+          "epochOnly": [
+            "epoch-surveys"
+          ]
+        },
+        {
+          "file": "stage-05-deterioration/stage05-beglar-jungle-vines.mxr.gz",
+          "vertices": 2252,
+          "triangles": 3800,
+          "bytes": 59527,
+          "bounds": [
+            -11.697,
+            -0.1783,
+            -5.2554,
+            20.1981,
+            12.4118,
+            10.4214
+          ],
+          "center": [
+            4.2506,
+            6.1167,
+            2.583
+          ],
+          "id": "stage05-beglar-jungle-vines",
+          "materialKey": "bark",
+          "provenance": "documented_historical",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-surveys"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "stage-06-present-day",
+      "epochIds": [
+        "epoch-gwalior",
+        "epoch-asi-cpm",
+        "epoch-2026-present"
+      ],
+      "mode": "replace_temple",
+      "hideBaseTempleLod2": true,
+      "hideBaseRock33Lod2": false,
+      "hideBaseHeroes": "all",
+      "keepBaseHeroIds": [
+        "v11-surroundings-valley-terrain",
+        "v11-surroundings-trees-bark",
+        "v11-surroundings-trees-canopy",
+        "hyper-vindhyan-cliff-boulders",
+        "hyper-hillside-foliage",
+        "plan-structure-and-nw-rock",
+        "v11-east-asymmetric-railings",
+        "v57-middle-tier-img010",
+        "img086-third-separator-relief",
+        "p4-collar-img014",
+        "p4-upper-pot-and-capitals",
+        "porch-fascia-corbel-img109",
+        "south573-tall-pediment",
+        "v57-lossless-porch-p3-p4",
+        "v57-lossless-porch-p1-p2-balconies",
+        "v57-lossless-south-balconies-crests",
+        "v57-lossless-interior-hall-sanctum"
+      ],
+      "hideBaseInstanced": false,
+      "hideInstancedIds": [
+        "rev34-roof-flower",
+        "rev34-roof-lozenge"
+      ],
+      "materialPreset": {
+        "sandstoneTint": "#a2928d",
+        "sandstoneRoughness": 0.86,
+        "uWeatheringMix": 0.78,
+        "uMossAmount": 0.42,
+        "uStreakAmount": 0.74,
+        "bedrockTint": "#5c5655"
+      },
+      "meshes": [
+        {
+          "file": "stage-06-present-day/stage06-temple-shell.mxr.gz",
+          "vertices": 190521,
+          "triangles": 497038,
+          "bytes": 4696336,
+          "bounds": [
+            -10.7039,
+            -0.0923,
+            -5.9159,
+            11.3168,
+            16.06,
+            6.245
+          ],
+          "center": [
+            0.3064,
+            7.9838,
+            0.1646
+          ],
+          "id": "stage06-temple-shell",
+          "materialKey": "weathered_sandstone",
+          "provenance": "verified_survey",
+          "castShadow": true
+        },
+        {
+          "file": "stage-06-present-day/stage06-breach-core-blocks.mxr.gz",
+          "vertices": 37440,
+          "triangles": 12480,
+          "bytes": 279552,
+          "bounds": [
+            -8.4167,
+            4.3141,
+            -4.0235,
+            11.0992,
+            14.3386,
+            5.14
+          ],
+          "center": [
+            1.3412,
+            9.3263,
+            0.5582
+          ],
+          "id": "stage06-breach-core-blocks",
+          "materialKey": "rubble",
+          "provenance": "verified_survey",
+          "castShadow": true
+        },
+        {
+          "file": "stage-06-present-day/stage06-breach-cavities.mxr.gz",
+          "vertices": 864,
+          "triangles": 288,
+          "bytes": 3436,
+          "bounds": [
+            -8.06,
+            6.4,
+            -0.8225,
+            -1.9583,
+            14.3593,
+            4.025
+          ],
+          "center": [
+            -5.0091,
+            10.3796,
+            1.6013
+          ],
+          "id": "stage06-breach-cavities",
+          "materialKey": "dark_cavity",
+          "provenance": "verified_survey",
+          "castShadow": false
+        },
+        {
+          "file": "stage-06-present-day/stage06-gwalior-ashlar-piers.mxr.gz",
+          "vertices": 24384,
+          "triangles": 8128,
+          "bytes": 89712,
+          "bounds": [
+            -6.09,
+            1.285,
+            -3.2265,
+            5.23,
+            5.455,
+            5.86
+          ],
+          "center": [
+            -0.43,
+            3.37,
+            1.3168
+          ],
+          "id": "stage06-gwalior-ashlar-piers",
+          "materialKey": "ashlar_repair",
+          "provenance": "verified_survey",
+          "castShadow": true
+        },
+        {
+          "file": "stage-06-present-day/stage06-gwalior-iron-rails.mxr.gz",
+          "vertices": 270,
+          "triangles": 116,
+          "bytes": 1602,
+          "bounds": [
+            -1.5755,
+            3.6923,
+            -1.7,
+            0.615,
+            5.44,
+            1.6
+          ],
+          "center": [
+            -0.4802,
+            4.5662,
+            -0.05
+          ],
+          "id": "stage06-gwalior-iron-rails",
+          "materialKey": "iron_steel",
+          "provenance": "verified_survey",
+          "castShadow": true
+        },
+        {
+          "file": "stage-06-present-day/stage06-rescued-sculptures.mxr.gz",
+          "vertices": 3078,
+          "triangles": 2096,
+          "bytes": 28860,
+          "bounds": [
+            -8.1498,
+            0.04,
+            -1.0341,
+            9.14,
+            4.4814,
+            8.1949
+          ],
+          "center": [
+            0.4951,
+            2.2607,
+            3.5804
+          ],
+          "id": "stage06-rescued-sculptures",
+          "materialKey": "weathered_sandstone",
+          "provenance": "verified_survey",
+          "castShadow": true
+        },
+        {
+          "file": "stage-06-present-day/stage06-gwalior-cleared-terrace.mxr.gz",
+          "vertices": 6792,
+          "triangles": 2264,
+          "bytes": 31823,
+          "bounds": [
+            -10.5,
+            -3.0,
+            -12.6044,
+            30.7647,
+            6.26,
+            9.1099
+          ],
+          "center": [
+            10.1324,
+            1.63,
+            -1.7473
+          ],
+          "id": "stage06-gwalior-cleared-terrace",
+          "materialKey": "paving_stone",
+          "provenance": "documented_historical",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-gwalior"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-asi-5m-retaining-terrace.mxr.gz",
+          "vertices": 190956,
+          "triangles": 63652,
+          "bytes": 842938,
+          "bounds": [
+            -11.9142,
+            -12.2,
+            -5.4577,
+            24.1275,
+            1.3,
+            16.1286
+          ],
+          "center": [
+            6.1067,
+            -5.45,
+            5.3354
+          ],
+          "id": "stage06-asi-5m-retaining-terrace",
+          "materialKey": "paving_stone",
+          "provenance": "verified_survey",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-asi-cpm",
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-asi-concrete-steps.mxr.gz",
+          "vertices": 9216,
+          "triangles": 3072,
+          "bytes": 42748,
+          "bounds": [
+            16.1619,
+            -0.71,
+            -12.7495,
+            34.5372,
+            6.925,
+            -1.0622
+          ],
+          "center": [
+            25.3496,
+            3.1075,
+            -6.9059
+          ],
+          "id": "stage06-asi-concrete-steps",
+          "materialKey": "concrete_pitching",
+          "provenance": "verified_survey",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-asi-cpm",
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-asi-gi-pipe-railings.mxr.gz",
+          "vertices": 3402,
+          "triangles": 4228,
+          "bytes": 41721,
+          "bounds": [
+            16.4111,
+            0.05,
+            -12.3093,
+            34.2472,
+            7.95,
+            -1.1432
+          ],
+          "center": [
+            25.3291,
+            4.0,
+            -6.7263
+          ],
+          "id": "stage06-asi-gi-pipe-railings",
+          "materialKey": "gi_railing",
+          "provenance": "verified_survey",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-asi-cpm",
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-2026-east-grille-frame.mxr.gz",
+          "vertices": 360,
+          "triangles": 120,
+          "bytes": 1423,
+          "bounds": [
+            7.7225,
+            1.62,
+            -1.08,
+            7.791,
+            4.95,
+            1.08
+          ],
+          "center": [
+            7.7568,
+            3.285,
+            0.0
+          ],
+          "id": "stage06-2026-east-grille-frame",
+          "materialKey": "gi_railing",
+          "provenance": "verified_survey",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-2026-grille-and-props.mxr.gz",
+          "vertices": 1498,
+          "triangles": 1192,
+          "bytes": 11326,
+          "bounds": [
+            3.42,
+            0.05,
+            -5.725,
+            17.67,
+            5.44,
+            3.9809
+          ],
+          "center": [
+            10.545,
+            2.745,
+            -0.872
+          ],
+          "id": "stage06-2026-grille-and-props",
+          "materialKey": "iron_steel",
+          "provenance": "verified_survey",
+          "castShadow": true,
+          "epochOnly": [
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-2026-moss-lichen.mxr.gz",
+          "vertices": 2880,
+          "triangles": 960,
+          "bytes": 25126,
+          "bounds": [
+            -2.4204,
+            5.4814,
+            -5.0928,
+            6.6604,
+            8.8194,
+            2.5487
+          ],
+          "center": [
+            2.12,
+            7.1504,
+            -1.2721
+          ],
+          "id": "stage06-2026-moss-lichen",
+          "materialKey": "moss_patina",
+          "provenance": "verified_survey",
+          "castShadow": false,
+          "epochOnly": [
+            "epoch-2026-present"
+          ]
+        },
+        {
+          "file": "stage-06-present-day/stage06-2026-present-shrubs.mxr.gz",
+          "vertices": 2244,
+          "triangles": 748,
+          "bytes": 30823,
+          "bounds": [
+            -10.1801,
+            -6.2573,
+            -11.5497,
+            21.7276,
+            9.726,
+            13.5904
+          ],
+          "center": [
+            5.7737,
+            1.7344,
+            1.0204
+          ],
+          "id": "stage06-2026-present-shrubs",
+          "materialKey": "leaf",
+          "provenance": "verified_survey",
+          "castShadow": false,
+          "epochOnly": [
+            "epoch-2026-present"
+          ]
+        }
+      ]
+    }
+  ]
+}

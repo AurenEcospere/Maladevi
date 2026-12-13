@@ -1,0 +1,218 @@
+{
+  "stageId": "stage-05-deterioration",
+  "epochIds": [
+    "epoch-deterioration",
+    "epoch-surveys"
+  ],
+  "mode": "replace_temple",
+  "hideBaseTempleLod2": true,
+  "hideBaseRock33Lod2": false,
+  "hideBaseHeroes": "all",
+  "keepBaseHeroIds": [
+    "v11-surroundings-valley-terrain",
+    "v11-surroundings-trees-bark",
+    "v11-surroundings-trees-canopy",
+    "hyper-vindhyan-cliff-boulders"
+  ],
+  "hideBaseInstanced": true,
+  "materialPreset": {
+    "sandstoneTint": "#a79282",
+    "sandstoneRoughness": 0.94,
+    "uWeatheringMix": 0.85,
+    "uMossAmount": 0.62,
+    "uStreakAmount": 0.78,
+    "bedrockTint": "#7c6e62"
+  },
+  "meshes": [
+    {
+      "file": "stage-05-deterioration/stage05-temple-shell.mxr.gz",
+      "vertices": 189764,
+      "triangles": 495600,
+      "bytes": 4679543,
+      "bounds": [
+        -10.7039,
+        -0.0923,
+        -5.9159,
+        11.3168,
+        16.06,
+        6.245
+      ],
+      "center": [
+        0.3064,
+        7.9838,
+        0.1646
+      ],
+      "id": "stage05-temple-shell",
+      "materialKey": "weathered_sandstone",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-05-deterioration/stage05-breach-core-blocks.mxr.gz",
+      "vertices": 37440,
+      "triangles": 12480,
+      "bytes": 279552,
+      "bounds": [
+        -8.4167,
+        4.3141,
+        -4.0235,
+        11.0992,
+        14.3386,
+        5.14
+      ],
+      "center": [
+        1.3412,
+        9.3263,
+        0.5582
+      ],
+      "id": "stage05-breach-core-blocks",
+      "materialKey": "rubble",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-05-deterioration/stage05-breach-cavities.mxr.gz",
+      "vertices": 864,
+      "triangles": 288,
+      "bytes": 3436,
+      "bounds": [
+        -8.06,
+        6.4,
+        -0.8225,
+        -1.9583,
+        14.3593,
+        4.025
+      ],
+      "center": [
+        -5.0091,
+        10.3796,
+        1.6013
+      ],
+      "id": "stage05-breach-cavities",
+      "materialKey": "dark_cavity",
+      "provenance": "documented_historical",
+      "castShadow": false
+    },
+    {
+      "file": "stage-05-deterioration/stage05-rubble-talus-debris.mxr.gz",
+      "vertices": 92976,
+      "triangles": 30992,
+      "bytes": 753696,
+      "bounds": [
+        -13.1589,
+        -0.6094,
+        -2.7237,
+        21.8197,
+        2.682,
+        13.0984
+      ],
+      "center": [
+        4.3304,
+        1.0363,
+        5.1874
+      ],
+      "id": "stage05-rubble-talus-debris",
+      "materialKey": "rubble",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-05-deterioration/stage05-ruined-terrace.mxr.gz",
+      "vertices": 28836,
+      "triangles": 9612,
+      "bytes": 211962,
+      "bounds": [
+        -12.87,
+        -3.0,
+        -5.0685,
+        22.47,
+        0.7479,
+        11.5045
+      ],
+      "center": [
+        4.8,
+        -1.126,
+        3.218
+      ],
+      "id": "stage05-ruined-terrace",
+      "materialKey": "paving_stone",
+      "provenance": "documented_historical",
+      "castShadow": true
+    },
+    {
+      "file": "stage-05-deterioration/stage05-early-scrub.mxr.gz",
+      "vertices": 2016,
+      "triangles": 672,
+      "bytes": 27567,
+      "bounds": [
+        -11.2614,
+        -0.403,
+        -4.5515,
+        17.4799,
+        10.1238,
+        9.1346
+      ],
+      "center": [
+        3.1093,
+        4.8604,
+        2.2916
+      ],
+      "id": "stage05-early-scrub",
+      "materialKey": "foliage_jungle",
+      "provenance": "documented_historical",
+      "castShadow": false
+    },
+    {
+      "file": "stage-05-deterioration/stage05-beglar-jungle-foliage.mxr.gz",
+      "vertices": 26136,
+      "triangles": 8712,
+      "bytes": 345828,
+      "bounds": [
+        -13.2098,
+        -0.5643,
+        -6.4686,
+        22.4661,
+        12.8012,
+        11.7325
+      ],
+      "center": [
+        4.6282,
+        6.1185,
+        2.6319
+      ],
+      "id": "stage05-beglar-jungle-foliage",
+      "materialKey": "foliage_jungle",
+      "provenance": "documented_historical",
+      "castShadow": false,
+      "epochOnly": [
+        "epoch-surveys"
+      ]
+    },
+    {
+      "file": "stage-05-deterioration/stage05-beglar-jungle-vines.mxr.gz",
+      "vertices": 2252,
+      "triangles": 3800,
+      "bytes": 59527,
+      "bounds": [
+        -11.697,
+        -0.1783,
+        -5.2554,
+        20.1981,
+        12.4118,
+        10.4214
+      ],
+      "center": [
+        4.2506,
+        6.1167,
+        2.583
+      ],
+      "id": "stage05-beglar-jungle-vines",
+      "materialKey": "bark",
+      "provenance": "documented_historical",
+      "castShadow": true,
+      "epochOnly": [
+        "epoch-surveys"
+      ]
+    }
+  ]
+}
