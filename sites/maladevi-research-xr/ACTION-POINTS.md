@@ -68,3 +68,5 @@
 - [x] Scoped release under output/web-hostinger-release/v27a, retaining v20d land files and v26a evidence register.
 - [ ] Physical headset and handset timing, precise stair survey, rear cliff registration, individual carvings, complete vegetation match and uninterrupted playback are still open.
 - N/A for this pass — editable Blender master, consent changes, historical film replacement.
+
+- 2026-12-13 v27b at https://maladevi-temple.demo.architure.aurenecosphere.com/?v=v27b&view=target4&t=1 and http://127.0.0.1:8788/?v=v27b&view=target4&t=1. All 30 scoped files verified. Three rendered an extra shadow pass for the unlit hall spotlight. Cache its map when inactive and rebuild scripts/build_orbit.mjs indices after any sanctum replacement. Public Chrome AMD Radeon 840x570 target4 from t=.605 for 22s recorded 190 frames with GL draw calls on v27a, 315 on v27b. Submission counts are not screen FPS. See output/timeline-evolution/physics/draw27b.cjs and output/web-hostinger-release/v27b/. Playback is still below a sustained 30 FPS on this test host.
