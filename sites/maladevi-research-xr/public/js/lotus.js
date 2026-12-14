@@ -65,6 +65,43 @@ function filtered(g,mask,start){
   result.setIndex(new THREE.BufferAttribute(dst.slice(0,count),1));
   return result;
 }
+// sculpt_jina.py appends the entire statue after the surviving shell.
+// Split by vertex ownership, never by a box through the figure.
+const statueStart=176450;
+function withoutStatue(g){
+  const src=g.index.array,dst=new src.constructor(src.length);
+  let n=0;
+  for(let i=0;i<src.length;i+=3){
+    if(src[i]>=statueStart||src[i+1]>=statueStart||src[i+2]>=statueStart)continue;
+    dst[n++]=src[i];dst[n++]=src[i+1];dst[n++]=src[i+2];
+  }
+  const shell=new THREE.BufferGeometry();
+  shell.attributes=g.attributes;shell.boundingSphere=g.boundingSphere;shell.boundingBox=g.boundingBox;
+  shell.setIndex(new THREE.BufferAttribute(dst.slice(0,n),1));
+  return shell;
+}
+function prepareStatue(group){
+  const src=group.rest, pos=src.attributes.position;
+  if(pos.count!==201344)return;
+  const indices=src.index.array.subarray(-48712*3);
+  if(indices.some(i=>i<statueStart))return;
+  const geo=new THREE.BufferGeometry();
+  for(const key of ['position','normal']){
+    geo.setAttribute(key,new THREE.BufferAttribute(src.attributes[key].array.subarray(statueStart*3),3));
+  }
+  geo.setIndex(new THREE.BufferAttribute(Uint16Array.from(indices,i=>i-statueStart),1));
+  const p=geo.attributes.position,uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){
+    const depth=p.getX(i)+6.36;
+    uv[2*i]=.5+1.35*p.getZ(i)+.53*depth;
+    uv[2*i+1]=1.35*(p.getY(i)-2.85)+.38*depth;
+  }
+  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  const mat=new THREE.MeshLambertMaterial({color:0xfff3df,emissive:0x241c14,side:THREE.DoubleSide});
+  const m=new THREE.Mesh(geo,mat);
+  m.name='Seated Jina · carved sandstone';m.visible=false;m.receiveShadow=true;
+  group.shell=withoutStatue(src);group.statue=m;group.mesh.add(m);
+}
 // Register the modular studies to the existing reconstructed openings.
 // The historical shell, floor, devotional image and circulation stay in place.
 function addFamily(group,state,key,x,y,z,sx,sy,sz,rotation,range){
@@ -140,6 +177,7 @@ async function prepare(e,state){
   addFamily(groupFor('balconies'),state,'C',1.22,3.31,5.36,.88,1.26,.747,-Math.PI/2,8);
   addFamily(groupFor('lower'),state,'D1',3.55,2.025,4.607,1.03,1.25,.335,-Math.PI/2,6);
   const sanctuary=groupFor('sanctum');
+  prepareStatue(sanctuary);
   for(const p of sanctuary.places){
     p.key='column';p.range=5;p.m.name='Lotus family column';
     p.m.scale.set(1,(p.top-p.y)/3.05,1);p.m.updateMatrix();
@@ -194,7 +232,21 @@ export function renderTemple(e,t,moving=false){
       if(limited && pair && !group.fast){
         group.fast=filtered(pair.low,group.mask,group.offset);
       }
+      // The distance mesh collapses the Jina's eyes, lips and nimbus.
+      // Hysteresis avoids flicker when a visitor pauses near the threshold.
+      if(group.statue){
+        const distance=Math.hypot(cam.x+6.36,cam.y-2.85,cam.z);
+        group.nearStatue=distance<(group.nearStatue?6.3:5.8);
+      }
       mesh.geometry=limited && group.fast ? group.fast : rest;
+      if(group.statue && (!limited||group.nearStatue)){
+        mesh.geometry=mesh.geometry===rest ? group.shell : (group.fastShell??=withoutStatue(group.fast));
+        const mat=group.statue.material,map=e._eraUniforms.uFreshDiff.value;
+        if(map?.image && mat.map!==map){mat.map=map;mat.needsUpdate=true;}
+        mat.wireframe=s.material.wireframe;mat.clippingPlanes=s.material.clippingPlanes;
+        mat.transparent=s.material.transparent;mat.opacity=s.material.opacity;mat.depthWrite=s.material.depthWrite;
+        group.statue.visible=true;
+      }
       if(!mesh.visible)continue;
       for(const p of places){
         const {m,x,z,y,top,width}=p;
@@ -215,7 +267,8 @@ export function renderTemple(e,t,moving=false){
     }
     return draw();
   }finally{
-    for(const {mesh,original,places} of s.groups){
+    for(const {mesh,original,places,statue} of s.groups){
+      if(statue)statue.visible=false;
       mesh.geometry=original;
       for(const {m} of places)m.visible=false;
     }
