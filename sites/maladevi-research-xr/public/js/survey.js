@@ -2,15 +2,16 @@ import * as THREE from "three";
 
 // Repeated miniature shrine registers after user reference 5.jpeg. These are
 // interpretive architectural motifs, not recovered individual iconography.
-export function hallStudy(){
+export function hallStudy(lean=false){
   const root=new THREE.Group();
   root.name="Mandapa • inferred completion study";
   root.userData={source:"5.jpeg",confidence:"interpretive",period:"c. 900 CE"};
-  const batch=[[],[],[]];
+  const batch=[[],[],[]],pillarTrim=[];
+  let onPillar=false;
   function part(kind,x,y,z,a,b,c,angle=0){
     const o=new THREE.Object3D();
     o.position.set(x,y,z);o.scale.set(a,b,c);o.rotation.x=angle;o.updateMatrix();
-    batch[kind].push(o.matrix);
+    if(onPillar)pillarTrim.push(o.matrix);else batch[kind].push(o.matrix);
   }
   for(const [x,base,count] of [[-.697,4.36,6],[.866,5.446,7],[2.269,5.446,7],[5.52,5.446,7]]){
     part(0,x-.041,base+.19,0,.09,.398,2*count*.173+.18);
@@ -32,6 +33,7 @@ export function hallStudy(){
   }
   // Paired fluted cushions, vase panels, petal collar and jamb vines.
   for(const side of [-1,1]){
+    onPillar=true;
     for(const axis of [.565,1.83]){
       const z=side*1.67;
       for(const y of [4.675,4.99]){
@@ -52,6 +54,7 @@ export function hallStudy(){
         part(1,axis+.289,3.67,z+k*.049,.04,.062,.027,k*.13);
       }
     }
+    onPillar=false;
     for(let i=0;i<30;i++){
       const y=1.79+i*.085,z=side*(.82+.038*Math.sin(i*1.08));
       part(1,-.705,y,z,.047,.069,.026,-side*Math.cos(i*1.08)*.58);
@@ -59,10 +62,14 @@ export function hallStudy(){
     }
   }
   const mat=new THREE.MeshStandardMaterial({color:0xab7c58,roughness:.87});
-  [new THREE.BoxGeometry(),new THREE.SphereGeometry(1,8,6),new THREE.CylinderGeometry(.44,.55,1,8)].forEach((geo,i)=>{
+  [new THREE.BoxGeometry(),lean ? new THREE.OctahedronGeometry(1) : new THREE.SphereGeometry(1,8,6),new THREE.CylinderGeometry(.44,.55,1,8)].forEach((geo,i)=>{
     const mesh=new THREE.InstancedMesh(geo,mat,batch[i].length);
     batch[i].forEach((m,k)=>mesh.setMatrixAt(k,m));mesh.receiveShadow=true;root.add(mesh);
   });
+  const trim=new THREE.InstancedMesh(root.children[1].geometry,mat,pillarTrim.length);
+  trim.name="Legacy hall pillar trim";
+  pillarTrim.forEach((m,k)=>trim.setMatrixAt(k,m));
+  trim.receiveShadow=true;root.add(trim);
   const fill=new THREE.PointLight(0xffd5a3,12,7,2);
   fill.position.set(4.1,4.2,.72);root.add(fill);
   return root;

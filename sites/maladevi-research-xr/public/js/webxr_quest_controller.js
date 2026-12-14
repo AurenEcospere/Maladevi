@@ -7,7 +7,7 @@
  *  2. Verified above-ground East Forecourt initial spawn `(14.2, 0.0525, 0.0)` facing `-X`, with
  *     automatic `local-floor` vs `local` (+1.60 m fallback) reference-space height handling.
  *  3. Meta Quest 2 / Quest 3 memory & stereo fill-rate profile: Fixed Foveated Rendering (`1.0`),
- *     framebuffer scale factor (`0.72` Q2 / `0.82` Q3), hard-disable & explicit GPU disposal of
+ *     framebuffer scale factor (`0.60` Q2 / `0.82` Q3), hard-disable & explicit GPU disposal of
  *     desktop `detail-v11e` hero packs / `lod0/instanced` / duplicate hidden `lod2` / pointclouds,
  *     static baked shadows, and zero per-frame GC allocations inside the stereo XR loop.
  *  4. Complete dual-controller VR locomotion: Oculus/Meta Touch `axes[2,3]` (+ `[0,1]` fallback)
@@ -81,6 +81,7 @@ export function detectQuestDevice(userAgent = typeof navigator !== "undefined" ?
   const isQuest = isQuest3 || isQuest2 || isQuestPro || isOculusBrowser || isGenericQuest;
   const isMobileXr = isQuest || (/Android/i.test(ua) && /\bVR\b|\bXR\b|Pico|Vive\s*Focus/i.test(ua));
 
+  const handheld=!isMobileXr && /Android|iPhone|iPad|iPod/i.test(ua);
   const tier = isQuest2
     ? "quest2"
     : isQuest3
@@ -89,7 +90,7 @@ export function detectQuestDevice(userAgent = typeof navigator !== "undefined" ?
     ? "quest_pro"
     : isMobileXr
     ? "mobile_xr"
-    : "desktop";
+    : handheld ? "handheld" : "desktop";
 
   return Object.freeze({
     tier,
@@ -98,14 +99,16 @@ export function detectQuestDevice(userAgent = typeof navigator !== "undefined" ?
     isQuest3,
     isQuestPro,
     isOculusBrowser,
+    handheld,
     isQuestOrMobileXr: isMobileXr,
-    framebufferScale: isQuest2 ? 0.72 : isQuest3 || isQuestPro ? 0.82 : isMobileXr ? 0.76 : 0.86,
+    leanStereo: isQuest && !isQuest3 && !isQuestPro,
+    framebufferScale: isQuest && !isQuest3 && !isQuestPro ? 0.60 : isQuest3 || isQuestPro ? 0.82 : isMobileXr ? 0.76 : 0.86,
     foveation: 1.0,
     vegDensity: isQuest2 ? 0.24 : isQuest3 || isQuestPro ? 0.34 : isMobileXr ? 0.28 : 0.45,
     shadowMapSize: isQuest2 ? 512 : 1024,
     maxAnisotropy: isQuest2 ? 2 : 4,
-    workerCount: isMobileXr ? 1 : 2,
-    defaultQuality: isQuest2 ? "low" : isMobileXr ? "low" : "high",
+    workerCount: isMobileXr || handheld ? 1 : 2,
+    defaultQuality: isQuest2 ? "low" : isMobileXr || handheld ? "low" : "high",
   });
 }
 
@@ -114,7 +117,7 @@ export function detectQuestDevice(userAgent = typeof navigator !== "undefined" ?
  * retaining wall `(11.4, 8.9) -> (14.0, 5.5) -> (18.0, 4.1) -> (18.0, -4.45)` so VR
  * walkers and teleportation can never step off the 12 m hillside bastion into mid-air.
  */
-import {originalX,originalZ} from "./terrace.js?v=24a";
+import {originalX,originalZ} from "./terrace.js?v=28a";
 export function isInsideTerraceBoundary(x, z) {
   const worldX=x;
   x=originalX(x,z);
@@ -508,6 +511,7 @@ export class WebXrQuestController {
     if (Number.isFinite(yaw)) this.engine.yaw = yaw;
 
     if (this.active) {
+      this._anchorPending=true;
       this.cameraRig.position.set(x, safeY + this.rigFloorOffsetY, z);
       if (Number.isFinite(yaw)) {
         this.cameraRig.rotation.set(0, yaw, 0);
@@ -717,7 +721,42 @@ export class WebXrQuestController {
    * Called automatically on WebXR `sessionend` (or directly in unit tests).
    * Cleanly restores desktop camera, OrbitControls, and non-Quest rendering settings.
    */
+  // Read a tracked pose only on entry, reference reset or an explicit viewpoint
+  // change. Never apply successive head deltas to the world or camera rig.
+  alignTrackedOrigin(frame) {
+    if(!this.active || !frame)return;
+    const space=this.renderer.xr.getReferenceSpace?.();
+    if(!space)return;
+    if(space!==this._trackedSpace){
+      this._trackedSpace?.removeEventListener?.("reset",this._originReset);
+      this._trackedSpace=space;
+      this._originReset=()=>{this._anchorPending=true;};
+      space.addEventListener?.("reset",this._originReset);
+      this._anchorPending=true;
+    }
+    if(!this._anchorPending)return;
+    const pose=frame.getViewerPose(space)?.transform;
+    if(!pose)return;
+    const {x,y,z}=pose.position;
+    if(![x,y,z].every(Number.isFinite))return;
+    const rig=this.cameraRig,player=this.engine.playerPos;
+    const validFloor=this.referenceSpaceType!=="local" && y>.45 && y<2.65;
+    this.rigFloorOffsetY=validFloor?0:FALLBACK_LOCAL_EYE_HEIGHT-y;
+    const q=pose.orientation;
+    if(q){
+      const forward=new THREE.Vector3(0,0,-1).applyQuaternion(q);
+      if(Math.hypot(forward.x,forward.z)>.01)
+        rig.rotation.y=this.engine.yaw-Math.atan2(-forward.x,-forward.z);
+    }
+    const offset=new THREE.Vector3(x,0,z).applyQuaternion(rig.quaternion);
+    rig.position.set(player.x-offset.x,player.y+this.rigFloorOffsetY,player.z-offset.z);
+    rig.updateMatrixWorld(true);
+    this._anchorPending=false;
+  }
+
   onSessionEnd() {
+    this._trackedSpace?.removeEventListener?.("reset",this._originReset);
+    this._trackedSpace=null;this._anchorPending=false;
     if(this._passthrough){this._passthrough=false;this.engine.setInteractionMode("orbit");return;}
     const eng = this.engine;
     this.active = false;

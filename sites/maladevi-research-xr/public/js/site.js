@@ -1,6 +1,7 @@
-import {gradeExit} from "./arrival.js?v=27a";
+import {restoreCourt} from "./restored-court.js?v=28c";
+import {gradeExit} from "./arrival.js?v=28a";
 import * as THREE from "three";
-import {originalZ} from "./terrace.js?v=24a";
+import {originalZ,terraceEdge} from "./terrace.js?v=28a";
 const N=385,base="/assets/timeline-v2/environment/";
 export async function shadeRocks(engine){
   const ids=["cliff-strata-north","cliff-strata-west-rock33","slope-outcrops-scree"];
@@ -113,7 +114,7 @@ function retainingArc(engine,ground){
   }
   // DJI_0004 at 4.0 and 13.8s. Bonded courses follow the south parapet,
   // turn through the recessed corner and spread at the foot of the wall.
-  const path=[[-6.3,14.15],[10,14.15],[11.95,12.54],[14.52,6.32],[21.56,4.62],[21.56,-1.9]];
+  const path=terraceEdge;
   const tones=[0x806b61,0x715a54,0x867569,0x6d625d,0x90776a,0x785f59,0x816e65];
   const place=(x,y,z,length,height,width,angle,tone)=>{
     o.position.set(x,y,z);
@@ -449,6 +450,7 @@ export function rebuildSite(engine,bytes){
   apronStones(west,ground);
   if(west && typeof window!=="undefined")westColour(west,engine).catch(console.warn);
   retainingArc(engine,ground);
+  restoreCourt(engine,ground);
   bedding(get("cliff-strata-north"),ground);
   escarpment(get("cliff-strata-north"),ground);
   // Sink exposed freestanding cliff stacks into the recovered continuous bank.

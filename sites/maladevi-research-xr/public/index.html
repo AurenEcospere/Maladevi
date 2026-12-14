@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maladevi Temple, Gyaraspur · Continuous 3D Historical Evolution &amp; Digital Museum</title>
+  <title>Preview · Maladevi Temple, Gyaraspur · Continuous 3D Historical Evolution &amp; Digital Museum</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238d492d'/%3E%3Cpath d='M16 5l6 9h-2l3 7h-2l2 5H9l2-5H9l3-7h-2z' fill='%23f6efe4'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css?v=v27b" />
+  <link rel="stylesheet" href="/styles.css?v=v30d" />
   <script type="importmap">
     {
       "imports": {
@@ -863,7 +863,7 @@
   <div id="modal-xr" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <h2>VR, AR &amp; Mixed Reality</h2>
+        <h2>VR, AR &amp; Mixed Reality <small class="preview-note">Preview</small></h2>
         <button class="icon-btn" type="button" data-close="modal-xr">×</button>
       </div>
       <div class="modal-body">
@@ -880,10 +880,11 @@
             </div>
           </div>
           <div class="info-box">
-            <div class="section-label" id="xr-ar-pill">2. Geospatial AR</div>
-            <p class="muted-p" style="margin:6px 0 10px">Live GPS bearing to Gyaraspur (23.6588°N, 78.1137°E) with camera overlay.</p>
-            <button class="primary-btn" type="button" data-launch-xr="ar">Enter AR</button>
-          </div>
+            <div class="section-label" id="xr-ar-pill">2. Temple in your space</div>
+            <p class="muted-p" id="ar-help" aria-live="polite"></p>
+            <div class="ar-choices" id="ar-choices"></div>
+            <p class="muted-p" id="ar-note"></p>
+        </div>
         </div>
         <div class="info-box inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
           <div>
@@ -1118,6 +1119,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/app.js?v=v27b"></script>
+  <script type="module" src="/js/app.js?v=v30d"></script>
 </body>
 </html>

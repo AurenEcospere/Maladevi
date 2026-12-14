@@ -1,4 +1,4 @@
-import {originalX,originalZ} from "./terrace.js?v=24a";
+import {originalX,originalZ,nearRestoredEdge} from "./terrace.js?v=28a";
 import spans from "./clearance-data.js?v=19e";
 // 5 cm XZ cells, 20 cm clearance. The cliff and court outline follows the
 // visible paving break in DJI_0140/0151. Endpoints remain approximate.
@@ -27,6 +27,10 @@ export function blocksBody(engine,x,z){
   for(const key in spans){
     const obj=engine._v2ArchComponents.get(key)?.mesh || engine._v2EnvItems.get(key)?.object;
     if(!obj?.visible)continue;
+    if(key==="arch-courtyard-paving-original" && obj.geometry?.userData?.restoredCourt){
+      if(nearRestoredEdge(x,z))return true;
+      continue;
+    }
     // Bridge the walkable risers with the continuous stair profile.
     if(key==="arch-foundation-plinth" && Math.abs(z)<.56 && x>7.35)continue;
     if(key==="rest-1936-rescued-sculptures" && x>7.54 && x<9.61 && Math.abs(z)<.74)continue;

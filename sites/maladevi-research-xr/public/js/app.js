@@ -1,3 +1,4 @@
+import {showTempleAR} from "./temple-ar.js?v=29";
 /**
  * Maladevi Temple, Gyaraspur · Digital Museum & Continuous Historical Evolution Controller (v14)
  *
@@ -11,7 +12,7 @@
  * - Opt-In Era Environmental Soundscape & Bilingual (EN / HI) Narration (zero forced autoplay)
  */
 import { SpatialAudioAndTtsEngine, computeGeospatialOffset, MALADEVI_GEO } from "./audio_xr.js?v=v18d";
-import { MaladeviSceneEngine } from "./scene3d.js?v=v27b";
+import { MaladeviSceneEngine } from "./scene3d.js?v=v30d";
 import { GpuComputeAccelerator } from "./gpu_compute.js?v=v16";
 
 const $ = (id) => document.getElementById(id);
@@ -227,6 +228,12 @@ function openModal(id) {
   setToolsDrawerOpen(false);
   if (id === "consent-modal") return showPrivacy();
   if (!state.consentDecided) return;
+  if(id==="modal-xr")showTempleAR(state,pauseTimeline,era=>{
+    closeAllModals();
+    pauseTimeline();
+    if(state.compareEnabled)setComparisonEnabled(false);
+    setTimelineT(era==="complete"?.475:1,{animate:false,source:"jump"});
+  });
   if (id === "modal-xai") {
     queueTelemetry("why_this",1,{poiId:state.explainedPoiId});
     if (!state.xaiBundle) refreshRecommendations();
@@ -1665,6 +1672,7 @@ function setLayerVisibility(patch = {}) {
 function setGraphicsQuality(preset, { persist = true } = {}) {
   const next = String(preset).toLowerCase()==="low"?"low":"medium";
   state.graphicsQuality = next;
+  if(engine)engine.lotusMedium=next==="medium";
   document.querySelectorAll("#quality-preset-group button").forEach((b) => {
     b.classList.toggle("active", b.dataset.quality === next);
   });
@@ -2747,6 +2755,13 @@ async function init() {
       if (!info?.presenting) {
         if(engine._xrDate)engine._xrDate.visible=false;
         engine._lastVrMark=null;
+          const timing=engine.getXrState().sessionTiming;
+          if(timing && new URLSearchParams(location.search).get("timing")==="1"){
+            const note=document.createElement("button");
+            note.style.cssText="position:fixed;z-index:99999;top:12px;left:50%;transform:translateX(-50%);background:#221c17;color:#fff;padding:12px;border-radius:12px";
+            note.textContent=timing.callbackFPS+" XR callbacks/s · "+timing.seconds+" s · "+timing.overBudget+"/"+timing.intervals+" over 16.67 ms · longest "+timing.worstMs+" ms · ×";
+            note.onclick=()=>note.remove();document.body.append(note);setTimeout(()=>note.remove(),30000);
+          }
         setModeButtonsActive("ctrl-orbit");
         if (pill) pill.hidden = true;
         return;
@@ -2854,6 +2869,7 @@ async function init() {
     // v14 Quality & Comparison callbacks
     onQualityChange: (renderKey) => {
       const preset=renderKey==="low"?"low":"medium";
+      if(engine)engine.lotusMedium=preset==="medium";
       if (preset && preset !== state.graphicsQuality) {
         state.graphicsQuality = preset;
         document.querySelectorAll("#quality-preset-group button").forEach((b) => {
@@ -2978,7 +2994,7 @@ async function init() {
     state.lang = savedPrefs.lang;
   }
   const isQuestUa = Boolean(engine.questProfile?.isQuestOrMobileXr);
-  const defaultQuality = isQuestUa ? engine.questProfile.defaultQuality : "medium";
+  const defaultQuality = engine.limitedGpu ? engine.questProfile.defaultQuality : "medium";
   const initQuality = qp.get("quality") || (isQuestUa ? defaultQuality : savedPrefs.graphicsQuality) || defaultQuality;
   setGraphicsQuality(initQuality, { persist: false });
 
@@ -3038,6 +3054,12 @@ async function init() {
     if ($("chk-ultra-pillars")) $("chk-ultra-pillars").checked = savedPrefs.ultraPillarDetail;
   }
 
+  if(qp.get("arFallback")==="1"){
+    const message=$("xr-active-pill");
+    message.hidden=false;
+    message.textContent=state.lang==="hi"?"AR उपलब्ध नहीं है। 3D दृश्य खुला है।":"AR unavailable on this device. Continue in 3D.";
+    setTimeout(()=>{if(message.textContent.startsWith("AR "))message.hidden=true;},6500);
+  }
   const initView = qp.get("view");
   if (initView) activateTargetView(initView, { persist: false });
   const initSection = qp.get("section");
@@ -4033,18 +4055,6 @@ document.querySelectorAll("[data-launch-xr]").forEach((btn) => {
       pill.textContent = res.nativeXr
         ? "VR Active · Left Stick: Walk · Right Stick: ±30° Turn / Arc Teleport · Trigger: Teleport · A: View · B/X: Reset"
         : "1. VR Sanctuary Mode · Drag to Look · WASD Smooth Walk · Shift+Click Floor Teleport · Q/E 30° Turn";
-    } else if (mode === "ar") {
-      pill.textContent = `2. Geospatial AR Mode · Bearing to Gyaraspur (${MALADEVI_GEO.lat.toFixed(4)}°N, ${MALADEVI_GEO.lon.toFixed(4)}°E)…`;
-      navigator.geolocation?.getCurrentPosition(
-        (pos) => {
-          const off = computeGeospatialOffset(pos.coords.latitude, pos.coords.longitude);
-          pill.textContent = `2. Geospatial AR · ${off.distanceKm} km to Maladevi Temple (Bearing ${off.bearingDeg}°)`;
-        },
-        () => {
-          pill.textContent = `2. Geospatial AR Anchor (${MALADEVI_GEO.lat.toFixed(4)}°N, ${MALADEVI_GEO.lon.toFixed(4)}°E)`;
-        },
-        { timeout: 3000 }
-      );
     } else if (mode === "mr") {
       pill.innerHTML = `3. Mixed Reality 1:14 Tabletop Model · <button id="inline-pinch-why" style="background:var(--accent);color:#fff;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;margin-left:6px">Pinch: Why This?</button>`;
       $("inline-pinch-why").onclick = () => openModal("modal-xai");

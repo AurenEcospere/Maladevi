@@ -7,7 +7,7 @@ const route=new T.CatmullRomCurve3([
  [30,10.8,-24],[29.8,11.6,-27],[28,12.7,-31],[25,14,-36],
  [21,15.5,-41],[15,17,-46]
 ].map(p=>new V(...p)));
-const track=route.getSpacedPoints(52);
+export const track=route.getSpacedPoints(52);
 export function gradeExit(points){
  for(let i=0;i<points.length;i+=3){
   const x=points[i],z=points[i+2];
@@ -118,7 +118,7 @@ export function fitFlight(engine){
    center.y=h;
    path.push(center);
  }
- pos.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();g.userData.flight=true;
+ pos.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();g.userData.flight=true;g.userData.centres=path;
  if(!rail)return;
  function beam(a,b,w){
    const dir=b.clone().sub(a);

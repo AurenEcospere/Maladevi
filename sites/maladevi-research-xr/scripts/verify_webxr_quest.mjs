@@ -8,7 +8,7 @@
  *  3. Meta Quest 2 & Quest 3 detection, memory/OOM gating (detail-v11e & lod0 disposal), foveation & scale factor
  *  4. Dual-controller Oculus Touch axes[2,3] smooth VR walk (courtyard -> stairs -> hall), wall/cliff/SE-chamfer
  *     collision guards, ±30° head-centered snap turn latch, and 28-segment parabolic arc teleportation
- *  5. Static source & cache-bust (?v=v27b, mesh_worker.js?v=v11e) regression guards
+ *  5. Static source & cache-bust (?v=v30d, mesh_worker.js?v=v11e) regression guards
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -362,7 +362,7 @@ runCheck("3. Meta Quest 2/3 profiles, foveation, framebuffer scale factor & GPU 
 
   assert.strictEqual(q2.isQuest2, true);
   assert.strictEqual(q2.isQuestOrMobileXr, true);
-  assert.strictEqual(q2.framebufferScale, 0.72);
+  assert.strictEqual(q2.framebufferScale, 0.60);
   assert.strictEqual(q2.foveation, 1.0);
   assert.strictEqual(q2.workerCount, 1);
 
@@ -373,13 +373,19 @@ runCheck("3. Meta Quest 2/3 profiles, foveation, framebuffer scale factor & GPU 
   assert.strictEqual(q3.workerCount, 1);
 
   assert.strictEqual(desk.isQuestOrMobileXr, false);
+  for(const ua of ["Android 13 Mobile Chrome","iPhone Safari"]){
+    const phone=detectQuestDevice(ua);
+    assert.ok(phone.handheld && !phone.isQuestOrMobileXr);
+    assert.equal(phone.workerCount,1);
+    assert.equal(phone.defaultQuality,"low");
+  }
   assert.strictEqual(desk.workerCount, 2);
   assert.strictEqual(desk.defaultQuality, "high");
 
   // Verify configureBeforeSession & sessionstart apply foveation=1.0, framebufferScale, pixelRatio=1 & budget hook
   const hQ2 = createMockHarness("Mozilla/5.0 (Linux; Android 10; Quest 2) OculusBrowser/33.0");
   hQ2.ctrl.configureBeforeSession(hQ2.renderer.xr, { referenceSpaceType: "local-floor" });
-  assert.strictEqual(hQ2.xrCalls.framebufferScaleFactor, 0.72);
+  assert.strictEqual(hQ2.xrCalls.framebufferScaleFactor, 0.60);
   assert.strictEqual(hQ2.xrCalls.foveation, 1.0);
   hQ2.renderer.xr._setSession({ inputSources: [] });
   assert.strictEqual(hQ2.xrCalls.pixelRatio, 1);
@@ -416,7 +422,7 @@ runCheck("3. Meta Quest 2/3 profiles, foveation, framebuffer scale factor & GPU 
   assert.strictEqual(stat.geometries, 4);
   assert.strictEqual(stat.materials, 2);
 
-  return `Q2(scale=0.72,fov=1.0,w=1), Q3(scale=0.82,fov=1.0,w=1), Desktop(w=2,high); dispose freed 4 geos & 2 unshared mats`;
+  return `Q2(scale=0.60,fov=1.0,w=1), Q3(scale=0.82,fov=1.0,w=1), Desktop(w=2,high); dispose freed 4 geos & 2 unshared mats`;
 });
 
 // 4. Bug #4: Oculus Touch axes[2,3] VR Walk (courtyard -> stairs -> hall), Collision, Snap Turn & Arc Teleport
@@ -537,7 +543,27 @@ runCheck("4. Oculus Touch axes[2,3] walk (courtyard->stairs->hall), wall/cliff c
 });
 
 // 5. Source & Cache-Bust Consistency Regression Guards
-runCheck("5. Source-level XR guards & ?v=v27b cache-bust consistency (mesh_worker v11e preserved)", () => {
+runCheck("Tracked origin stays anchored across head translation and five restarts",()=>{
+ const h=createMockHarness("OculusBrowser Quest 2");
+ for(let i=0;i<5;i++){
+  h.ctrl.configureBeforeSession(h.renderer.xr,{referenceSpaceType:"local-floor"});
+  h.renderer.xr._setSession({inputSources:[]});
+  const space={};h.renderer.xr.getReferenceSpace=()=>space;
+  const pos=new THREE.Vector3(.55,i%2?0:1.68,-.82);
+  const frame={getViewerPose:()=>({transform:{position:pos,orientation:new THREE.Quaternion()}})};
+  h.ctrl.alignTrackedOrigin(frame);
+  const rig=h.ctrl.cameraRig;
+  rig.updateMatrixWorld(true);
+  const head=rig.localToWorld(pos.clone());
+  assert.ok(Math.abs(head.x-h.engine.playerPos.x)<.001 && Math.abs(head.z-h.engine.playerPos.z)<.001);
+  assert.ok(head.y-h.engine.playerPos.y>1.5);
+  const origin=rig.position.clone();pos.x+=.4;h.ctrl.alignTrackedOrigin(frame);
+  assert.ok(origin.equals(rig.position));
+  h.renderer.xr._setSession(null);
+ }
+ return "5 cycles";
+});
+runCheck("5. Source-level XR guards & ?v=v30d cache-bust consistency (mesh_worker v11e preserved)", () => {
   const scene3d = fs.readFileSync(path.join(PUBLIC_DIR, "js", "scene3d.js"), "utf8");
   const appJs = fs.readFileSync(path.join(PUBLIC_DIR, "js", "app.js"), "utf8");
   const audioJs = fs.readFileSync(path.join(PUBLIC_DIR, "js", "audio_xr.js"), "utf8");
@@ -554,7 +580,8 @@ runCheck("5. Source-level XR guards & ?v=v27b cache-bust consistency (mesh_worke
     assert.strictEqual((src.match(/\?v=v14/g) || []).length, 0, `${name} still has stale ?v=v14 tag`);
   }
   assert.ok(scene3d.includes('/js/mesh_worker.js?v=v11e'), "mesh_worker.js?v=v11e must be preserved");
-  assert.ok(indexHtml.includes("app.js?v=v27b") && appJs.includes("scene3d.js?v=v27b"));
+  assert.ok(scene3d.includes("this.jaliSunSpot.castShadow = !this.questProfile.leanStereo;"), "Quest 2 must reuse the pre-XR light configuration");
+  assert.ok(indexHtml.includes("app.js?v=v30d") && appJs.includes("scene3d.js?v=v30d"));
   assert.ok(scene3d.includes('const ASSET_VER = "v17"'), "ASSET_VER must be v17");
   assert.ok(scene3d.includes("disposeDesktopDetailForXr"), "Missing XR disposal hook");
   assert.ok(scene3d.includes("webglcontextlost"), "Missing webglcontextlost handler");
@@ -563,9 +590,42 @@ runCheck("5. Source-level XR guards & ?v=v27b cache-bust consistency (mesh_worke
   assert.ok(indexHtml.includes('id="btn-vr-reset-pos"') && indexHtml.includes('id="btn-vr-cycle-view"'), "Missing VR reset/cycle buttons in Modal 5");
   assert.ok(appJs.includes("onXrSessionChange") && appJs.includes("resetVrPosition"), "Missing app.js XR hooks");
 
-  return "All ?v=v27b tags consistent, mesh_worker.js?v=v11e preserved, all XR safety guards present";
+  return "All ?v=v30d tags consistent, mesh_worker.js?v=v11e preserved, all XR safety guards present";
 });
 
+const {renderOrbit}=await import(pathToFileURL(path.join(PUBLIC_DIR,'js','orbit_lod.js')).href);
+runCheck("Quest 2 stereo load and restoration on failed submission",()=>{
+  const high=new THREE.BoxGeometry(),low=new THREE.PlaneGeometry();
+  high.computeBoundingSphere();
+  const source=new THREE.MeshStandardMaterial();
+  const make=()=>{const m=new THREE.Mesh(high,source);m.userData.orbitLod={high,low};return m;};
+  const temple=make(),hill=make(),cover=make();
+  cover.userData.cover=true;cover.count=100;
+  const engine={questProfile:detectQuestDevice("OculusBrowser Quest 2"),playerPos:new THREE.Vector3(),_xrCostly:true,
+    renderer:{xr:{isPresenting:true},shadowMap:{enabled:true},render(){
+      assert.equal(temple.geometry,low);assert.equal(hill.geometry,low);assert.equal(cover.count,0);
+      assert.ok(temple.material.isMeshLambertMaterial);assert.equal(this.shadowMap.enabled,false);
+      throw Error("intentional loss");
+    }},_v2ArchComponents:new Map([["wall",{mesh:temple}]]),
+    _v2EnvItems:new Map([["hill-a",{meshes:[hill],instancedGroups:[{imesh:cover}]}]])};
+  assert.throws(()=>renderOrbit(engine),/intentional loss/);
+  assert.equal(temple.geometry,high);assert.equal(hill.geometry,high);assert.equal(temple.material,source);
+  assert.equal(cover.count,100);assert.equal(engine.renderer.shadowMap.enabled,true);
+  assert.ok(detectQuestDevice("OculusBrowser").leanStereo);
+  assert.equal(detectQuestDevice("Quest 3").leanStereo,false);
+  engine._xrCostly=false;
+  engine.renderer.render=()=>assert.equal(temple.geometry,high);
+  renderOrbit(engine);
+  engine.renderer.xr.isPresenting=false;
+  engine.camera={position:new THREE.Vector3()};
+  engine._inMotion=true;
+  engine.renderer.render=()=>assert.equal(temple.geometry,low);
+  renderOrbit(engine);
+  engine._inMotion=false;
+  engine.renderer.render=()=>assert.ok(temple.material.isMeshLambertMaterial);
+  renderOrbit(engine);
+  return "reduced hills, cover, lighting and near geometry; restored after throw";
+});
 const failed = results.filter((r) => !r.ok);
 console.log(`\nQuest WebXR QA Summary: ${results.length - failed.length}/${results.length} checks passed.`);
 if (failed.length > 0) process.exit(1);

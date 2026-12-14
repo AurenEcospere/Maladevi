@@ -1,12 +1,24 @@
-import {modernCourt,fitFlight} from "./arrival.js?v=27a";
+const collisionPillars = [
+      // Porch P1-P4 (r = 0.46m)
+      [8.58, 1.31, 0.46], [8.58, -1.47, 0.46], [10.57, 1.31, 0.46], [10.57, -1.47, 0.46],
+      // Hall H1-H8 (r = 0.54m)
+      [6.77, 1.60, 0.54], [6.77, -1.72, 0.54], [5.22, 1.60, 0.54], [5.22, -1.67, 0.54],
+      [1.83, 1.67, 0.54], [1.83, -1.67, 0.54], [0.56, 1.67, 0.54], [0.56, -1.67, 0.54],
+      // Sanctum S1-S3 (r = 0.42m)
+      [-6.03, 1.13, 0.42], [-4.18, 1.13, 0.42], [-4.18, -0.93, 0.42],
+    ];
+
+import {renderTemple} from "./lotus.js?v=30d";
+import {attachReliefs} from "./reliefs.js";
+import {modernCourt,fitFlight} from "./arrival.js?v=28a";
 import {recess,loadFalls,createFalls} from "./falls.js?v=25c";
 import {crown,shapeWest} from "./rear.js?v=22";
-import {loadOrbit,prepareOrbit,renderOrbit} from "./orbit_lod.js?v=27b";
+import {loadOrbit,prepareOrbit} from "./orbit_lod.js?v=30d";
 import {fitEntry,entryHeight} from "./entry.js?v=23b";
-import { widenCourt } from "./terrace.js?v=24a";
-import { shadeRocks,fetchField,rebuildSite } from "./site.js?v=v27b";
-import { blocksBody, indexSolids, sweep, safeSpot } from "./clearance.js?v=26a";
-import { addSurveyCover,hallStudy } from "./survey.js?v=v23b";
+import { widenCourt } from "./terrace.js?v=28a";
+import { shadeRocks,fetchField,rebuildSite } from "./site.js?v=v30d";
+import { blocksBody, indexSolids, sweep, safeSpot } from "./clearance.js?v=28a";
+import { addSurveyCover,hallStudy } from "./survey.js?v=v30d";
 import { fitRidge } from "./ridge.js?v=v17c";
 /**
  * Maladevi v57 Zero-Degradation, Zero-Lag Progressive 3D & WebXR Engine (Three.js r180)
@@ -42,8 +54,8 @@ import {
   createTimberMaterial,
   createCourseClippedStandardMaterial,
   createAtmosphericSkyDome,
-} from "./environment_shaders.js?v=v27b";
-import { ContinuousTimelineEngine, deterministicHash01, smoothstep } from "./timeline_engine.js?v=v27b";
+} from "./environment_shaders.js?v=v30d";
+import { ContinuousTimelineEngine, deterministicHash01, smoothstep } from "./timeline_engine.js?v=v30d";
 import { CinematicDirector } from "./cinematic_director.js?v=v16";
 import {
   detectQuestDevice,
@@ -51,7 +63,7 @@ import {
   disposeObject3DSubtree,
   WebXrQuestController,
   DEFAULT_VR_SPAWN,
-} from "./webxr_quest_controller.js?v=v27b";
+} from "./webxr_quest_controller.js?v=v30d";
 
 const ASSET_VER = "v17";
 const QUAD4_UV_PATTERN = [0, 0, 1, 0, 1, 1, 0, 1];
@@ -368,10 +380,11 @@ export class MaladeviSceneEngine {
     this.canvas = canvas;
     this.cb = callbacks;
     this.questProfile = detectQuestDevice(typeof navigator !== "undefined" ? navigator.userAgent : "");
+    this.limitedGpu=this.questProfile.isQuestOrMobileXr || this.questProfile.handheld;
     this.workerPool = new MeshWorkerPool(this.questProfile.workerCount);
     this.xrController = new WebXrQuestController(this, this.questProfile);
     this.cameraRig = this.xrController.cameraRig;
-    this._xrSuspendDetailStreaming = Boolean(this.questProfile.isQuestOrMobileXr);
+    this._xrSuspendDetailStreaming = Boolean(this.limitedGpu);
 
     this.renderer = null;
     this.scene = null;
@@ -489,8 +502,8 @@ export class MaladeviSceneEngine {
     this.sectionZ = 25.0;
     this.caliperActive = false;
     this.caliperPoints = [];
-    this.autoProximityLod0 = !this.questProfile.isQuestOrMobileXr;
-    this.ultraPillarDetail = !this.questProfile.isQuestOrMobileXr;
+    this.autoProximityLod0 = !this.limitedGpu;
+    this.ultraPillarDetail = !this.limitedGpu;
     this.forcePinAllInstances = false;
 
     // Environment & Epoch state
@@ -577,7 +590,7 @@ export class MaladeviSceneEngine {
       if (!this._inMotion && this.renderer && !this.renderer.xr.isPresenting) {
         this._inMotion = true;
         const cap = this.qualityPreset?.motionDprCap || 1.35;
-        const fastDpr = Math.min(window.devicePixelRatio || 1, cap,this._motionBudget||1);
+        const fastDpr = Math.min(window.devicePixelRatio || 1, cap,this.questProfile.leanStereo?.75:this._motionBudget||1);
         if (this.renderer.getPixelRatio() !== fastDpr) {
           this.renderer.setPixelRatio(fastDpr);
         }
@@ -588,7 +601,7 @@ export class MaladeviSceneEngine {
   async init() {
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
-      antialias: !this.questProfile.isQuestOrMobileXr && this.qualityPreset.key==="ultra",
+      antialias: !this.limitedGpu && this.qualityPreset.key==="ultra",
       alpha: true,
       powerPreference: "high-performance",
       stencil: false,
@@ -609,7 +622,7 @@ export class MaladeviSceneEngine {
       },
       false
     );
-    const initDpr = this.questProfile.isQuestOrMobileXr
+    const initDpr = this.questProfile.leanStereo ? .75 : this.limitedGpu
       ? 1.0
       : Math.min(
           Math.max(window.devicePixelRatio || 1, Math.min(1.25, this.qualityPreset.dprCap)),
@@ -622,7 +635,7 @@ export class MaladeviSceneEngine {
     this.renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.98;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = this.questProfile.isQuestOrMobileXr
+    this.renderer.shadowMap.type = this.limitedGpu
       ? THREE.PCFShadowMap
       : THREE.PCFSoftShadowMap;
     // CRITICAL OPTIMIZATION: Do NOT re-render 2.4M shadow triangles 60x/sec when sun is stationary!
@@ -769,7 +782,7 @@ export class MaladeviSceneEngine {
     }
 
     this.updateClockAndSky();
-    this.renderer.setAnimationLoop((now) => this._renderFrame(now));
+    this.renderer.setAnimationLoop((now,frame) => this._renderFrame(now,frame));
 
     if (hasV2Timeline) {
       // Await v2 continuous architecture & environment readiness BEFORE dismissing the loading overlay
@@ -780,7 +793,7 @@ export class MaladeviSceneEngine {
       this.lod2Group.visible = true;
       this._applyContinuousStateForRender(this.timeline.t);
       this.updateClockAndSky({ markShadow: true });
-      if (!this.questProfile.isQuestOrMobileXr) {
+      if (!this.limitedGpu) {
         this._kickoffProgressiveDetail(hyperPackManifest);
         const replaced=this._v2ArchComponents.size && this._v2ArchManifest?.baseSceneControl?.hideBaseLod2Temple
           && this._v2EnvItems.has("cliff-strata-west-rock33") && this._v2ReplacesBaseTerrain;
@@ -794,7 +807,7 @@ export class MaladeviSceneEngine {
       }
     } else {
       await this._streamLod2BaseBatches();
-      if (!this.questProfile.isQuestOrMobileXr) {
+      if (!this.limitedGpu) {
         this._kickoffProgressiveDetail(hyperPackManifest);
       }
       this._applyContinuousStateForRender(this.timeline.t);
@@ -939,7 +952,9 @@ export class MaladeviSceneEngine {
     this.jaliSunSpot = new THREE.SpotLight(0xffe6b8, 0.0, 24, Math.PI * 0.25, 0.14, 1.25);
     this.jaliSunSpot.position.set(1.22, 4.92, 6.20);
     this.jaliSunSpot.target.position.set(1.88, 1.28, -1.75);
-    this.jaliSunSpot.castShadow = true;
+    // The lean pass disables shadow maps already. Keep the shadow light
+    // count stable so entering XR reuses the compiled temple programs.
+    this.jaliSunSpot.castShadow = !this.questProfile.leanStereo;
     this.jaliSunSpot.shadow.mapSize.set(1024, 1024);
     this.jaliSunSpot.shadow.camera.near = 1.0;
     this.jaliSunSpot.shadow.camera.far = 17.5;
@@ -1091,7 +1106,7 @@ export class MaladeviSceneEngine {
   }
 
   _setupMaterials() {
-    const anisoCap = this.questProfile.isQuestOrMobileXr ? this.questProfile.maxAnisotropy : 8;
+    const anisoCap = this.limitedGpu ? this.questProfile.maxAnisotropy : 8;
     const maxAniso = Math.min(anisoCap, this.renderer.capabilities.getMaxAnisotropy?.() || 4);
     const loader = new THREE.TextureLoader();
     this._texLoader = loader;
@@ -1763,6 +1778,9 @@ export class MaladeviSceneEngine {
   }
 
   _enterXrPerformanceBudget(profile = this.questProfile) {
+    this._xrLast=0;
+    this._relaxAfter=0;this._walkUntil=0;this._xrAvg=0;this._xrSample=null;
+    this._xrCostly=false;
     this._xrSuspendDetailStreaming = true;
     this.autoProximityLod0 = false;
     this.userInstancedLod0Enabled = false;
@@ -1817,19 +1835,19 @@ export class MaladeviSceneEngine {
   }
 
   _exitXrPerformanceBudget(savedSnap) {
-    if (this.questProfile.isQuestOrMobileXr) {
+    if (this.limitedGpu) {
       // Keep Quest browser tab memory-protected even after exiting immersive-vr
       this._xrSuspendDetailStreaming = true;
       this.autoProximityLod0 = false;
       this.userInstancedLod0Enabled = false;
-      this.setQualityPreset(this.questProfile.defaultQuality);
+      this.setQualityPreset(savedSnap?.qualityKey || this.questProfile.defaultQuality);
       return;
     }
     // Desktop restoration: restore full detail streaming & saved desktop quality cleanly
     this._xrSuspendDetailStreaming = false;
     this.autoProximityLod0 = true;
     this.userInstancedLod0Enabled = true;
-    if (this.jaliSunSpot) this.jaliSunSpot.castShadow = true;
+    if (this.jaliSunSpot) this.jaliSunSpot.castShadow = !this.questProfile.leanStereo;
     if (savedSnap?.qualityKey) {
       this.setQualityPreset(savedSnap.qualityKey);
     }
@@ -1851,10 +1869,19 @@ export class MaladeviSceneEngine {
     return this.xrController.teleportTo(x, z);
   }
 
+  _xrTiming(){
+    const sample=this._xrSample;
+    if(!sample || sample.last-sample.start<1000)return null;
+    const seconds=(sample.last-sample.start)/1000;
+    return {seconds:+seconds.toFixed(1),callbackFPS:+(sample.intervals/seconds).toFixed(1),
+      intervals:sample.intervals,overBudget:sample.late,worstMs:+sample.worst.toFixed(2)};
+  }
+
   getXrState() {
     return {
       ...this.xrController.getState(),
       detailStreamingSuspended: Boolean(this._xrSuspendDetailStreaming),
+        sessionTiming:this._xrTiming(),
       lastDisposedXrStats: this._lastDisposedXrStats || null,
     };
   }
@@ -3948,7 +3975,7 @@ export class MaladeviSceneEngine {
   }
 
   async _initTimelineV2Assets() {
-    const motionMesh=this.questProfile.isQuestOrMobileXr?null:loadOrbit().catch(()=>null);
+    const motionMesh=loadOrbit(this.questProfile.leanStereo).catch(()=>null);
     const field=fetchField().catch(e=>{console.warn("Landscape detail unavailable",e);return null;});
     const archList = Array.isArray(this._v2ArchManifest?.components) ? this._v2ArchManifest.components : [];
     const envM = this._v2EnvManifest;
@@ -4261,11 +4288,11 @@ export class MaladeviSceneEngine {
             im.instanceMatrix.array.set(g.mats);
             im.instanceMatrix.needsUpdate = true;
             im.frustumCulled = false;
-            im.castShadow = this.questProfile.isQuestOrMobileXr
+            im.castShadow = this.limitedGpu
               ? false
               : (item.castShadow ?? (isBark || kind === "geology"));
             im.receiveShadow = item.receiveShadow !== false;
-            if (!this.questProfile.isQuestOrMobileXr && mat?.userData?.customDepthMaterial) {
+            if (!this.limitedGpu && mat?.userData?.customDepthMaterial) {
               im.customDepthMaterial = mat.userData.customDepthMaterial;
             }
             im.matrixAutoUpdate = false;
@@ -4341,7 +4368,7 @@ export class MaladeviSceneEngine {
       ...envVegetation.map((it) => () => loadEnvTask(it, "vegetation")),
     ];
 
-    const concurrency = this.questProfile.isQuestOrMobileXr?4:8;
+    const concurrency = this.limitedGpu?4:8;
     let cursor = 0;
     await Promise.all(
       Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
@@ -4365,6 +4392,7 @@ export class MaladeviSceneEngine {
       this.markDirty({shadow:true});
     }).catch(e=>console.warn("Using basic damage timeline",e));
     fitEntry(this);
+    if(!this.limitedGpu)attachReliefs(this);
     modernCourt(this);
     const fieldData=await field;
     if(fieldData){rebuildSite(this,fieldData);shadeRocks(this).catch(console.warn);}
@@ -4378,7 +4406,7 @@ export class MaladeviSceneEngine {
     if(terrain) addSurveyCover(this,terrain.attributes.position.array).catch(console.warn);
     const hall=this._v2ArchComponents.get("arch-hall-pillars-and-beams")?.mesh;
     if(hall){
-      this.hallStudy=hallStudy();
+      this.hallStudy=hallStudy(this.questProfile.leanStereo);
       hall.add(this.hallStudy);
     }
     if (!this._xrSuspendDetailStreaming && !this.renderer.xr.isPresenting) {
@@ -5115,7 +5143,7 @@ export class MaladeviSceneEngine {
     this.qualityPreset = preset;
 
     if (this.renderer && !this.renderer.xr.isPresenting) {
-      const targetDpr = Math.min(window.devicePixelRatio || 1, preset.dprCap);
+      const targetDpr = Math.min(window.devicePixelRatio || 1, preset.dprCap,this.questProfile.leanStereo?.75:Infinity);
       this.renderer.setPixelRatio(targetDpr);
     }
 
@@ -5667,18 +5695,25 @@ export class MaladeviSceneEngine {
           this.xrController.configureBeforeSession(this.renderer.xr, {
             referenceSpaceType: chosenRefSpace,
             prevMode,
-            preferWalkPos: seedPos,
-            preferYaw: prevYaw,
+            preferWalkPos: new THREE.Vector3(DEFAULT_VR_SPAWN.x,DEFAULT_VR_SPAWN.y,DEFAULT_VR_SPAWN.z),
+            preferYaw: DEFAULT_VR_SPAWN.yaw,
           });
           this.interactionMode = "vr";
           this.orbit.enabled = false;
           await this.renderer.xr.setSession(session);
+          // Choose the lowest supported refresh meeting the requested 60 Hz floor.
+          if(this.questProfile.leanStereo && session.updateTargetFrameRate){
+            const hz=Math.min(...Array.from(session.supportedFrameRates||[]).filter(f=>f>=60));
+            if(Number.isFinite(hz)&&session.frameRate!==hz){
+              try{await session.updateTargetFrameRate(hz);}catch(err){console.warn("XR refresh preference unavailable",err);}
+            }
+          }
           // Ensure onSessionStart ran even if a runtime didn't dispatch synchronously
           if (!this.xrController.active) {
             this.xrController.onSessionStart({
               referenceSpaceType: chosenRefSpace,
-              preferWalkPos: seedPos,
-              preferYaw: prevYaw,
+              preferWalkPos: new THREE.Vector3(DEFAULT_VR_SPAWN.x,DEFAULT_VR_SPAWN.y,DEFAULT_VR_SPAWN.z),
+              preferYaw: DEFAULT_VR_SPAWN.yaw,
             });
           }
           return {
@@ -5713,23 +5748,8 @@ export class MaladeviSceneEngine {
     }
 
     if (mode === "ar") {
-      this.interactionMode = "ar";
-      this.orbit.enabled = true;
-      if (this.metrics.xrSupported.ar && navigator.xr) {
-        try {
-          const session = await navigator.xr.requestSession("immersive-ar", {
-            optionalFeatures: ["local-floor", "hit-test", "dom-overlay", "hand-tracking"],
-            domOverlay: { root: document.body },
-          });
-          this.scene.background = null;
-          await this.renderer.xr.setSession(session);
-          return { mode: "ar", nativeXr: true };
-        } catch {}
-      }
-      await this._startArCameraBackdrop();
-      this.scene.background = null;
-      this.markDirty();
-      return { mode: "ar", nativeXr: false };
+      // Surface placement is handed to the platform viewer by the user gesture.
+      return {mode:this.interactionMode,nativeXr:false};
     }
 
     if (mode === "mr") {
@@ -5834,16 +5854,7 @@ export class MaladeviSceneEngine {
   _isBlockedBySolid(x, z) {
     if(blocksBody(this,x,z))return true;
     // 1. Conservative 2D circular/box collision for all 15 carved columns (P1-P4, H1-H8, S1-S3)
-    const pillars = [
-      // Porch P1-P4 (r = 0.46m)
-      [8.58, 1.31, 0.46], [8.58, -1.47, 0.46], [10.57, 1.31, 0.46], [10.57, -1.47, 0.46],
-      // Hall H1-H8 (r = 0.54m)
-      [6.77, 1.60, 0.54], [6.77, -1.72, 0.54], [5.22, 1.60, 0.54], [5.22, -1.67, 0.54],
-      [1.83, 1.67, 0.54], [1.83, -1.67, 0.54], [0.56, 1.67, 0.54], [0.56, -1.67, 0.54],
-      // Sanctum S1-S3 (r = 0.42m)
-      [-6.03, 1.13, 0.42], [-4.18, 1.13, 0.42], [-4.18, -0.93, 0.42],
-    ];
-    for (const [px, pz, pr] of pillars) {
+    for (const [px, pz, pr] of collisionPillars) {
       if ((x - px) ** 2 + (z - pz) ** 2 < pr * pr) return true;
     }
     // Modern ASI 1934 conservation ashlar pier (actual rest-1934-ashlar-pier-1 x in [0.18, 0.94] + IMG-139)
@@ -6394,12 +6405,23 @@ export class MaladeviSceneEngine {
     };
   }
 
-  _renderFrame(now) {
+  _renderFrame(now,frame) {
     const elapsed=Math.max(0,(now-this._lastTime)/1000 || .016);
     const dt=Math.min(.05,elapsed);
     this._lastTime = now;
     const isXr = Boolean(this.renderer?.xr?.isPresenting);
 
+    if(isXr){
+      const stamp=performance.now();
+      const sample=this._xrSample??={start:stamp,last:stamp,intervals:0,late:0,worst:0};
+      const elapsedMs=stamp-sample.last;
+      if(elapsedMs>0){
+        sample.intervals++;
+        if(elapsedMs>1000/60)sample.late++;
+        sample.worst=Math.max(sample.worst,elapsedMs);
+        sample.last=stamp;
+      }
+    }
     if(!isXr && (this._v2StartupInProgress || globalThis.document?.hidden))return;
     // Advance environmental clock for wind sway & drifting cloud deck
     this._envUniforms.uTime.value += dt;
@@ -6450,7 +6472,7 @@ export class MaladeviSceneEngine {
       const wall=performance.now();
       const delta=this._playClock==null?elapsed:(wall-this._playClock)/1000;
       this._playClock=wall;
-      const snap = this.timeline.advance(document.hidden && !isXr ? 0 : delta);
+      const snap = this.timeline.advance(document.hidden && !isXr ? 0 : Math.max(0,delta));
       if (snap) {
         this._applyContinuousStateForRender(snap.t);
         this._emitTimelineEvents(snap, Boolean(snap.reachedEnd));
@@ -6559,7 +6581,7 @@ export class MaladeviSceneEngine {
     // Gentle live vegetation wind & drifting sky cloud cadence (zero shadow rebake!)
     if (
       !this._dirty &&
-      this.qualityPreset.foliageWind > 0 && !(this._settledHiResRendered && (this.qualityPreset.key==="ultra" || this._motionBudget<.8)) &&
+      !this.questProfile.leanStereo && this.qualityPreset.foliageWind > 0 && !(this._settledHiResRendered && (this.qualityPreset.key==="ultra" || this._motionBudget<.8)) &&
       (this._v2EnvItems.size > 0 || (this.skyDome && this.skyDome.visible)) &&
       now - (this._lastWindTickAt || 0) >= (this._motionBudget<.8?180:66)
     ) {
@@ -6569,7 +6591,12 @@ export class MaladeviSceneEngine {
 
     // 3. Walk / VR Smooth Locomotion (WebXR drives cameraRig via controllers; NEVER writes camera.position!)
     if (isXr) {
+      this.xrController.alignTrackedOrigin(frame);
+      const x0=this.playerPos.x,z0=this.playerPos.z;
       this.xrController.updateXrFrame(dt);
+      // Hold the movement budget through brief pauses and direction changes.
+      if(this.questProfile.leanStereo && Math.abs(x0-this.playerPos.x)+Math.abs(z0-this.playerPos.z)>.0001)
+        this._walkUntil=performance.now()+750;
       if (now - this._xrAudioTickAt > 120) {
         this._xrAudioTickAt = now;
         this.cb.onXrAudioTick?.(this.renderer.xr.getCamera?.() || this.camera);
@@ -6596,8 +6623,20 @@ export class MaladeviSceneEngine {
       this.orbit.update();
     }
 
+    if(isXr){
+      const dt=now-(this._xrLast||now);
+      this._xrLast=now;
+      if(dt>0 && dt<500){
+        this._xrAvg=.92*(this._xrAvg||dt)+.08*dt;
+        if(this._xrAvg>15.5 || dt>1000/60){
+          this._xrCostly=true;
+          this._relaxAfter=now+1000;
+        }
+        if(now>=(this._relaxAfter||0) && this._xrAvg<(this.questProfile.leanStereo?14.2:12))this._xrCostly=false;
+      }
+    }else this._xrLast=0;
     // Adapt only on sustained movement. Leave headset render targets to WebXR.
-    if(!isXr && this._inMotion && !this.questProfile.isQuestOrMobileXr && !globalThis.document?.hidden){
+    if(!isXr && this._inMotion && !this.limitedGpu && !globalThis.document?.hidden){
       const interval=now-(this._motionSample||now);
       this._motionSample=now;
       if(interval>0 && interval<2000){
@@ -6614,15 +6653,16 @@ export class MaladeviSceneEngine {
       }
     }else this._motionSample=0;
     // 4. Resting High-DPI Supersampling governed by Quality Preset
-    if (this._inMotion && !isXr && !this.questProfile.isQuestOrMobileXr && now - this._lastMotionAt > 320) {
+    if (this._inMotion && !isXr && now - this._lastMotionAt > 320) {
       this._inMotion = false;
+      this._dirty = true;
       this._shadowDirty = true;
       const hiCap = this.qualityPreset?.restingDprCap || 1.85;
       const ultra=this.qualityPreset.key==="ultra" && !this.timeline.playing && this.experienceMode!=="cinematic";
       const panel=this.canvas;
       // Avoid a 9x pixel jump on a struggling GPU at the end of every drag.
       const stressed=this._motionBudget<=.7 && this._motionAvg>40;
-      const hiDpr = ultra && !stressed ? Math.min(3,3840/Math.max(panel.clientWidth,panel.clientHeight,1),
+      const hiDpr = this.questProfile.leanStereo ? .75 : this.limitedGpu ? 1 : ultra && !stressed ? Math.min(3,3840/Math.max(panel.clientWidth,panel.clientHeight,1),
         Math.sqrt(8294400/Math.max(1,panel.clientWidth*panel.clientHeight))) :
         Math.min(Math.max(window.devicePixelRatio || 1, Math.min(1.5, hiCap)), hiCap);
       if (this.renderer.getPixelRatio() !== hiDpr) {
@@ -6682,7 +6722,7 @@ export class MaladeviSceneEngine {
       }
     }
 
-    this._envUniforms.uMotionSurface.value = !isXr && this._inMotion && !this._comparison.enabled ? 1 : 0;
+    this._envUniforms.uMotionSurface.value = (isXr || this._inMotion) && !this._comparison.enabled ? 1 : 0;
     // Three still renders shadows from an unlit lamp unless its map is cached.
     if(this.jaliSunSpot?.shadow){
       const lamp=this.jaliSunSpot;
@@ -6720,7 +6760,7 @@ export class MaladeviSceneEngine {
       if (shadowsOn) this.renderer.shadowMap.needsUpdate = true;
       this.renderer.setScissorTest(true);
       this.renderer.setScissor(0, 0, splitX, h);
-      this.renderer.render(this.scene, this.camera);
+      renderTemple(this,leftT);
 
       // Right scissor pass (Period B) — rebake Period B's exact shadow map & sun angle
       this._applyContinuousStateForRender(rightT, { isComparisonPass: true });
@@ -6730,7 +6770,7 @@ export class MaladeviSceneEngine {
       const prevAutoClear = this.renderer.autoClear;
       this.renderer.autoClear = false;
       this.renderer.clear(true, true, false);
-      this.renderer.render(this.scene, this.camera);
+      renderTemple(this,rightT);
       this.renderer.autoClear = prevAutoClear;
 
       this.renderer.setScissorTest(false);
@@ -6738,8 +6778,8 @@ export class MaladeviSceneEngine {
       this._applyContinuousStateForRender(primaryT, { isComparisonPass: true });
     } else {
       this.renderer.setScissorTest(false);
-      if(this._inMotion && !isXr && !this._v2StartupInProgress && !this.xrayEnabled && !this.sectionEnabled)renderOrbit(this);
-      else this.renderer.render(this.scene, this.camera);
+      if((this.questProfile.leanStereo || this._inMotion || (isXr && this.xrController.active)) && !this._v2StartupInProgress && !this.xrayEnabled && !this.sectionEnabled)renderTemple(this,this.timeline.t,true);
+      else renderTemple(this,this.timeline.t);
     }
     if(paceTimeline){
       const gl=this.renderer.getContext();

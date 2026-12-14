@@ -233,6 +233,12 @@ float fbm3D(vec3 p) {
 }
 
 vec3 triplanarColor(sampler2D tex, vec3 p, vec3 bw, float sc) {
+#ifdef SURFACE_MOTION_BUDGET
+  if(uMotionSurface>.5){
+    vec2 uvFast=bw.y>=max(bw.x,bw.z)?p.xz:(bw.x>=bw.z?p.zy:p.xy);
+    return texture2D(tex,uvFast*sc).rgb;
+  }
+#endif
   return texture2D(tex, p.zy * sc).rgb * bw.x
        + texture2D(tex, p.xz * sc).rgb * bw.y
        + texture2D(tex, p.xy * sc).rgb * bw.z;
@@ -243,6 +249,9 @@ vec2 dominantUv(vec3 p, vec3 bw) {
 }
 
 vec3 triplanarNormalDelta(sampler2D norTex, vec3 p, vec3 bw, float sc, float strength) {
+#ifdef SURFACE_MOTION_BUDGET
+  if(uMotionSurface>.5)return vec3(0.);
+#endif
   vec3 tX = (texture2D(norTex, p.zy * sc).xyz * 2.0 - 1.0) * strength;
   vec3 tY = (texture2D(norTex, p.xz * sc).xyz * 2.0 - 1.0) * strength;
   vec3 tZ = (texture2D(norTex, p.xy * sc).xyz * 2.0 - 1.0) * strength;

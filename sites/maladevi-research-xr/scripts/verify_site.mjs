@@ -56,6 +56,9 @@ for(const mobile of [false,true]){
     for(let i=0;i<indices.length;i+=3)for(let j=1;j<3;j++)parent[root(indices[i+j])]=root(indices[i]);
     return {p,parent,root,id};
   });
+  for(const id of ["arch-terrace-revetment-base","arch-courtyard-paving-original"]){
+    e._v2ArchComponents.set(id,{mesh:new THREE.Mesh(),spec:{}});
+  }
   const bytes=read("surface-20.bin.gz");
   rebuildSite(e,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length));
   const shelf=env.get("cliff-strata-west-rock33").meshes[0].getObjectByName("Southwest bedrock");
@@ -68,6 +71,16 @@ for(const mobile of [false,true]){
   for(const [x,z,h] of [[27,-20.3,9.82],[30,-24,10.8],[28,-31,12.7],[25,-36,14],[21,-41,15.5]]){
     const depth=h-at(x,z);
     assert.ok(depth>-.06 && depth<.44,"exit pavement outside support at "+[x,z,depth]);
+  }
+  const early=e._v2ArchComponents.get("arch-courtyard-paving-original").mesh;
+  const centres=flight.geometry.userData.centres;
+  const path=centres.flatMap((v,i)=>i+1===centres.length?[v]:[v,v.clone().lerp(centres[i+1],.5)]);
+  path.push(...(await import("../public/js/arrival.js")).track);
+  for(const c of path){
+    const ray=new THREE.Raycaster(new THREE.Vector3(c.x,c.y+.45,c.z),new THREE.Vector3(0,-1,0));
+    const hit=ray.intersectObject(early)[0];
+    assert.ok(hit && Math.abs(hit.point.y-c.y)<.03,"missing original approach at "+c.toArray());
+    assert.ok(at(c.x,c.z)<c.y+.06,"buried approach at "+c.toArray());
   }
   if(process.env.PROFILE_BENCH&&!mobile)for(let z=-6;z>=-26;z-=2)console.log(z,Array.from({length:13},(_,i)=>+at(-4+i*2,z).toFixed(1)).join(" "));
   if(process.env.PROFILE_EXIT&&!mobile)for(let z=-17;z>=-31;z-=2)console.log(z,Array.from({length:9},(_,i)=>+at(19+i*2,z).toFixed(1)).join(" "));

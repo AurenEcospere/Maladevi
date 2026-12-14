@@ -3286,3 +3286,12 @@ body:not(.operator) :is(#status-perf-readout,#btn-xai-webgpu,#ctrl-layers,#kpi-c
 #era-tip{position:absolute;pointer-events:none;bottom:98%;z-index:12;translate:-50% 0;background:#fff3d9;color:#33271c;font-size:12px;padding:6px 10px;border-radius:9px;width:max-content;max-width:min(190px,48vw);box-shadow:0 2px 14px #0004}
 @media(max-width:620px){#timeline-dock{padding:10px;border-radius:16px}#timeline-dock .date-row button{min-height:30px}#timeline-dock .tl-dock-controls>*{min-height:36px}#tools-drawer .top-bar-right{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#tools-drawer,#timeline-dock{animation:none}}
+
+.ar-choices{display:flex;gap:.5rem;flex-wrap:wrap}
+.ar-choices .secondary-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;flex:1 1 9rem}
+#ar-help,#ar-note{margin:.55rem 0;line-height:1.45}
+.preview-note{font:600 11px system-ui;letter-spacing:.09em;text-transform:uppercase;padding:.28rem .53rem;border-radius:1rem;background:#eddfc8;color:#63452a}
+#modal-xr .modal-card{max-height:90dvh}
+#modal-xr .modal-body{overflow:auto}
+
+#ar-choices a[rel=ar]::after{content:attr(data-title)}
