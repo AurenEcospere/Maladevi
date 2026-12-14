@@ -8,17 +8,17 @@ const collisionPillars = [
       [-6.03, 1.13, 0.42], [-4.18, 1.13, 0.42], [-4.18, -0.93, 0.42],
     ];
 
-import {renderTemple} from "./lotus.js?v=30d";
+import {renderTemple} from "./lotus.js?v=31a";
 import {attachReliefs} from "./reliefs.js";
 import {modernCourt,fitFlight} from "./arrival.js?v=28a";
 import {recess,loadFalls,createFalls} from "./falls.js?v=25c";
 import {crown,shapeWest} from "./rear.js?v=22";
-import {loadOrbit,prepareOrbit} from "./orbit_lod.js?v=30d";
+import {loadOrbit,prepareOrbit} from "./orbit_lod.js?v=31a";
 import {fitEntry,entryHeight} from "./entry.js?v=23b";
 import { widenCourt } from "./terrace.js?v=28a";
-import { shadeRocks,fetchField,rebuildSite } from "./site.js?v=v30d";
+import { shadeRocks,fetchField,rebuildSite } from "./site.js?v=v31a";
 import { blocksBody, indexSolids, sweep, safeSpot } from "./clearance.js?v=28a";
-import { addSurveyCover,hallStudy } from "./survey.js?v=v30d";
+import { addSurveyCover,hallStudy } from "./survey.js?v=v31a";
 import { fitRidge } from "./ridge.js?v=v17c";
 /**
  * Maladevi v57 Zero-Degradation, Zero-Lag Progressive 3D & WebXR Engine (Three.js r180)
@@ -54,8 +54,8 @@ import {
   createTimberMaterial,
   createCourseClippedStandardMaterial,
   createAtmosphericSkyDome,
-} from "./environment_shaders.js?v=v30d";
-import { ContinuousTimelineEngine, deterministicHash01, smoothstep } from "./timeline_engine.js?v=v30d";
+} from "./environment_shaders.js?v=v31a";
+import { ContinuousTimelineEngine, deterministicHash01, smoothstep } from "./timeline_engine.js?v=v31a";
 import { CinematicDirector } from "./cinematic_director.js?v=v16";
 import {
   detectQuestDevice,
@@ -63,7 +63,7 @@ import {
   disposeObject3DSubtree,
   WebXrQuestController,
   DEFAULT_VR_SPAWN,
-} from "./webxr_quest_controller.js?v=v30d";
+} from "./webxr_quest_controller.js?v=v31a";
 
 const ASSET_VER = "v17";
 const QUAD4_UV_PATTERN = [0, 0, 1, 0, 1, 1, 0, 1];

@@ -12,7 +12,7 @@ import {showTempleAR} from "./temple-ar.js?v=29";
  * - Opt-In Era Environmental Soundscape & Bilingual (EN / HI) Narration (zero forced autoplay)
  */
 import { SpatialAudioAndTtsEngine, computeGeospatialOffset, MALADEVI_GEO } from "./audio_xr.js?v=v18d";
-import { MaladeviSceneEngine } from "./scene3d.js?v=v30d";
+import { MaladeviSceneEngine } from "./scene3d.js?v=v31a";
 import { GpuComputeAccelerator } from "./gpu_compute.js?v=v16";
 
 const $ = (id) => document.getElementById(id);
@@ -1679,7 +1679,12 @@ function setGraphicsQuality(preset, { persist = true } = {}) {
   if ($("quality-active-label")) {
     $("quality-active-label").textContent = next.charAt(0).toUpperCase() + next.slice(1);
   }
-  engine?.setQualityPreset?.(next==="medium" ? "ultra" : "low");
+  if(engine?.xrController?.active){
+    // Retain XR framebuffer and scene budgets, restore the selected tier on exit.
+    const snapshot=engine.xrController.desktopSnapshot;
+    if(snapshot)snapshot.qualityKey=next==="medium"?"ultra":"low";
+    engine.markDirty();
+  }else engine?.setQualityPreset?.(next==="medium" ? "ultra" : "low");
   if (persist) savePrefs({ graphicsQuality: next });
   refreshPerfReadout();
 }
@@ -2766,11 +2771,11 @@ async function init() {
         if (pill) pill.hidden = true;
         return;
       }
-      engine.showVrDate(tr("Press the sticks to change date · Y to play","समय के लिए स्टिक दबाएँ · चलाने के लिए Y"));
+      engine.showVrDate(tr("Right: walk · Left: turn · X: menu","दायाँ: चलें · बायाँ: मुड़ें · X: मेन्यू"));
       if (pill) {
         pill.hidden = false;
         pill.textContent =
-          "VR Active · Left Stick: Walk · Right Stick: ±30° Turn / Arc Teleport · Trigger: Teleport · A: View · B/X: Reset";
+          "VR Active · Right Stick: Walk · Left Stick: ±30° Turn · Trigger: Teleport · A: View · X: Menu · B: Reset";
       }
     },
     onLodStatusChange: (lod) => {
@@ -2950,6 +2955,15 @@ async function init() {
           ? `Detail pack unavailable: ${allFailed[0].id} (base scene active)`
           : `${allFailed.length} detail packs unavailable (base scene active)`;
     },
+    visitorOptions:()=>({...state.layers,ambience:state.audioAmbience,narration:state.audioNarration}),
+    onVisitorAction:action=>{
+      if(action==="ambience")return setAudioAmbience(!state.audioAmbience);
+      if(action==="narration")return setAudioNarration(!state.audioNarration);
+      if(action in layerCheckboxMap)return $(action).click();
+      if(action==="prev"||action==="next")return engine.cb.onVrDate(action==="prev"?-1:1);
+      if(action==="low"||action==="medium")setGraphicsQuality(action);
+      else if(action==="view-now"||action==="view-complete")$(action).click();
+    },
     onExplainRequest: explainInHeadset,
     onVrDate:delta=>{
       pauseTimeline();
@@ -2993,9 +3007,8 @@ async function init() {
   if (savedPrefs.lang === "en" || savedPrefs.lang === "hi") {
     state.lang = savedPrefs.lang;
   }
-  const isQuestUa = Boolean(engine.questProfile?.isQuestOrMobileXr);
   const defaultQuality = engine.limitedGpu ? engine.questProfile.defaultQuality : "medium";
-  const initQuality = qp.get("quality") || (isQuestUa ? defaultQuality : savedPrefs.graphicsQuality) || defaultQuality;
+  const initQuality = qp.get("quality") || savedPrefs.graphicsQuality || defaultQuality;
   setGraphicsQuality(initQuality, { persist: false });
 
   // Resolve initial continuous timeline t before dismissing loader so v2 renders cleanly on frame 0
@@ -4053,7 +4066,7 @@ document.querySelectorAll("[data-launch-xr]").forEach((btn) => {
     pill.hidden = false;
     if (mode === "vr") {
       pill.textContent = res.nativeXr
-        ? "VR Active · Left Stick: Walk · Right Stick: ±30° Turn / Arc Teleport · Trigger: Teleport · A: View · B/X: Reset"
+        ? "VR Active · Right Stick: Walk · Left Stick: ±30° Turn · Trigger: Teleport · A: View · X: Menu · B: Reset"
         : "1. VR Sanctuary Mode · Drag to Look · WASD Smooth Walk · Shift+Click Floor Teleport · Q/E 30° Turn";
     } else if (mode === "mr") {
       pill.innerHTML = `3. Mixed Reality 1:14 Tabletop Model · <button id="inline-pinch-why" style="background:var(--accent);color:#fff;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;margin-left:6px">Pinch: Why This?</button>`;

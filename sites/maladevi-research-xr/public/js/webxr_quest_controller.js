@@ -147,7 +147,7 @@ export function isInsideTerraceBoundary(x, z) {
  * applying a smooth radial deadzone to prevent stick drift.
  */
 export function readThumbstickAxes(gamepad, deadzone = 0.18) {
-  if (!gamepad || !Array.isArray(gamepad.axes) || gamepad.axes.length < 2) {
+  if (!gamepad || !gamepad.axes || gamepad.axes.length < 2) {
     return { x: 0, y: 0, rawX: 0, rawY: 0, active: false };
   }
   const axes = gamepad.axes;
@@ -288,7 +288,7 @@ export class WebXrQuestController {
     this.controllers = [];
     this.controllerGrips = [];
     this._triggerTeleportController = null;
-    this._stickTeleportActive = false;
+
     this._teleportHit = null;
     this._snapTurnLatched = false;
     this._btnLatches = {
@@ -400,8 +400,9 @@ export class WebXrQuestController {
           this._hideTeleportVisuals();
         }
       });
-      ctrl.addEventListener("squeezestart",()=>{if(this.active && ctrl.userData.handedness==="right")this.engine.cb?.onExplainRequest?.();});
+      ctrl.addEventListener("squeezestart",()=>{if(this.active && !this.visitor?.open && ctrl.userData.handedness==="right")this.engine.cb?.onExplainRequest?.();});
       ctrl.addEventListener("selectstart", (event) => {
+        if(this.active && this.visitor?.select(ctrl))return;
         if(this.active && event.data?.hand && ctrl.userData.handedness==="left"){
           this.engine.cb?.onExplainRequest?.();return;
         }
@@ -670,6 +671,11 @@ export class WebXrQuestController {
 
     // Mark active BEFORE placeRigAt so cameraRig moves cleanly to verified spawn
     this.active = true;
+    this._menuNeutral=false;this._btnLatches.menu=false;
+    if(this.engine.cb?.onVisitorAction && typeof document!=="undefined"){
+      this.visitor??=new VisitorMenu(this);
+      this.visitor.show(false);
+    }
 
     // Place cameraRig at verified above-ground floor position (preserving Walk interior/courtyard pose!)
     const useWalkSeed =
@@ -760,8 +766,9 @@ export class WebXrQuestController {
     if(this._passthrough){this._passthrough=false;this.engine.setInteractionMode("orbit");return;}
     const eng = this.engine;
     this.active = false;
+    if(this.visitor){this.visitor.panel.visible=false;this.visitor.open=false;}
     this._triggerTeleportController = null;
-    this._stickTeleportActive = false;
+
     this._teleportHit = null;
     this._snapTurnLatched = false;
     this._hideTeleportVisuals();
@@ -841,6 +848,7 @@ export class WebXrQuestController {
     let rightStick = null;
     let leftSprint = false;
     let rightControllerObj = this.controllers[1] || this.controllers[0] || null;
+    let wantMenu=false;
     let wantCycleView = false;
     let wantResetPos = false;
     let wantToggleTimeline = false;
@@ -853,32 +861,41 @@ export class WebXrQuestController {
       const btns = gp.buttons || [];
       const pressed=Boolean(btns[3]?.pressed);
       const latch="milestone"+hand;
-      if(pressed && !this._btnLatches[latch])this.engine.cb?.onVrDate?.(hand==="left"?-1:1);
+      if(!this.visitor?.open && pressed && !this._btnLatches[latch])this.engine.cb?.onVrDate?.(hand==="left"?-1:1);
       this._btnLatches[latch]=pressed;
 
       if (hand === "left") {
         leftStick = stick;
         leftSprint = Boolean(btns[1]?.pressed);
-        if (btns[4]?.pressed) wantResetPos = true; // X button -> Reset VR Position
+        if (btns[4]?.pressed) wantMenu = true; // X opens the immersive drawer
         if (btns[5]?.pressed) wantToggleTimeline = true; // Y button -> Play/Pause Timeline
       } else if (hand === "right") {
         rightStick = stick;
         if (btns[4]?.pressed) wantCycleView = true; // A button -> Cycle VR Viewpoints
         if (btns[5]?.pressed) wantResetPos = true; // B button -> Reset VR Position
-      } else if (!leftStick) {
-        leftStick = stick;
+      } else if (!rightStick) {
+        rightStick = stick;
       }
     }
 
-    // Resolve actual right-hand controller object for arc origin
-    for (const c of this.controllers) {
-      if (c.userData?.handedness === "right") {
-        rightControllerObj = c;
-        break;
-      }
+    const toggle=wantMenu&&!this._btnLatches.menu;
+    this._btnLatches.menu=wantMenu;
+    if(this.visitor&&(toggle||this.visitor.open)){
+      const confirm=wantCycleView&&!this._btnLatches.cycleView;
+      const back=wantResetPos&&!this._btnLatches.resetPos;
+      this._btnLatches.cycleView=wantCycleView;
+      this._btnLatches.resetPos=wantResetPos;
+      this._btnLatches.toggleTimeline=wantToggleTimeline;
+      if(toggle||back)this.visitor.show(!this.visitor.open);
+      else this.visitor.tick(leftStick,rightStick,confirm);
+      this._menuNeutral=true;
+      return;
     }
-
-    // 1. Edge-triggered quick actions (A = Cycle Viewpoint, B/X = Reset East Forecourt, Y = Timeline Play/Pause)
+    if(this._menuNeutral){
+      if(leftStick?.active||rightStick?.active)return;
+      this._menuNeutral=false;
+    }
+    // 1. Edge-triggered quick actions (A = Cycle Viewpoint, B = Reset East Forecourt, Y = Timeline Play/Pause)
     if (wantCycleView && !this._btnLatches.cycleView) {
       this.cycleVrViewpoint();
     }
@@ -894,8 +911,8 @@ export class WebXrQuestController {
     }
     this._btnLatches.toggleTimeline = wantToggleTimeline;
 
-    // 2. Left Thumbstick -> Head-Yaw-Aligned Smooth Horizontal Ground Walk (with wall sliding & stair climbing!)
-    if (leftStick && leftStick.active) {
+    // 2. Right Thumbstick -> Head-Yaw-Aligned Smooth Horizontal Ground Walk (with wall sliding & stair climbing!)
+    if (rightStick && rightStick.active) {
       // Use `this.camera` (child of cameraRig updated every frame by Three.js WebXRManager.updateUserCamera)
       // so direction & world position always reflect live rig transforms!
       this.cameraRig.updateMatrixWorld(true);
@@ -912,8 +929,8 @@ export class WebXrQuestController {
       this._tmpRight.crossVectors(this._tmpFwd, this._tmpUp).normalize();
 
       // Quest Touch convention: stickY < 0 is forward, stickX > 0 is right
-      const fwdInput = -leftStick.y;
-      const strInput = leftStick.x;
+      const fwdInput = -rightStick.y;
+      const strInput = rightStick.x;
       const speed = (leftSprint ? 3.1 : 2.0) * Math.min(0.05, Math.max(0.001, dt));
       const dx = (this._tmpFwd.x * fwdInput + this._tmpRight.x * strInput) * speed;
       const dz = (this._tmpFwd.z * fwdInput + this._tmpRight.z * strInput) * speed;
@@ -940,12 +957,12 @@ export class WebXrQuestController {
       }
     }
 
-    // 3. Right Thumbstick Horizontal -> Comfort ±30° Snap Turn around user's real world head XZ
+    // 3. Left Thumbstick Horizontal -> Comfort ±30° Snap Turn around user's real world head XZ
     // CRITICAL Three.js r180 fix: Measure before/after on `this.camera` (child of `cameraRig`),
     // NOT detached `renderer.xr.getCamera()` (`cameraXR.parent === null`), whose matrixWorld does
     // not update when rotating `cameraRig` mid-frame!
-    if (rightStick) {
-      const ax = rightStick.rawX;
+    if (leftStick) {
+      const ax = leftStick.rawX;
       if (!this._snapTurnLatched && Math.abs(ax) >= 0.62) {
         const turnAngle = ax > 0 ? -Math.PI / 6 : Math.PI / 6;
         this.cameraRig.updateMatrixWorld(true);
@@ -963,19 +980,11 @@ export class WebXrQuestController {
         this._snapTurnLatched = false;
       }
 
-      // 4. Right Thumbstick Forward -> Parabolic Arc Teleportation (release to teleport!)
-      const stickAiming = rightStick.rawY <= -0.58 && Math.abs(rightStick.rawX) < 0.45;
-      if (stickAiming) {
-        this._stickTeleportActive = true;
-      } else if (this._stickTeleportActive && rightStick.rawY > -0.3) {
-        this._stickTeleportActive = false;
-        this._commitPendingTeleport();
-      }
     }
 
-    // 5. Render Parabolic Teleport Arc when Trigger OR Right-Stick Forward is held
-    const activeArcCtrl =
-      this._triggerTeleportController || (this._stickTeleportActive ? rightControllerObj : null);
+    // The view stick never teleports on release. Either trigger still
+    // aims a parabolic arc when the pointer is outside the visitor menu.
+    const activeArcCtrl=this._triggerTeleportController;
     if (activeArcCtrl) {
       activeArcCtrl.getWorldPosition(this._tmpCtrlPos);
       activeArcCtrl.getWorldQuaternion(this._tmpCtrlQuat);
@@ -1022,5 +1031,158 @@ export class WebXrQuestController {
       viewpoints: QUEST_VR_VIEWPOINTS.map((v) => ({ id: v.id, label_en: v.label_en, x: v.x, y: v.y, z: v.z })),
       profile: this.profile,
     };
+  }
+}
+
+// The DOM drawer isn't part of the immersive framebuffer. Use controller target
+// rays on a scene panel, with stick focus as a second input path.
+class VisitorMenu {
+  constructor(owner){
+    this.owner=owner;
+    this.ray=new THREE.Raycaster();
+    this.hits=[];
+    this.open=false;
+    this.index=0;
+    const canvas=document.createElement("canvas");
+    canvas.width=640;canvas.height=1024;
+    this.ctx=canvas.getContext("2d");
+    const map=new THREE.CanvasTexture(canvas);
+    map.colorSpace=THREE.SRGBColorSpace;
+    map.generateMipmaps=false;map.minFilter=THREE.LinearFilter;
+    this.panel=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
+      map,transparent:true,depthTest:false,depthWrite:false,toneMapped:false
+    }));
+    this.panel.name="VR visitor menu";
+    this.panel.renderOrder=1100;
+    this.panel.frustumCulled=false;
+    this.panel.visible=false;
+    owner.camera.add(this.panel);
+  }
+  show(open){
+    const o=this.owner;
+    this.open=open;this.more=false;
+    this.ready=false;
+    this.hover=[];
+    this.index=0;
+    o._triggerTeleportController=null;o._teleportHit=null;
+    o._hideTeleportVisuals();
+    if(o.engine._xrDate)o.engine._xrDate.visible=false;
+    this.panel.visible=o.active;
+    if(open){
+      this.panel.scale.set(.66,1.056,1);
+      this.panel.position.set(-.28,-.02,-1.4);
+    }else{
+      this.panel.position.set(-.74,-.32,-1.4);
+      this.panel.scale.set(.208,.081,1);
+    }
+    this.draw();
+  }
+  rows(){
+    const o=this.owner,e=o.engine,t=e.timeline.t;
+    if(this.more){
+      const a=e.cb.visitorOptions();
+      return [['Ambience',a.ambience],['Narration',a.narration],['Earlier',false],['Later',false],
+        ['Original architecture',a.originalArchitecture],['Deterioration',a.deterioration],
+        ['Conservation',a.asiRestoration],['Construction stages',a.constructionStaging],
+        ['Vegetation',a.vegetation],['Explain view',false],['Exit VR',false],['Close',false],['Back',false]];
+    }
+    return [
+      ['Complete temple',t>=.455&&t<.54],['Today',t>.99],
+      ['Low',!e.lotusMedium],['Medium',e.lotusMedium],
+      ...QUEST_VR_VIEWPOINTS.map(v=>[v.label_en,false]),
+      ['Explain view',false],['Exit VR',false],['Close',false],['More tools',false]
+    ];
+  }
+  draw(){
+    const c=this.ctx,canvas=c.canvas;
+    const h=this.open?1024:248;
+    c.setTransform(1,0,0,canvas.height/h,0,0);
+    c.clearRect(0,0,640,h);
+    function rect(x,y,w,H,r,color){
+      c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,H,r);c.fill();
+    }
+    function text(s,x,y,size,color,weight=500){
+      c.fillStyle=color;c.font=weight+" "+size+"px sans-serif";c.fillText(s,x,y);
+    }
+    rect(2,2,636,h-4,38,"rgba(27,22,18,.96)");
+    if(!this.open){
+      text("X   Menu",82,160,108,"#ffdb9c",650);
+    }else{
+      text("Maladevi",36,66,44,"#ffdfab",650);
+      text("X or B to close",385,61,29,"#e1c9aa");
+      text("Point + trigger   /   Stick + A",36,115,31,"#efe2d4");
+      const rows=this.rows();
+      this.boxes=[];
+      for(let i=0;i<rows.length;i++){
+        const half=i<4 || i>=9;
+        const x=half && (i===1||i===3||i===10||i===11)?327:28;
+        const y=i<4?149+Math.floor(i/2)*89:i<9?375+(i-4)*85:i<11?813:905;
+        const w=half?285:584;
+        if(i===4)text(this.more?"HISTORICAL LAYERS":"GO TO",35,352,25,"#cfb899",650);
+        const [label,active]=rows[i],selected=i===this.index;
+        rect(x,y,w,75,15,selected?"#f4ce91":active?"#665030":"#40372f");
+        text(label,x+17,y+49,i===0?27:32,selected?"#251e17":"#fff4de",600);
+        if(active)text("✓",x+w-42,y+49,30,selected?"#251e17":"#ffdd97");
+        this.boxes.push([x,y,w,75]);
+      }
+    }
+    this.panel.material.map.needsUpdate=true;
+  }
+  hit(ctrl){
+    if(!this.panel.visible||!ctrl?.visible)return -1;
+    this.panel.updateWorldMatrix(true,false);ctrl.updateWorldMatrix(true,false);
+    this.ray.setFromXRController(ctrl);
+    this.hits.length=0;
+    this.ray.intersectObject(this.panel,false,this.hits);
+    const uv=this.hits[0]?.uv;
+    if(!uv)return -1;
+    if(!this.open)return 0;
+    const x=uv.x*640,y=(1-uv.y)*1024;
+    return this.boxes.findIndex(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);
+  }
+  select(ctrl){
+    const i=this.hit(ctrl);
+    if(!this.open){
+      if(i<0)return false;
+      this.show(true);
+    }else if(i>=0)this.activate(i);
+    return true;
+  }
+  activate(i){
+    const o=this.owner;
+    if(i===12){
+      this.more=!this.more;this.index=0;this.hover=[];this.draw();return;
+    }
+    if(this.more&&i<9){
+      o.engine.cb.onVisitorAction(['ambience','narration','prev','next','chk-layer-original',
+        'chk-layer-deterioration','chk-layer-asi','chk-layer-construction','chk-layer-vegetation'][i]);
+      this.draw();return;
+    }
+    if(i<4){
+      o.engine.cb.onVisitorAction(['view-complete','view-now','low','medium'][i]);
+      this.draw();return;
+    }
+    this.show(false);
+    if(i<9)o.cycleVrViewpoint(i-4);
+    else if(i===9)o.engine.cb.onExplainRequest?.();
+    else if(i===10)o.renderer.xr.getSession()?.end().catch(()=>o.engine.showVrDate('Use the headset controls to exit VR'));
+  }
+  tick(left,right,confirm){
+    const y=left?.active?left.rawY:right?.rawY||0;
+    if(Math.abs(y)<.3)this.ready=true;
+    if(this.ready&&Math.abs(y)>.6){
+      this.ready=false;
+      const order=[0,1,2,3,4,5,6,7,8,9,10,12,11];
+      this.index=order[(order.indexOf(this.index)+(y>0?1:12))%13];this.draw();
+    }
+    if(confirm){this.activate(this.index);return;}
+    for(let k=0;k<this.owner.controllers.length;k++){
+      const i=this.hit(this.owner.controllers[k]);
+      const prev=this.hover[k];
+      this.hover[k]=i;
+      if(prev!==undefined && i>=0 && prev!==i && i!==this.index){
+        this.index=i;this.draw();
+      }
+    }
   }
 }

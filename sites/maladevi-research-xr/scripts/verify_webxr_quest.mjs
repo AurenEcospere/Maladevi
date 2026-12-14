@@ -8,7 +8,7 @@
  *  3. Meta Quest 2 & Quest 3 detection, memory/OOM gating (detail-v11e & lod0 disposal), foveation & scale factor
  *  4. Dual-controller Oculus Touch axes[2,3] smooth VR walk (courtyard -> stairs -> hall), wall/cliff/SE-chamfer
  *     collision guards, ±30° head-centered snap turn latch, and 28-segment parabolic arc teleportation
- *  5. Static source & cache-bust (?v=v30d, mesh_worker.js?v=v11e) regression guards
+ *  5. Static source & cache-bust (?v=v31a, mesh_worker.js?v=v11e) regression guards
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -446,11 +446,11 @@ runCheck("4. Oculus Touch axes[2,3] walk (courtyard->stairs->hall), wall/cliff c
   h.camera.rotation.set(0.7, 0, 0, "YXZ"); // Looking +40° upward at shikhara!
   h.ctrl.cameraRig.updateMatrixWorld(true);
 
-  const leftWalkForward = [
-    { handedness: "left", gamepad: { axes: [0, 0, 0, -1.0], buttons: [] } },
-    { handedness: "right", gamepad: { axes: [0, 0, 0, 0], buttons: [] } },
+  const rightWalkForward = [
+    { handedness: "right", gamepad: { axes: [0, 0, 0, -1.0], buttons: [] } },
+    { handedness: "left", gamepad: { axes: [0, 0, 0, 0], buttons: [] } },
   ];
-  mockSession.inputSources = leftWalkForward;
+  mockSession.inputSources = rightWalkForward;
 
   // Walk ~11.0 m straight West (-X) from East Forecourt (14.2, 0.0525, 0) -> Porch -> Stairs -> Mandapa Hall (~3.2, 1.28, 0)!
   let minY = Infinity;
@@ -483,9 +483,9 @@ runCheck("4. Oculus Touch axes[2,3] walk (courtyard->stairs->hall), wall/cliff c
   const headBeforeTurn = h.camera.getWorldPosition(new THREE.Vector3());
   const yawBeforeTurn = h.ctrl.cameraRig.rotation.y;
 
-  // Hold right stick right (+0.9) for 10 frames -> must snap turn ONCE by -30°!
+  // Hold left stick right (+0.9) for 10 frames -> must snap turn ONCE by -30°!
   mockSession.inputSources = [
-    { handedness: "right", gamepad: { axes: [0, 0, 0.9, 0], buttons: [] } },
+    { handedness: "left", gamepad: { axes: [0, 0, 0.9, 0], buttons: [] } },
   ];
   for (let i = 0; i < 10; i++) h.ctrl.updateXrFrame(0.016, mockSession);
   const delta1 = h.ctrl.cameraRig.rotation.y - yawBeforeTurn;
@@ -497,9 +497,9 @@ runCheck("4. Oculus Touch axes[2,3] walk (courtyard->stairs->hall), wall/cliff c
   );
 
   // Release stick -> clears latch -> second push turns another -30°
-  mockSession.inputSources = [{ handedness: "right", gamepad: { axes: [0, 0, 0.0, 0], buttons: [] } }];
+  mockSession.inputSources = [{ handedness: "left", gamepad: { axes: [0, 0, 0.0, 0], buttons: [] } }];
   h.ctrl.updateXrFrame(0.016, mockSession);
-  mockSession.inputSources = [{ handedness: "right", gamepad: { axes: [0, 0, 0.9, 0], buttons: [] } }];
+  mockSession.inputSources = [{ handedness: "left", gamepad: { axes: [0, 0, 0.9, 0], buttons: [] } }];
   h.ctrl.updateXrFrame(0.016, mockSession);
   assert.ok(Math.abs(h.ctrl.cameraRig.rotation.y - (yawBeforeTurn - Math.PI / 3)) < 1e-5, "Second snap turn failed after neutral release");
 
@@ -563,7 +563,7 @@ runCheck("Tracked origin stays anchored across head translation and five restart
  }
  return "5 cycles";
 });
-runCheck("5. Source-level XR guards & ?v=v30d cache-bust consistency (mesh_worker v11e preserved)", () => {
+runCheck("5. Source-level XR guards & ?v=v31a cache-bust consistency (mesh_worker v11e preserved)", () => {
   const scene3d = fs.readFileSync(path.join(PUBLIC_DIR, "js", "scene3d.js"), "utf8");
   const appJs = fs.readFileSync(path.join(PUBLIC_DIR, "js", "app.js"), "utf8");
   const audioJs = fs.readFileSync(path.join(PUBLIC_DIR, "js", "audio_xr.js"), "utf8");
@@ -581,7 +581,7 @@ runCheck("5. Source-level XR guards & ?v=v30d cache-bust consistency (mesh_worke
   }
   assert.ok(scene3d.includes('/js/mesh_worker.js?v=v11e'), "mesh_worker.js?v=v11e must be preserved");
   assert.ok(scene3d.includes("this.jaliSunSpot.castShadow = !this.questProfile.leanStereo;"), "Quest 2 must reuse the pre-XR light configuration");
-  assert.ok(indexHtml.includes("app.js?v=v30d") && appJs.includes("scene3d.js?v=v30d"));
+  assert.ok(indexHtml.includes("app.js?v=v31a") && appJs.includes("scene3d.js?v=v31a"));
   assert.ok(scene3d.includes('const ASSET_VER = "v17"'), "ASSET_VER must be v17");
   assert.ok(scene3d.includes("disposeDesktopDetailForXr"), "Missing XR disposal hook");
   assert.ok(scene3d.includes("webglcontextlost"), "Missing webglcontextlost handler");
@@ -590,7 +590,7 @@ runCheck("5. Source-level XR guards & ?v=v30d cache-bust consistency (mesh_worke
   assert.ok(indexHtml.includes('id="btn-vr-reset-pos"') && indexHtml.includes('id="btn-vr-cycle-view"'), "Missing VR reset/cycle buttons in Modal 5");
   assert.ok(appJs.includes("onXrSessionChange") && appJs.includes("resetVrPosition"), "Missing app.js XR hooks");
 
-  return "All ?v=v30d tags consistent, mesh_worker.js?v=v11e preserved, all XR safety guards present";
+  return "All ?v=v31a tags consistent, mesh_worker.js?v=v11e preserved, all XR safety guards present";
 });
 
 const {renderOrbit}=await import(pathToFileURL(path.join(PUBLIC_DIR,'js','orbit_lod.js')).href);
