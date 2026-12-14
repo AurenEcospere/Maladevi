@@ -1,6 +1,6 @@
 import * as THREE from "three";
 export async function loadOrbit(quest=false){
-  const res=await fetch(quest?"/assets/quest30b/quest.bin.gz":"/assets/timeline-v2/architecture/orbit-27.bin.gz?v=27b",{priority:"low"});
+  const res=await fetch(quest?"/assets/family31/quest-31c.bin":"/assets/family31/orbit-27-31c.bin",{priority:"low"});
   if(!res.ok)throw Error("Orbit indices unavailable");
   let b=await res.arrayBuffer();
   if(new Uint8Array(b)[0]===31)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();

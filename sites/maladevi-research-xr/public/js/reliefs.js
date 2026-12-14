@@ -36,7 +36,7 @@ export function attachReliefs(engine){
   };
   m.needsUpdate=true;
   if(engine.questProfile.isQuestOrMobileXr)continue;
-  fetch("/assets/relief29/"+name+".bin.gz",{priority:"low"}).then(async r=>{
+  fetch("/assets/family31/"+name+"-31c.bin",{priority:"low"}).then(async r=>{
     if(!r.ok)throw Error(name);
     let b=new Uint8Array(await r.arrayBuffer());
     if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());

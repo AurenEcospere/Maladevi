@@ -7,7 +7,7 @@ export async function shadeRocks(engine){
   const ids=["cliff-strata-north","cliff-strata-west-rock33","slope-outcrops-scree"];
   const meshes=ids.map(id=>engine._v2EnvItems.get(id)?.meshes[0]);
   if(meshes.some(m=>!m))return;
-  const res=await fetch(base+"rock-colour-21.bin.gz",{priority:"low"});
+  const res=await fetch("/assets/family31/rock-colour-21-31c.bin",{priority:"low"});
   if(!res.ok)throw Error("Rock colour unavailable");
   let b=await res.arrayBuffer();
   if(new Uint8Array(b)[0]===31)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
@@ -22,7 +22,7 @@ export async function shadeRocks(engine){
   engine.markDirty();
 }
 export async function fetchField(){
-  const res=await fetch(base+"surface-20.bin.gz?v=20b",{priority:"low"});
+  const res=await fetch("/assets/family31/surface-20-31c.bin",{priority:"low"});
   if(!res.ok)throw Error("Landscape field "+res.status);
   let bytes=await res.arrayBuffer();
   if(new Uint8Array(bytes)[0]===31 && new Uint8Array(bytes)[1]===139)

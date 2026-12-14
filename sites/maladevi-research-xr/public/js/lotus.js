@@ -4,10 +4,29 @@ import {renderOrbit} from "./orbit_lod.js?v=31a";
 // Only the completed reconstruction gets the interpretive floral design.
 const root="/assets/family31/";
 const levels=[1200,6500,36000,190000];
+const packs=new Map();
+async function fetchPack(group){
+  const url=root+group+"-31b.bin";
+  for(let attempt=0;attempt<3;attempt++){
+    const response=await fetch(url);
+    if(response.ok){
+      const buf=await response.arrayBuffer();
+      const start=4+new DataView(buf).getUint32(0,true);
+      const index=JSON.parse(new TextDecoder().decode(buf.slice(4,start)));
+      return {buf,start,index};
+    }
+    if(attempt===2||![429,503].includes(response.status))throw Error(group+" HTTP "+response.status);
+    const delay=Number(response.headers.get("Retry-After"))||2**attempt;
+    await new Promise(resolve=>setTimeout(resolve,delay*1000));
+  }
+}
 async function bytes(name){
-  const response=await fetch(root+name+".bin.gz");
-  if(!response.ok)throw Error(name+" HTTP "+response.status);
-  let data=await response.arrayBuffer();
+  const group=name===190000?"fine":[36000,"C1","D11","column1","spur1"].includes(name)?"near":"base";
+  if(!packs.has(group))packs.set(group,fetchPack(group).catch(err=>{packs.delete(group);throw err}));
+  const {buf,start,index}=await packs.get(group);
+  const [a,b]=index[name];
+  if(!(a>=0&&b>a&&start+b<=buf.byteLength))throw Error("Invalid geometry range");
+  let data=buf.slice(start+a,start+b);
   if(new Uint8Array(data)[0]===31 && new Uint8Array(data)[1]===139)
     data=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   return data;

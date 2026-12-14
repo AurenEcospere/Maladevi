@@ -3894,6 +3894,12 @@ export class MaladeviSceneEngine {
   }
 
   async _loadV2MeshPayload(url, formatHint, { isQuad4Foliage = false } = {}) {
+    // Newer meshes are absent from the landscape bundles. Serve the same
+    // gzip bytes in binary files to avoid repeated Hostinger 429 responses.
+    const path=url.split("?")[0];
+    if(path.endsWith("/sanctum-jina-26.mxr.gz")||(path.startsWith("/assets/timeline-v2/environment/grounded/")&&path.endsWith(".mxr.gz"))){
+      url="/assets/family31/"+path.split("/").pop().slice(0,-7)+"-31c.bin";
+    }
     const lowUrl = url.toLowerCase();
     const fmt = String(formatHint || "").toLowerCase();
     if (fmt === "glb" || fmt === "gltf" || lowUrl.includes(".glb") || lowUrl.includes(".gltf")) {
