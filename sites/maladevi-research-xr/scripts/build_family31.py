@@ -27,3 +27,7 @@ for rel in ('quest30b/quest','timeline-v2/architecture/orbit-27','timeline-v2/en
  out=root/(Path(rel).name+'-31c.bin')
  out.write_bytes(src.read_bytes())
  assert out.read_bytes()==src.read_bytes()
+src=timeline/'architecture/falls-25.json.gz'
+out=root/'falls-31c.bin'
+out.write_bytes(src.read_bytes())
+assert out.read_bytes()==src.read_bytes()

@@ -25,7 +25,7 @@ export function recess(){
   g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
 export async function loadFalls(){
-  const response=await fetch("/assets/timeline-v2/architecture/falls-25.json.gz",{priority:"low"});
+  const response=await fetch("/assets/family31/falls-31c.bin",{priority:"low"});
   if(!response.ok)throw Error("Missing fall tracks");
   const bytes=await response.arrayBuffer();
   const data=new Uint8Array(bytes)[0]===31?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():bytes;
